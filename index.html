@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Most successful films of all time</title>
+<meta name="claude:search" content="An interactive website charting the most successful films ever made. Rank films by reported gross, four inflation methods or tickets sold, scrub a year slider to watch the top 10 change, filter by country on a world map, and explore budget against revenue in a flat ROI matrix or 3D. Also has franchise and studio or director profiles, ratings against gross, box office against home video, a four-film comparison, and links to IMDb, TMDB, Rotten Tomatoes and Wikipedia. Styled like a cinema marquee in velvet red and screen white.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f3ec,#140608);--ink:light-dark(#1d0b0e,#f6eee6);--mute:light-dark(#6b5458,#c2aeb0);
+--band:light-dark(#5c0f1b,#3a0911);--bandink:#fbeee4;--card:light-dark(#fffdf9,#22090d);--line:light-dark(#e3d6cc,#43151c);
+--acc:light-dark(#c8102e,#ff4d5e);--gold:#ffcc4d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:.01em;margin:0}
+h1{font-size:clamp(36px,5.4vw,62px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:24px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20}
+nav{background:var(--band);color:var(--bandink);border-bottom:3px solid var(--gold)}
+nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;padding-block:6px;scrollbar-width:none}
+nav b{flex:none;font-family:Anton,sans-serif;font-weight:400;font-size:20px;margin-right:10px;white-space:nowrap}
+nav a{flex:none;text-decoration:none;padding:9px 11px;border-radius:999px;font-weight:600;font-size:14px}
+nav a:hover,nav a:focus-visible{background:#ffffff1f}
+.bar{background:var(--card);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:8px}
+.bar select{max-width:min(440px,100%)}
+@media(max-width:900px){.top{position:static}html{scroll-padding-top:10px}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 14px Archivo,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 6px 0 12px;min-height:36px;cursor:pointer}
+.chip b{font-weight:700;color:var(--acc)}
+.chip span[aria-hidden]{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line)}
+header{background:var(--band);color:var(--bandink);padding:36px 0 44px;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12px 12px,#ffcc4d55 3px,transparent 4px) 0 0/24px 24px;mask:linear-gradient(#000 0 14px,transparent 14px calc(100% - 14px),#000 calc(100% - 14px));pointer-events:none}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero p{font-size:17px;max-width:60ch;color:#f3dcd6}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.kpi{border-top:2px solid var(--gold);padding-top:8px}
+.kpi strong{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:32px;line-height:1.1;color:#fff}
+.kpi span{font-size:14px;color:#f0cfc8}
+#heroChart{background:#00000026;border-radius:14px}
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
+.lede{color:var(--mute);max-width:72ch;margin:10px 0 18px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 14px}
+.controls[hidden]{display:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card);flex-wrap:wrap}
+.seg button{font:600 14px Archivo,sans-serif;border:0;background:none;color:var(--ink);padding:0 14px;min-height:38px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,tr:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lbl{font-size:13px;color:var(--mute);margin-right:6px;font-weight:600}
+select,input[type=search],input[type=text]{font:16px Archivo,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn{font:600 14px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.link{font:600 13px Archivo,sans-serif;background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;min-height:36px;padding:0 12px;cursor:pointer}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:14px;width:100%;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.note{font-size:13px;color:var(--mute);margin-top:10px;max-width:90ch}
+.slider{display:flex;align-items:center;gap:12px;flex:1;min-width:240px}
+.slider input{flex:1;accent-color:var(--acc);height:44px}
+.slider output{font-family:Anton,sans-serif;font-size:28px;min-width:2.4em}
+.grid2{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:20px}
+.grid2e{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.grid2,.grid2e{grid-template-columns:minmax(0,1fr)}}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:560px;overflow:auto;align-content:start}
+.list button{width:100%;display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;font:15px Archivo,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;min-height:44px}
+.list button:hover,.list button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.list b{font-family:Anton,sans-serif;font-weight:400;font-size:18px;color:var(--acc)}
+.list small{color:var(--mute);display:block;font-size:13px}
+.big{font-family:Anton,sans-serif;font-size:21px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:26px;line-height:1.15}
+.stat span{font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);cursor:pointer;user-select:none;white-space:nowrap}
+th[aria-sort]:after{content:" ▾"}th[aria-sort=ascending]:after{content:" ▴"}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
+#tbl.nom .vc{display:none}
+tr.on td{background:color-mix(in srgb,var(--gold) 24%,transparent)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.tablebox{max-height:640px;overflow:auto;border:1px solid var(--line);border-radius:14px}
+.tablebox thead th{position:sticky;top:0;background:var(--bg)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.tablebox thead th{position:static}}
+.cmpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.cmpcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
+.cmpcard h3{font-size:22px;margin-right:44px;cursor:pointer}
+.cmpcard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:10px 0 0;font-size:14px}
+.cmpcard dt{color:var(--mute)}.cmpcard dd{margin:0;text-align:right;font-weight:700}
+.cmpcard dd.win{color:var(--acc)}
+.cmpcard .x2{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:18px}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:22px;color:var(--mute);text-align:center;display:grid;place-items:center}
+.empty.full{grid-column:1/-1}
+dialog{border:0;border-radius:18px;padding:0;max-width:600px;width:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0008}
+dialog::backdrop{background:#0b0204b3}
+.dlg-head{background:var(--band);color:var(--bandink);padding:22px 24px 18px;border-bottom:3px solid var(--gold)}
+.dlg-head h3{font-size:30px;line-height:1.1;margin:0 48px 6px 0}
+.dlg-body{padding:18px 24px 24px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:0}
+.facts dt{font-size:13px;color:var(--mute)}.facts dd{margin:0;font-weight:700;font-size:17px}
+.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.score{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.score b{font-family:Anton,sans-serif;font-weight:400;font-size:28px;display:block;line-height:1.1}
+.score span{font-size:13px;color:var(--mute)}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:var(--acc)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.links a.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:22px;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:calc(100% - 24px)}
+#toast.on{opacity:1}
+footer{background:var(--band);color:var(--bandink);padding:36px 0 48px;font-size:14px}
+footer a{color:#ffd9a0}
+footer ul{padding-left:18px}
+footer li{margin-bottom:6px}
+#loading{font-size:15px;color:#f0cfc8}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="top">
+<nav aria-label="Sections"><div class="wrap">
+<b>Box Office Marquee</b>
+<a href="#rankings">Rankings</a><a href="#world">By country</a><a href="#budget">Budget &amp; ROI</a><a href="#ratings">Ratings</a><a href="#franchises">Franchises</a><a href="#profiles">Studios &amp; directors</a><a href="#video">Home video</a><a href="#compare">Compare</a><a href="#films">All films</a><a href="#method">Method</a>
+</div></nav>
+<div class="bar"><div class="wrap">
+<label><span class="lbl">Measure</span><select id="measure" aria-label="Measure used by every chart">
+<option value="nom">Reported gross (nominal $)</option>
+<option value="cpiE">Inflation-adjusted, by year earned (US CPI)</option>
+<option value="tix">Ticket-price adjusted, by year earned</option>
+<option value="loc">Local terms: US CPI at home, local CPI and FX abroad</option>
+<option value="cpiR">Inflation-adjusted, by release year (simple)</option>
+<option value="adm">Tickets sold in US &amp; Canada (estimate)</option>
+</select></label>
+<span><span class="lbl">Colour by</span><span class="seg" data-ctl="color"><button aria-pressed="true" data-v="studio">Studio</button><button aria-pressed="false" data-v="director">Director</button></span></span>
+<div class="chips" id="chips" aria-live="polite"></div>
+</div></div>
+</div>
+
+<header><div class="wrap hero">
+<div>
+<h1>Endgame tops the box office. Adjust for inflation and Avatar, Titanic and Gone with the Wind pull ahead.</h1>
+<p>Avengers: Endgame and Avatar are the only films past $2.9 billion. Restate each dollar at the prices of the year it was earned and Avatar leads at about $4.5 billion, with Titanic and Gone with the Wind close behind. Count tickets instead and Gone with the Wind is out on its own.</p>
+<div class="kpis" id="kpis"></div>
+<p id="loading">Loading charts…</p>
+</div>
+<div id="heroChart" role="img" aria-label="Top eight films by reported gross and by inflation-adjusted gross"></div>
+</div></header>
+
+<section id="rankings"><div class="wrap">
+<div class="sh"><h2>The all-time rankings, year by year</h2><button class="link" data-share="rankings">Link to this view</button></div>
+<p class="lede">Drag the year, or press play, to see the chart as it stood at the end of each year, counting only money earned by then. Switch between ranked bars and a timeline of release dates. Click any film to highlight it on every chart.</p>
+<div class="controls">
+<span class="seg" data-ctl="rview"><button aria-pressed="true" data-v="bars">Ranked bars</button><button aria-pressed="false" data-v="time">Timeline</button></span>
+<span id="barOpts" class="controls" style="margin:0">
+<span><span class="lbl">Show</span><span class="seg" data-ctl="topn"><button aria-pressed="true" data-v="10">10</button><button aria-pressed="false" data-v="25">25</button><button aria-pressed="false" data-v="50">50</button></span></span>
+<span class="seg" data-ctl="split"><button aria-pressed="true" data-v="total">Total</button><button aria-pressed="false" data-v="split">Domestic / international</button></span>
+</span>
+</div>
+<div class="controls">
+<button class="btn pri" id="play" aria-label="Play through the years">▶ Play</button>
+<label class="slider"><span class="lbl">As of</span><input type="range" id="year" min="1937" max="2026" value="2026" aria-label="Year"><output id="yearOut">2026</output></label>
+</div>
+<div id="rankChart" class="chart"></div>
+<div class="legend" id="rankLegend"></div>
+<p class="note" id="rankNote"></p>
+</div></section>
+
+<section id="world"><div class="wrap">
+<div class="sh"><h2>The biggest film from each country</h2><button class="link" data-share="world">Link to this view</button></div>
+<p class="lede">Shaded by the gross of each country's top film, by lead production country. Click a country, on the map or in the list, to filter every chart on the page to the films it helped make, co-productions included.</p>
+<div class="grid2">
+<div id="mapChart" class="chart"></div>
+<ul class="list" id="champs"></ul>
+</div>
+</div></section>
+
+<section id="budget"><div class="wrap">
+<div class="sh"><h2>Budget against revenue</h2><button class="link" data-share="budget">Link to this view</button></div>
+<p class="lede">The flat ROI matrix puts budget against gross on log scales, so distance above a diagonal is the multiple. Roughly 2.5× is a common break-even rule of thumb, since cinemas keep about half the ticket money and marketing is extra. Switch to 3D to add a third axis, and use the camera presets to turn it.</p>
+<div class="controls">
+<span class="seg" data-ctl="bview"><button aria-pressed="true" data-v="flat">ROI matrix</button><button aria-pressed="false" data-v="3d">3D</button></span>
+<span id="opts3d" class="controls" style="margin:0" hidden>
+<label><span class="lbl">Depth</span><select id="zAxis"><option value="y">Release year</option><option value="rt">Rotten Tomatoes score</option><option value="ir">IMDb user rating</option><option value="intl">International share of gross</option></select></label>
+<span><span class="lbl">Camera</span><span class="seg" data-ctl="cam"><button aria-pressed="true" data-v="angle">Angled</button><button aria-pressed="false" data-v="top">Top (ROI)</button><button aria-pressed="false" data-v="side">Gross over time</button><button aria-pressed="false" data-v="front">Budget over time</button></span></span>
+</span>
+</div>
+<div id="budgetChart" class="chart"></div>
+<div class="legend" id="budgetLegend"></div>
+<p class="note" id="budgetNote"></p>
+</div></section>
+
+<section id="ratings"><div class="wrap">
+<div class="sh"><h2>Do good reviews sell tickets?</h2><button class="link" data-share="ratings">Link to this view</button></div>
+<p class="lede">Critics' scores against gross, or critics against audiences. Bubble size is the number of IMDb votes. The correlation is worked out on whatever is on screen, so try a country filter.</p>
+<div class="controls">
+<span class="seg" data-ctl="rmode"><button aria-pressed="true" data-v="gross">Rating vs gross</button><button aria-pressed="false" data-v="gap">Critics vs audience</button></span>
+<label id="rxWrap"><span class="lbl">Rating</span><select id="rx"><option value="rt">Rotten Tomatoes critics %</option><option value="mc">Metacritic</option><option value="ir">IMDb user rating</option></select></label>
+<span class="stat" id="corr" style="padding:6px 12px"></span>
+</div>
+<div id="ratingChart" class="chart"></div>
+</div></section>
+
+<section id="franchises"><div class="wrap">
+<div class="sh"><h2>Franchises</h2><button class="link" data-share="franchises">Link to this view</button></div>
+<p class="lede">Each block's area is its share of the total. Click a franchise to zoom in, then click a film for its card.</p>
+<div class="controls"><span class="seg" data-ctl="fview"><button aria-pressed="true" data-v="fr">Franchises only</button><button aria-pressed="false" data-v="all">Include standalone films</button></span></div>
+<div class="grid2">
+<div id="frChart" class="chart"></div>
+<ul class="list" id="frList"></ul>
+</div>
+</div></section>
+
+<section id="profiles"><div class="wrap">
+<div class="sh"><h2>Studios and directors</h2><button class="link" data-share="profiles">Link to this view</button></div>
+<p class="lede">Totals, hit rate and returns. A hit here means grossing at least 2.5× the budget. These are the most successful films ever, so hit rates run high: this shows who did best among the biggest films, not who makes hits most often.</p>
+<div class="controls">
+<span class="seg" data-ctl="ptype"><button aria-pressed="true" data-v="st">Studios</button><button aria-pressed="false" data-v="d">Directors</button></span>
+<label><span class="lbl">Profile</span><select id="pick" aria-label="Choose a studio or director"></select></label>
+</div>
+<div class="grid2e">
+<div id="profRank" class="chart"></div>
+<div><h3 id="profName"></h3><div class="stats" id="profStats"></div><div id="profChart" class="chart"></div></div>
+</div>
+</div></section>
+
+<section id="video"><div class="wrap">
+<div class="sh"><h2>Box office versus home video</h2><button class="link" data-share="video">Link to this view</button></div>
+<p class="lede">For the 20 best-selling US home video titles, each line runs from what the film took in North American cinemas to what it earned on VHS, DVD and Blu-ray. A red end to the right means the shelf beat the cinema. Family classics led: Aladdin earned about $748 million on video, more than three times its domestic box office.</p>
+<div id="videoChart" class="chart"></div>
+<p class="note">Video revenue is an estimate of US sales across all formats, from Wikipedia's list of best-selling films in the United States (compiled from The Numbers and trade press). Box office is domestic, lifetime and nominal. <strong>Streaming era:</strong> Frozen (2014) is the newest film on the list. Since the mid-2010s, home revenue has moved to digital purchases, rentals and streaming licences, which studios do not publish film by film, so later hits have no comparable figure. Treat the chart as a record of the disc era, not of how films earn at home today.</p>
+</div></section>
+
+<section id="compare"><div class="wrap">
+<div class="sh"><h2>Compare up to four films</h2><button class="link" data-share="compare">Link to this comparison</button></div>
+<p class="lede">Add films here or from any film's card. The best value in each row is marked in red.</p>
+<div class="controls">
+<input type="text" id="cmpIn" list="titles" placeholder="Type a film title" aria-label="Film to compare" style="flex:1;max-width:420px">
+<datalist id="titles"></datalist>
+<button class="btn pri" id="cmpAdd">Add</button>
+<button class="btn" id="cmpClear">Clear</button>
+</div>
+<div class="cmpgrid" id="cmpCards"></div>
+<div class="grid2e" id="cmpCharts"><div id="cmpMoney" class="chart"></div><div id="cmpRate" class="chart"></div></div>
+</div></section>
+
+<section id="films"><div class="wrap">
+<div class="sh"><h2 id="filmsH">All films</h2><button class="link" data-share="films">Link to this view</button></div>
+<p class="lede">Search, sort by any column, and click a row for ratings and links. The value column follows the measure chosen at the top.</p>
+<div class="controls"><input type="search" id="q" placeholder="Search title, director, studio, franchise or country" aria-label="Search films" style="flex:1;max-width:460px"></div>
+<div class="tablebox scroll"><table class="stack" id="tbl"><thead><tr>
+<th data-k="t">Film</th><th data-k="y" class="n">Year</th><th data-k="d">Director</th><th data-k="st">Studio</th><th data-k="ww" class="n">Reported</th><th data-k="val" class="n vc" id="valH">Measure</th><th data-k="b" class="n">Budget</th><th data-k="roi" class="n">Multiple</th><th data-k="rt" class="n">RT</th><th data-k="ir" class="n">IMDb</th>
+</tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<footer id="method"><div class="wrap">
+<h2 style="font-size:32px">Sources and method</h2>
+<p id="asof"></p>
+<ul>
+<li><b>Grosses.</b> The all-time top 100 come from <a href="https://www.the-numbers.com/box-office-records/worldwide/all-movies/cumulative/all-time">The Numbers</a>. Demon Slayer: Infinity Castle comes from <a href="https://www.boxofficemojo.com/title/tt32820897/">Box Office Mojo</a>. Classics, low-budget hits and the extra films from other countries use commonly reported Box Office Mojo and The Numbers figures, and their cards are marked as approximate.</li>
+<li><b>Budgets.</b> From <a href="https://www.the-numbers.com/movie/budgets/all">The Numbers budget list</a> and Wikidata, otherwise widely reported estimates. Marketing is not included.</li>
+<li><b>Year earned.</b> Lifetime grosses are split into the original run and major re-releases: 3D and anniversary reissues, the Star Wars Special Edition, and the Disney classics' reissues every seven years or so. Each part is then adjusted from its own year. The splits for the oldest films are estimates built from reported reissue grosses. Films with no major re-release count everything in their release year.</li>
+<li><b>Ticket prices.</b> Average US ticket prices by year from The Numbers and the National Association of Theatre Owners (via <a href="https://www.davemanuel.com/movie-ticket-prices-by-year.php">this compilation</a>), with missing years interpolated. 2025 and 2026 use $11.31.</li>
+<li><b>Tickets sold.</b> Domestic gross earned in each year, divided by that year's average US ticket price. US and Canada only, because there is no comparable price series for every other market.</li>
+<li><b>Local terms.</b> The domestic share uses US CPI. Each film's international share is converted to local currency at that year's exchange rate, inflated with local CPI, then converted back at the latest rate. For Hollywood films this uses a basket of the biggest overseas markets, weighted by era: Japan and Europe before 2000, then China rising to the largest share after 2012, with Russia dropped from 2022. Films made outside the US use their home country. CPI and exchange rates come from the <a href="https://data.worldbank.org/">World Bank</a> (FP.CPI.TOTL, PA.NUS.FCRF). 2026 extends each country's last annual inflation rate and holds 2025 exchange rates. Earnings before 1960 fall back to US CPI, and so do Iran and Argentina, because their official exchange rates differ sharply from market rates. Dollars earned overseas are split from domestic dollars by the film's overall domestic share, which is an approximation.</li>
+<li><b>Release-year CPI</b> is the simple method most charts use. It overstates films that were re-released many times, because their later money was earned at higher prices.</li>
+<li><b>Ratings and links.</b> IMDb, TMDB, Rotten Tomatoes and Wikipedia identifiers, plus Rotten Tomatoes and Metacritic scores, come from the <a href="https://query.wikidata.org/">Wikidata Query Service</a>. IMDb user ratings and vote counts come from <a href="https://datasets.imdbws.com/">IMDb's public datasets</a> (personal, non-commercial use). Toy Story 5's critic scores are left blank because Wikidata repeats Zootopia 2's.</li>
+<li><b>Home video.</b> <a href="https://en.wikipedia.org/wiki/List_of_best-selling_films_in_the_United_States">Wikipedia, best-selling films in the United States</a>.</li>
+<li><b>Franchises and countries.</b> Assigned by hand. Sony's Spider-Man films from 2017 on sit in the Marvel Cinematic Universe. Co-productions list every main production country.</li>
+<li><b>TMDB.</b> Its API needs a personal key, so each card links to the film's TMDB page instead.</li>
+</ul>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><div style="position:relative">
+<div class="dlg-head"><h3 id="dlgTitle"></h3><div id="dlgSub"></div><button class="x" id="dlgX" aria-label="Close">×</button></div>
+<div class="dlg-body" id="dlgBody"></div>
+</div></dialog>
+<div id="toast" role="status"></div>
+
+<script src="lib/plotly-4.2.0.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
