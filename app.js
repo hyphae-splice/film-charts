@@ -1,37 +1,39 @@
 {
 'use strict';
 const ASOF='16 December 2026';
+const SITE='https://hyphae-splice.github.io/film-charts/';
 const STUDIO={"Disney":"#2f6fde","Warner Bros.":"#1f9d55","Universal":"#d6338a","20th Century":"#f07c1b","Sony":"#8b5cf6","Paramount":"#d4a900","Lionsgate":"#0fa3a3","DreamWorks":"#7fb800","Asian studios":"#e5383b","Other":"#8f8a8a"};
 const DPAL=["#2f6fde","#e5383b","#1f9d55","#f07c1b","#8b5cf6","#d6338a","#0fa3a3","#d4a900","#7fb800","#5b4636"];
-const CN={USA:"United States",CHN:"China",GBR:"United Kingdom",NZL:"New Zealand",JPN:"Japan",IND:"India",KOR:"South Korea",HKG:"Hong Kong",FRA:"France",ITA:"Italy",ESP:"Spain",AUS:"Australia",SWE:"Sweden",MEX:"Mexico",RUS:"Russia",BRA:"Brazil",IRN:"Iran",ARG:"Argentina",DEU:"Germany"};
-const MLAB={nom:'Reported gross',cpiE:'2026 $, CPI by year earned',tix:'2026 $, ticket prices by year earned',loc:'2026 $, local terms',cpiR:'2026 $, CPI by release year',adm:'Tickets sold, US & Canada'};
-const MSHORT={nom:'Reported',cpiE:'CPI (year earned)',tix:'Ticket prices',loc:'Local terms',cpiR:'CPI (release year)',adm:'Tickets sold'};
-const IDX={nom:1,cpiE:2,tix:3,loc:4,adm:5};
+const CN={USA:"United States",CHN:"China",GBR:"United Kingdom",NZL:"New Zealand",JPN:"Japan",IND:"India",KOR:"South Korea",HKG:"Hong Kong",FRA:"France",ITA:"Italy",ESP:"Spain",AUS:"Australia",SWE:"Sweden",MEX:"Mexico",RUS:"Russia",BRA:"Brazil",IRN:"Iran",ARG:"Argentina",DEU:"Germany",ZAF:"South Africa",CAN:"Canada",THA:"Thailand",TUR:"Turkey",VNM:"Vietnam"};
+const MLAB={nom:'Reported gross',tix:'2026 $, adjusted by ticket prices in the year earned',adm:'Tickets sold, US & Canada'};
+const MSHORT={nom:'Reported',tix:'Ticket-price adjusted',adm:'Tickets sold'};
+const IDX={nom:1,tix:2,adm:3};
+const POSTER='https://image.tmdb.org/t/p/';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=(v,d=2)=>v==null?'–':v>=1e9?'$'+(v/1e9).toFixed(d)+'B':v>=1e6?'$'+(v/1e6).toFixed(v>=1e8?0:1)+'M':'$'+Math.round(v/1e3)+'K';
 const tickets=v=>v>=1e6?(v/1e6).toFixed(v>=1e8?0:1)+'M tickets':Math.round(v/1e3)+'K tickets';
+const num=v=>v>=1e9?(v/1e9).toFixed(1)+'B':v>=1e6?(v/1e6).toFixed(v>=1e8?0:1)+'M':v>=1e3?Math.round(v/1e3)+'K':String(v);
 const slug=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const mult=v=>v.toFixed(v<10?1:0)+'×';
 
 let F=[],DIRS=[],dcol={};
-const S={m:'nom',color:'studio',country:null,sel:null,cmp:[],year:2026,rview:'bars',topn:10,split:'total',bview:'flat',cam:'angle',z:'y',rmode:'gross',rx:'rt',fview:'fr',ptype:'st',pick:null,timer:null};
-try{const m=localStorage.getItem('fc-measure');if(m&&IDX[m]||m==='cpiR')S.m=m}catch(e){}
+const S={m:'tix',color:'studio',country:null,sel:null,cmp:[],year:2026,rview:'bars',topn:10,bview:'flat',cam:'angle',z:'y',rmode:'gross',rx:'rt',fview:'fr',ptype:'st',pick:null,timer:null,gview:'total',tfilm:null};
+try{const m=localStorage.getItem('fc-measure');if(m&&IDX[m])S.m=m}catch(e){}
+const EMBED=new URLSearchParams(location.search).get('embed');
 
 // ---------- values
-const nomAsOf=(f,Y)=>f.tr.reduce((s,t)=>t[0]<=Y?s+t[1]:s,0);
-function val(f,m=S.m,Y=2026){
-  if(m==='cpiR')return nomAsOf(f,Y)*f.cpiR/f.ww;
-  const k=IDX[m];return f.tr.reduce((s,t)=>t[0]<=Y?s+t[k]:s,0);
-}
+function val(f,m=S.m,Y=2026){const k=IDX[m];return f.tr.reduce((s,t)=>t[0]<=Y?s+t[k]:s,0)}
 const domPart=(f,v,m=S.m)=>m==='adm'?v:v*f.dom/f.ww;
 const isMoney=()=>S.m!=='adm';
 const fmtV=(v,m=S.m)=>m==='adm'?tickets(v):money(v);
-const budg=f=>(S.m==='nom'||S.m==='adm')?f.b:f.b26;
+const budg=f=>S.m==='tix'?f.b26:f.b;
 const grossForRoi=f=>S.m==='adm'?f.ww:val(f);
+const relFactor=f=>S.m==='tix'?f.tr[0][2]/Math.max(1,f.tr[0][1]):1;  // ticket-price factor for the release year
 const fmtT=v=>!isMoney()?(v>=1e6?(+(v/1e6).toFixed(1))+'M':(v/1e3)+'K'):v>=1e9?'$'+(+(v/1e9).toFixed(1))+'B':v>=1e6?'$'+(+(v/1e6).toFixed(0))+'M':v>=1e3?'$'+(v/1e3)+'K':'$'+v;
 const fmtM=v=>v>=1e9?'$'+(+(v/1e9).toFixed(1))+'B':v>=1e6?'$'+(+(v/1e6).toFixed(0))+'M':v>=1e3?'$'+(v/1e3)+'K':'$'+v;
-function linAx(max,fm=fmtT){const n=narrow()?3:6;const st=[1e6,2e6,5e6,1e7,2e7,5e7,1e8,2.5e8,5e8,1e9,2e9,5e9,1e10].find(x=>max/x<=n)||1e10;const v=[];for(let x=0;x<=max*1.04;x+=st)v.push(x);return{tickvals:v,ticktext:v.map(x=>x?fm(x):(fm===fmtT&&!isMoney()?'0':'$0'))}}
+function linAx(max,fm=fmtT){const n=narrow()?3:6;const st=[1e5,2e5,5e5,1e6,2e6,5e6,1e7,2e7,5e7,1e8,2.5e8,5e8,1e9,2e9,5e9,1e10,2e10].find(x=>max/x<=n)||2e10;const v=[];for(let x=0;x<=max*1.04;x+=st)v.push(x);return{tickvals:v,ticktext:v.map(x=>x?fm(x):(fm===fmtT&&!isMoney()?'0':fm===num?'0':'$0'))}}
 function logAx(lo,hi,dense,fm=fmtM){const v=[];for(let e=lo;e<=hi;e++)for(const m of dense?[1,2,5]:[1]){const x=m*10**e;if(x<=10**hi)v.push(x)}return{tickvals:v,ticktext:v.map(fm)}}
 
 // ---------- theme + plotting
@@ -40,7 +42,7 @@ const th=()=>({ink:dark()?'#f6eee6':'#1d0b0e',mute:dark()?'#c2aeb0':'#6b5458',gr
 const base=h=>{const t=th();return{height:h,paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:'Archivo, system-ui, sans-serif',color:t.ink,size:13},margin:{l:10,r:16,t:16,b:40},hoverlabel:{font:{family:'Archivo'}},showlegend:false}};
 const cfg={responsive:true,displayModeBar:false,displaylogo:false,topojsonURL:'topo/'};
 const narrow=()=>innerWidth<640;
-function P(id,d,l,c=cfg){const el=$(id);el.style.height=l.height+'px';return Plotly.react(el,d,l,c)}
+function P(id,d,l,c=cfg){const el=$(id);if(!el)return Promise.resolve();el.style.height=l.height+'px';return Plotly.react(el,d,l,c)}
 const colorOf=f=>S.color==='director'?(dcol[f.d]||'#b9aeae'):STUDIO[f.st];
 const H=()=>new Set([S.sel,...S.cmp].filter(x=>x!=null));
 const op=(f,hs,base=.9)=>hs.size?(hs.has(f.i)?1:.28):base;
@@ -49,49 +51,80 @@ const lcol=(f,hs)=>hs.has(f.i)?'#ffcc4d':th().card;
 const short=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
 const D=()=>S.country?F.filter(f=>f.cs.includes(S.country)):F;
 const hov=f=>`<b>${esc(f.n)}</b><br>${esc(f.d)} · ${esc(f.st)}<br>${MSHORT[S.m]}: ${fmtV(val(f))}`;
-function bind(id){const el=$(id);el.removeAllListeners?.('plotly_click');el.on('plotly_click',e=>{const p=e.points[0];if(!p)return;const i=p.customdata;if(typeof i==='number'&&F[i]){S.sel=i;openFilm(F[i]);drawLinked()}})}
+const rgba=(hex,a)=>{const n=parseInt(hex.slice(1),16);return`rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+function bind(id){const el=$(id);if(!el)return;el.removeAllListeners?.('plotly_click');el.on('plotly_click',e=>{const p=e.points[0];if(!p)return;const i=p.customdata;if(typeof i==='number'&&F[i]){S.sel=i;openFilm(F[i]);drawLinked()}})}
 
-function legend(el){
+function legend(el,extra=''){
   const items=S.color==='director'?DIRS.map(d=>[d,dcol[d]]).concat([['Other directors','#b9aeae']]):Object.entries(STUDIO);
-  $(el).innerHTML=items.map(([n,c])=>`<span><i style="background:${c}"></i>${esc(n)}</span>`).join('');
+  $(el).innerHTML=items.map(([n,c])=>`<span><i style="background:${c}"></i>${esc(n)}</span>`).join('')+extra;
+}
+// accessible data table under a chart
+function dataTable(id,caption,head,rows){
+  const el=$(id);if(!el)return;
+  el.innerHTML=`<summary>Show the data (${rows.length} rows)</summary><div class="tablebox"><table><caption class="sr">${esc(caption)}</caption><thead><tr>${head.map((h,k)=>`<th scope="col" class="${k?'n':''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,k)=>k?`<td class="n">${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
-
-// ---------- rankings
+// ---------- rankings: one view, domestic and international together
+function pie(r,frac,steps=28){ // a wedge from 12 o'clock, clockwise, as a pixel path
+  if(frac<=0)return null;
+  if(frac>=.999){let p='';for(let k=0;k<=steps;k++){const a=2*Math.PI*k/steps;p+=(k?'L':'M')+(r*Math.sin(a)).toFixed(1)+','+(r*Math.cos(a)).toFixed(1)}return p+'Z'}
+  const n=Math.max(2,Math.ceil(steps*frac));let p='M0,0';
+  for(let k=0;k<=n;k++){const a=2*Math.PI*frac*k/n;p+='L'+(r*Math.sin(a)).toFixed(1)+','+(r*Math.cos(a)).toFixed(1)}
+  return p+'Z';
+}
+function pieRest(r,frac,steps=28){ // the rest of the circle after a wedge of size frac
+  if(frac>=.999)return null;if(frac<=0)return pie(r,1,steps);
+  const n=Math.max(2,Math.ceil(steps*(1-frac)));let p='M0,0';
+  for(let k=0;k<=n;k++){const a=2*Math.PI*(frac+(1-frac)*k/n);p+='L'+(r*Math.sin(a)).toFixed(1)+','+(r*Math.cos(a)).toFixed(1)}
+  return p+'Z';
+}
 function drawRank(){
   const Y=S.year,hs=H(),t=th();
   $('barOpts').hidden=S.rview!=='bars';
   const pool=D().filter(f=>f.y<=Y).map(f=>({f,v:val(f,S.m,Y)})).filter(o=>o.v>0);
+  const adm=S.m==='adm';
   if(S.rview==='bars'){
     const rows=pool.sort((a,b)=>b.v-a.v).slice(0,S.topn).reverse();
     const n=narrow();const names=rows.map(o=>n?short(o.f.n,24):o.f.n);
     const h=Math.max(300,rows.length*(n?26:24)+70);
     const maxV=Math.max(1,...rows.map(o=>o.v));
-    let tr;
-    if(S.split==='split'&&S.m!=='adm'){
-      tr=[{type:'bar',orientation:'h',y:names,x:rows.map(o=>domPart(o.f,o.v)),marker:{color:rows.map(o=>colorOf(o.f)),opacity:rows.map(o=>op(o.f,hs,1)),line:{color:rows.map(o=>lcol(o.f,hs)),width:rows.map(o=>hs.has(o.f.i)?2:0)}},customdata:rows.map(o=>o.f.i),hovertext:rows.map(o=>`<b>${esc(o.f.n)}</b><br>Domestic: ${fmtV(domPart(o.f,o.v))}`),hovertemplate:'%{hovertext}<extra></extra>'},
-          {type:'bar',orientation:'h',y:names,x:rows.map(o=>o.v-domPart(o.f,o.v)),marker:{color:rows.map(o=>colorOf(o.f)),opacity:rows.map(o=>op(o.f,hs,1)*.45)},customdata:rows.map(o=>o.f.i),hovertext:rows.map(o=>`<b>${esc(o.f.n)}</b><br>International: ${fmtV(o.v-domPart(o.f,o.v))}`),hovertemplate:'%{hovertext}<extra></extra>'}];
-    }else{
-      tr=[{type:'bar',orientation:'h',y:names,x:rows.map(o=>o.v),marker:{color:rows.map(o=>colorOf(o.f)),opacity:rows.map(o=>op(o.f,hs,1)),line:{color:rows.map(o=>lcol(o.f,hs)),width:rows.map(o=>hs.has(o.f.i)?3:0)}},customdata:rows.map(o=>o.f.i),
-        text:rows.map(o=>fmtV(o.v).replace(' tickets','')),textposition:'outside',cliponaxis:false,hovertext:rows.map(o=>hov(o.f)+(Y<2026?`<br>Earned by ${Y}: ${fmtV(o.v)}`:'')),hovertemplate:'%{hovertext}<extra></extra>'}];
-    }
+    const extra=o=>(Y<2026?`<br>Earned by ${Y}: ${fmtV(o.v)}`:'');
+    const tr=[{type:'bar',orientation:'h',name:'Domestic',y:names,x:rows.map(o=>domPart(o.f,o.v)),marker:{color:rows.map(o=>colorOf(o.f)),opacity:rows.map(o=>op(o.f,hs,1)),line:{color:rows.map(o=>lcol(o.f,hs)),width:rows.map(o=>hs.has(o.f.i)?2:0)}},customdata:rows.map(o=>o.f.i),
+      text:adm?rows.map(o=>fmtV(o.v).replace(' tickets','')):undefined,textposition:adm?'outside':undefined,cliponaxis:false,
+      hovertext:rows.map(o=>adm?hov(o.f)+extra(o):`<b>${esc(o.f.n)}</b><br>Domestic (US & Canada): ${fmtV(domPart(o.f,o.v))} · ${Math.round(o.f.dom/o.f.ww*100)}%<br>Total: ${fmtV(o.v)}${extra(o)}`),hovertemplate:'%{hovertext}<extra></extra>'}];
+    if(!adm)tr.push({type:'bar',orientation:'h',name:'International',y:names,x:rows.map(o=>o.v-domPart(o.f,o.v)),marker:{color:rows.map(o=>rgba(colorOf(o.f),.38)),opacity:rows.map(o=>op(o.f,hs,1)),line:{color:rows.map(o=>colorOf(o.f)),width:1}},customdata:rows.map(o=>o.f.i),
+      text:rows.map(o=>fmtV(o.v)),textposition:'outside',cliponaxis:false,
+      hovertext:rows.map(o=>`<b>${esc(o.f.n)}</b><br>International: ${fmtV(o.v-domPart(o.f,o.v))} · ${100-Math.round(o.f.dom/o.f.ww*100)}%<br>Total: ${fmtV(o.v)}${extra(o)}`),hovertemplate:'%{hovertext}<extra></extra>'});
     const emptyA=rows.length?[]:[{xref:'paper',yref:'paper',x:.5,y:.5,showarrow:false,text:'No films in this dataset were released by '+Y+(S.country?' in '+esc(CN[S.country]):''),font:{size:15,color:t.mute}}];
-    P('rankChart',tr,{...base(h),annotations:emptyA,barmode:'stack',bargap:.22,margin:{l:10,r:64,t:10,b:40},xaxis:{...linAx(maxV),range:[0,maxV*1.14],gridcolor:t.grid,zeroline:false},yaxis:{automargin:true,type:'category',tickfont:{size:12}},transition:S.timer?{duration:0}:undefined}).then(()=>bind('rankChart'));
+    P('rankChart',tr,{...base(h),annotations:emptyA,barmode:'stack',bargap:.22,margin:{l:10,r:70,t:10,b:40},xaxis:{...linAx(maxV),range:[0,maxV*1.15],gridcolor:t.grid,zeroline:false},yaxis:{automargin:true,type:'category',tickfont:{size:12}}}).then(()=>bind('rankChart'));
+    dataTable('rankData','Rankings',['Film','Year','Domestic','International','Total'],[...rows].reverse().map(o=>[o.f.n,o.f.y,fmtV(domPart(o.f,o.v)),adm?'–':fmtV(o.v-domPart(o.f,o.v)),fmtV(o.v)]));
   }else{
     const rows=pool.filter(o=>o.f.src==='tn'||o.f.ww>1.5e8);
-    const x=[],y=[];rows.forEach(o=>{x.push(o.f.y+.5,o.f.y+.5,null);y.push(0,o.v,null)});
     const top=[...rows].sort((a,b)=>b.v-a.v).slice(0,narrow()?3:8);
     const maxV=Math.max(1,...rows.map(o=>o.v));
-    P('rankChart',[{type:'scatter',mode:'lines',x,y,line:{color:t.grid,width:2},hoverinfo:'skip'},
-      {type:'scatter',mode:'markers',x:rows.map(o=>o.f.y+.5),y:rows.map(o=>o.v),customdata:rows.map(o=>o.f.i),
-       marker:{size:rows.map(o=>Math.max(7,Math.sqrt(o.v/maxV)*30)),color:rows.map(o=>colorOf(o.f)),opacity:rows.map(o=>op(o.f,hs)),line:{color:rows.map(o=>lcol(o.f,hs)),width:rows.map(o=>lw(o.f,hs))}},
-       hovertext:rows.map(o=>hov(o.f)),hovertemplate:'%{hovertext}<extra></extra>'}],
-      {...base(narrow()?420:540),margin:{l:64,r:20,t:24,b:40},xaxis:{gridcolor:t.grid,range:[1935,2027.5],zeroline:false},yaxis:{...linAx(maxV),range:[0,maxV*1.12],gridcolor:t.grid},
-       annotations:top.map(o=>({x:o.f.y+.5,y:o.v,text:esc(short(o.f.n,22)),showarrow:true,arrowhead:0,ax:0,ay:-20,font:{size:12,color:t.ink},bgcolor:t.card,borderpad:2}))}).then(()=>bind('rankChart'));
+    const R=o=>Math.max(5,Math.sqrt(o.v/maxV)*(narrow()?13:19));
+    const shapes=[];
+    // stems
+    rows.forEach(o=>shapes.push({type:'line',xref:'x',yref:'y',x0:o.f.y+.5,x1:o.f.y+.5,y0:0,y1:o.v,line:{color:t.grid,width:1.5},layer:'below'}));
+    // pies, smallest on top
+    [...rows].sort((a,b)=>b.v-a.v).forEach(o=>{
+      const c=colorOf(o.f),hl=hs.has(o.f.i),dim=hs.size&&!hl,fr=adm?1:o.f.dom/o.f.ww,r=R(o);
+      const common={type:'path',xref:'x',yref:'y',xsizemode:'pixel',ysizemode:'pixel',xanchor:o.f.y+.5,yanchor:o.v,opacity:dim?.3:1};
+      const a=pie(r,fr),b=adm?null:pieRest(r,fr);
+      if(b)shapes.push({...common,path:b,fillcolor:rgba(c,.3),line:{color:c,width:1}});
+      if(a)shapes.push({...common,path:a,fillcolor:c,line:{color:c,width:1}});
+      shapes.push({...common,path:pie(r+(hl?2:.5),1),fillcolor:'rgba(0,0,0,0)',line:{color:hl?'#ffcc4d':t.card,width:hl?3:1}});
+    });
+    P('rankChart',[{type:'scatter',mode:'markers',x:rows.map(o=>o.f.y+.5),y:rows.map(o=>o.v),customdata:rows.map(o=>o.f.i),
+       marker:{size:rows.map(o=>R(o)*2),color:'rgba(0,0,0,0.01)',line:{width:0}},
+       hovertext:rows.map(o=>`<b>${esc(o.f.n)}</b> (${o.f.y})<br>${esc(o.f.st)}<br>Total: ${fmtV(o.v)}`+(adm?'':`<br>Domestic ${fmtV(domPart(o.f,o.v))} (${Math.round(o.f.dom/o.f.ww*100)}%) · International ${fmtV(o.v-domPart(o.f,o.v))}`)),hovertemplate:'%{hovertext}<extra></extra>'}],
+      {...base(narrow()?440:580),shapes,margin:{l:64,r:20,t:30,b:40},xaxis:{gridcolor:t.grid,range:[1935,2028],zeroline:false},yaxis:{...linAx(maxV),range:[0,maxV*1.12],gridcolor:t.grid},
+       annotations:top.map(o=>({x:o.f.y+.5,y:o.v,text:esc(short(o.f.n,22)),showarrow:true,arrowhead:0,ax:0,ay:-R(o)-14,font:{size:12,color:t.ink},bgcolor:t.card,borderpad:2}))}).then(()=>bind('rankChart'));
+    dataTable('rankData','Timeline',['Film','Year','Domestic share','Total'],[...rows].sort((a,b)=>b.v-a.v).map(o=>[o.f.n,o.f.y,Math.round(o.f.dom/o.f.ww*100)+'%',fmtV(o.v)]));
   }
-  legend('rankLegend');
-  const notes={nom:'Reported dollars, as earned.',cpiE:'Each year’s takings restated in 2026 dollars with US CPI for that year.',tix:'Each year’s takings scaled by how much US ticket prices have risen since.',loc:'Domestic takings use US CPI; overseas takings use local inflation and exchange rates.',cpiR:'All takings restated from the release year, which overstates heavily re-released classics.',adm:'Estimated US and Canada tickets: domestic takings divided by each year’s average ticket price. The domestic/international split does not apply.'};
-  $('rankNote').textContent=(Y<2026?`As of the end of ${Y}, counting only films released by then and money earned by then. Only the ${F.length} films tracked here can appear, so early years show the classics in this dataset rather than every hit of the time. `:'')+notes[S.m]+(S.country?` Showing films from ${CN[S.country]}.`:'');
+  legend('rankLegend',adm?'':`<span class="key"><i class="pie"></i>Solid: US &amp; Canada · pale: international</span>`);
+  const notes={nom:'Reported dollars, as earned.',tix:'Each year’s takings scaled by how much the average US ticket has risen since, so a re-release counts at its own year’s prices.',adm:'Estimated US and Canada tickets: domestic takings divided by each year’s average ticket price. There is no international split for this measure.'};
+  $('rankNote').textContent=(Y<2026?`As of the end of ${Y}, counting only films released by then and money earned by then. Only the ${F.length} films tracked here can appear, so early years show the classics in this dataset rather than every hit of the time. `:'')+notes[S.m]+(S.rview==='time'&&!adm?' Each dot is a pie: the solid slice is the US and Canada share, the pale slice is the rest of the world.':'')+(S.country?` Showing films from ${CN[S.country]}.`:'');
 }
 function setYear(y){S.year=y;$('year').value=y;$('yearOut').textContent=y;drawRank()}
 function togglePlay(){
@@ -109,11 +142,12 @@ function drawMap(){
   const rows=Object.values(best).sort((a,b)=>val(b,mm)-val(a,mm));
   P('mapChart',[{type:'choropleth',locationmode:'ISO-3',locations:rows.map(f=>f.c),z:rows.map(f=>Math.log10(val(f,mm))),customdata:rows.map(f=>f.c),
     hovertext:rows.map(f=>`<b>${esc(CN[f.c]||f.c)}</b><br>${esc(f.n)}<br>${money(val(f,mm))} · ${cnt[f.c]} film${cnt[f.c]>1?'s':''} in dataset<br>Click to filter the page`),hovertemplate:'%{hovertext}<extra></extra>',
-    colorscale:[[0,'#f6c9a8'],[.5,'#e5383b'],[1,'#4a0612']],zmin:7.3,zmax:9.7,marker:{line:{color:rows.map(f=>f.c===S.country?'#ffcc4d':t.card),width:rows.map(f=>f.c===S.country?3:.6)}},
-    colorbar:{tickvals:[7.5,8,8.5,9,9.5],ticktext:['$30M','$100M','$300M','$1B','$3B'],thickness:10,len:.7,outlinewidth:0,tickfont:{color:t.ink}}}],
+    colorscale:[[0,'#f6c9a8'],[.5,'#e5383b'],[1,'#4a0612']],zmin:7,zmax:9.8,marker:{line:{color:rows.map(f=>f.c===S.country?'#ffcc4d':t.card),width:rows.map(f=>f.c===S.country?3:.6)}},
+    colorbar:{tickvals:[7,7.5,8,8.5,9,9.5],ticktext:['$10M','$30M','$100M','$300M','$1B','$3B'],thickness:10,len:.7,outlinewidth:0,tickfont:{color:t.ink}}}],
     {...base(narrow()?320:520),margin:{l:0,r:0,t:0,b:0},geo:{projection:{type:'natural earth'},showframe:false,showcoastlines:false,showcountries:true,countrycolor:t.grid,showland:true,landcolor:t.land,bgcolor:'rgba(0,0,0,0)',lataxis:{range:[-58,85]}}},{...cfg,scrollZoom:false})
   .then(()=>{const el=$('mapChart');el.removeAllListeners?.('plotly_click');el.on('plotly_click',e=>{const c=e.points[0]?.location;if(c)setCountry(S.country===c?null:c)})});
   $('champs').innerHTML=rows.map(f=>`<li><button data-c="${esc(f.c)}" aria-pressed="${f.c===S.country}"><b>${esc(f.c)}</b><span>${esc(f.n)} <small>${esc(CN[f.c]||f.c)} · ${cnt[f.c]} film${cnt[f.c]>1?'s':''} · ${esc(f.d)}</small></span><span class="big">${money(val(f,mm))}</span></button></li>`).join('');
+  dataTable('mapData','Biggest film by country',['Country','Film','Films in dataset',MSHORT[mm]],rows.map(f=>[CN[f.c]||f.c,f.n,cnt[f.c],money(val(f,mm))]));
 }
 
 // ---------- budget: ROI flat + 3D
@@ -123,26 +157,27 @@ function drawBudget(){
   const rows=D().filter(f=>f.b>0);
   const groups={};rows.forEach(f=>{const g=S.color==='director'?(dcol[f.d]?f.d:'Other directors'):f.st;(groups[g]=groups[g]||[]).push(f)});
   const gv=grossForRoi,bv=budg;
-  const hovB=f=>`<b>${esc(f.n)}</b><br>Budget ${money(bv(f))} → ${money(gv(f))}<br>${(gv(f)/bv(f)).toFixed(gv(f)/bv(f)<10?1:0)}× budget · ${esc(f.st)}`;
+  const hovB=f=>`<b>${esc(f.n)}</b><br>Budget ${money(bv(f))} → ${money(gv(f))}<br>${mult(gv(f)/bv(f))} budget · ${esc(f.st)}`;
   const lines=[[1,'1× (budget back)'],[2.5,'2.5× break-even'],[10,'10×'],[100,'100×'],[1000,'1,000×']];
-  const adjNote=S.m==='nom'?'':S.m==='adm'?'Tickets sold has no budget equivalent, so this chart shows reported dollars. ':'Gross uses the chosen measure; budgets are restated with US CPI by release year. ';
+  const adjNote=S.m==='nom'?'':S.m==='adm'?'Tickets sold has no budget equivalent, so this chart shows reported dollars. ':'Gross and budgets are both scaled by US ticket prices, so the multiples match reported dollars. ';
   $('budgetNote').textContent=adjNote+(S.bview==='3d'?'The Top (ROI) camera looks straight down on budget and gross, which is the ROI matrix with the diagonals drawn on the floor.':'Labelled films mark the extremes: tiny horror budgets, and the costliest flops.');
+  const adjLab=S.m==='tix'?' (2026 $)':'';
   if(S.bview==='flat'){
     const lt=lines.map(([m])=>({type:'scatter',mode:'lines',x:[1e4,3e9],y:[1e4*m,3e9*m],line:{color:m===2.5?'#e5383b':t.mute,width:m===2.5?1.6:1,dash:m===2.5?'solid':'dot'},hoverinfo:'skip'}));
     const pts=Object.entries(groups).map(([g,fs])=>({type:'scatter',mode:'markers',name:g,x:fs.map(bv),y:fs.map(gv),customdata:fs.map(f=>f.i),
-      marker:{size:fs.map(f=>hs.has(f.i)?16:11),color:fs.map(colorOf),opacity:fs.map(f=>op(f,hs,.88)),line:{color:fs.map(f=>lcol(f,hs)),width:fs.map(f=>lw(f,hs))}},hovertext:fs.map(hovB),hovertemplate:'%{hovertext}<extra></extra>'}));
+      marker:{size:fs.map(f=>hs.has(f.i)?16:10),color:fs.map(colorOf),opacity:fs.map(f=>op(f,hs,.85)),line:{color:fs.map(f=>lcol(f,hs)),width:fs.map(f=>lw(f,hs))}},hovertext:fs.map(hovB),hovertemplate:'%{hovertext}<extra></extra>'}));
     const ann=lines.map(([m,n])=>{const x0=Math.min(2.4e9,1.5e10/m);return{x:Math.log10(x0),y:Math.log10(x0*m),text:n,showarrow:false,font:{size:11,color:m===2.5?'#e5383b':t.mute},xanchor:'right',yanchor:'bottom'}});
     const flag={'Paranormal Activity':[-10,-24],'The Blair Witch Project':[-10,-24],'The Marvels':[44,28],'John Carter':[-56,34],'Snow White and the Seven Dwarfs':[-10,-24],'Ne Zha 2':[-10,-24],'Hi, Mom':[-30,-26]};
     const fa=rows.filter(f=>flag[f.t]&&!(f.t==='Snow White and the Seven Dwarfs'&&f.y!==1937)).map(f=>({x:Math.log10(bv(f)),y:Math.log10(gv(f)),text:esc(f.t),showarrow:true,arrowhead:0,ax:flag[f.t][0],ay:flag[f.t][1],font:{size:12,color:t.ink},bgcolor:t.card}));
     P('budgetChart',[...lt,...pts],{...base(narrow()?460:620),margin:{l:64,r:20,t:16,b:56},
-      xaxis:{type:'log',title:{text:'Production budget'+(S.m!=='nom'&&S.m!=='adm'?' (2026 $)':'')},range:[4,9.5],...logAx(4,9,!narrow()),gridcolor:t.grid},
-      yaxis:{type:'log',title:{text:'Worldwide gross'+(S.m!=='nom'&&S.m!=='adm'?' ('+MSHORT[S.m]+')':'')},range:[7,10.2],...logAx(7,10,!narrow()),gridcolor:t.grid},
+      xaxis:{type:'log',title:{text:'Production budget'+adjLab},range:[4,9.6],...logAx(4,9,!narrow()),gridcolor:t.grid},
+      yaxis:{type:'log',title:{text:'Worldwide gross'+adjLab},range:[6.8,10.3],...logAx(7,10,!narrow()),gridcolor:t.grid},
       annotations:[...ann,...(narrow()?[]:fa)]}).then(()=>bind('budgetChart'));
   }else{
     const zv=f=>S.z==='intl'?(f.ww-f.dom)/f.ww*100:f[S.z];
     const r3=rows.filter(f=>zv(f)!=null);
     const zs=r3.map(zv),zmin=Math.min(...zs);
-    const ztitle={y:'Release year',rt:'Rotten Tomatoes %',ir:'IMDb user rating',intl:'International share %'}[S.z];
+    const ztitle={y:'Release year',rt:'Rotten Tomatoes %',ir:'IMDb user rating',intl:'International share %',rn:'Runtime (minutes)'}[S.z];
     const ax=(title,log,lo,hi)=>({title:{text:title},type:log?'log':'linear',...(log?logAx(lo,hi,false):{}),gridcolor:t.grid,zerolinecolor:t.grid,backgroundcolor:'rgba(0,0,0,0)',showbackground:false,color:t.ink});
     const floor=lines.map(([m])=>{const x0=Math.max(1e4,1e7/m),x1=Math.min(3e9,1.6e10/m);return{type:'scatter3d',mode:'lines',x:[x0,x1],y:[x0*m,x1*m],z:[zmin,zmin],line:{color:m===2.5?'#e5383b':t.mute,width:m===2.5?4:2,dash:m===2.5?'solid':'dot'},hoverinfo:'skip',showlegend:false}});
     const cams={angle:{eye:{x:1.6,y:-1.6,z:.8},up:{x:0,y:0,z:1}},top:{eye:{x:0,y:0,z:1.6},up:{x:0,y:1,z:0}},side:{eye:{x:1.6,y:0,z:0},up:{x:0,y:0,z:1}},front:{eye:{x:0,y:-1.6,z:0},up:{x:0,y:0,z:1}}};
@@ -152,9 +187,10 @@ function drawBudget(){
     const hl=r3.filter(f=>hs.has(f.i));
     if(hl.length)pts.push({type:'scatter3d',mode:'markers+text',name:'Highlighted',x:hl.map(bv),y:hl.map(gv),z:hl.map(zv),text:hl.map(f=>esc(f.n)),textposition:'top center',textfont:{color:t.ink,size:12},customdata:hl.map(f=>f.i),marker:{size:12,color:'#ffcc4d',line:{color:t.ink,width:1}},hovertext:hl.map(hovB),hovertemplate:'%{hovertext}<extra></extra>',showlegend:false});
     P('budgetChart',[...floor,...pts],{...base(narrow()?480:640),showlegend:!narrow(),legend:{font:{size:12},bgcolor:'rgba(0,0,0,0)',x:0,y:1,xanchor:'left'},margin:{l:0,r:0,t:0,b:0},
-      scene:{xaxis:{...ax('Budget',true,4,9),range:[4,9.5],visible:S.cam!=='side'},yaxis:{...ax('Worldwide gross',true,7,10),range:[7,10.2],visible:S.cam!=='front'},zaxis:{...ax(ztitle,false),visible:S.cam!=='top'},camera:cam,aspectmode:'manual',aspectratio:S.cam==='angle'?{x:1,y:1,z:1}:{x:1.7,y:1.7,z:1.7}}},{...cfg,displayModeBar:true,modeBarButtonsToRemove:['toImage','resetCameraLastSave3d']}).then(()=>bind('budgetChart'));
+      scene:{xaxis:{...ax('Budget'+adjLab,true,4,9),range:[4,9.6],visible:S.cam!=='side'},yaxis:{...ax('Worldwide gross'+adjLab,true,7,10),range:[6.8,10.3],visible:S.cam!=='front'},zaxis:{...ax(ztitle,false),visible:S.cam!=='top'},camera:cam,aspectmode:'manual',aspectratio:S.cam==='angle'?{x:1,y:1,z:1}:{x:1.7,y:1.7,z:1.7}}},{...cfg,displayModeBar:true,modeBarButtonsToRemove:['toImage','resetCameraLastSave3d']}).then(()=>bind('budgetChart'));
   }
   legend('budgetLegend');
+  dataTable('budgetData','Budget against gross',['Film','Budget'+adjLab,'Gross'+adjLab,'Multiple'],[...rows].sort((a,b)=>gv(b)/bv(b)-gv(a)/bv(a)).map(f=>[f.n,money(bv(f)),money(gv(f)),mult(gv(f)/bv(f))]));
 }
 
 // ---------- ratings
@@ -180,6 +216,96 @@ function drawRatings(){
   }
   P('ratingChart',tr,{...base(narrow()?440:560),margin:{l:70,r:20,t:16,b:56},xaxis:{title:{text:xt},gridcolor:t.grid,zeroline:false},
     yaxis:ylog?{type:'log',title:{text:yt},...logAx(isMoney()?7:5,isMoney()?10:9,true,fmtT),gridcolor:t.grid}:{title:{text:yt},gridcolor:t.grid,zeroline:false},annotations:ann}).then(()=>bind('ratingChart'));
+  dataTable('ratingData','Ratings',['Film','Rotten Tomatoes','Metacritic','IMDb',MSHORT[S.m]],rows.map(f=>[f.n,f.rt!=null?f.rt+'%':'–',f.mc??'–',f.ir??'–',fmtV(val(f))]));
+}
+
+// ---------- genres
+function drawGenres(){
+  const t=th();const rows=D().filter(f=>f.g);
+  const G={};rows.forEach(f=>f.g.forEach(g=>{(G[g]=G[g]||[]).push(f)}));
+  const ent=Object.entries(G).map(([g,fs])=>{const m=fs.filter(f=>f.b>0).map(f=>f.ww/f.b).sort((a,b)=>a-b);return{g,fs,tot:fs.reduce((s,f)=>s+val(f),0),med:m.length?m[Math.floor(m.length/2)]:null,rn:fs.filter(f=>f.rn).reduce((s,f,_,a)=>s+f.rn/a.length,0)}}).sort((a,b)=>b.tot-a.tot);
+  const GCOL=['#c8102e','#2f6fde','#1f9d55','#f07c1b','#8b5cf6','#d4a900','#0fa3a3','#d6338a','#7fb800','#5b4636'];
+  const topG=ent.slice(0,9).map(e=>e.g);
+  if(S.gview==='total'){
+    const r=[...ent].reverse();
+    P('genreChart',[{type:'bar',orientation:'h',y:r.map(e=>e.g),x:r.map(e=>e.tot),marker:{color:r.map(e=>topG.includes(e.g)?GCOL[topG.indexOf(e.g)]:'#b9aeae')},
+      text:r.map(e=>`${e.fs.length} films${e.med?' · median '+mult(e.med):''}`),textposition:'auto',insidetextanchor:'end',textfont:{size:11},
+      hovertext:r.map(e=>`<b>${esc(e.g)}</b><br>${e.fs.length} films · ${fmtV(e.tot)}<br>Median multiple of budget: ${e.med?mult(e.med):'–'}<br>Average runtime: ${Math.round(e.rn)} min<br>Biggest: ${esc([...e.fs].sort((a,b)=>val(b)-val(a))[0].n)}`),hovertemplate:'%{hovertext}<extra></extra>'}],
+      {...base(Math.max(360,r.length*26+60)),margin:{l:10,r:20,t:10,b:40},xaxis:{...linAx(Math.max(...r.map(e=>e.tot))),gridcolor:t.grid},yaxis:{automargin:true,type:'category'}});
+    $('genreNote').textContent='A film counts once in each genre IMDb gives it (up to three), so the bars add up to more than the total. The median multiple is worldwide gross divided by budget, in reported dollars.';
+  }else{
+    const dec=[...new Set(rows.map(f=>Math.floor(f.y/10)*10))].sort();
+    const tr=[...topG,'Other'].map((g,k)=>({type:'bar',name:g,x:dec.map(d=>d+'s'),y:dec.map(d=>{const fs=rows.filter(f=>Math.floor(f.y/10)*10===d);const tot=fs.reduce((s,f)=>s+val(f)*f.g.length,0)||1;
+      const part=fs.reduce((s,f)=>s+(g==='Other'?f.g.filter(x=>!topG.includes(x)).length:f.g.includes(g)?1:0)*val(f),0);return part/tot*100}),marker:{color:g==='Other'?'#b9aeae':GCOL[k]},hovertemplate:`${esc(g)}, %{x}: %{y:.0f}%<extra></extra>`}));
+    P('genreChart',tr,{...base(narrow()?420:480),barmode:'stack',showlegend:true,legend:{orientation:'h',y:1.02,yanchor:'bottom',x:0},margin:{l:44,r:10,t:60,b:40},yaxis:{range:[0,100],ticksuffix:'%',gridcolor:t.grid},xaxis:{type:'category'}});
+    $('genreNote').textContent='Share of each decade’s total ('+MSHORT[S.m].toLowerCase()+') by genre tag, for the films in this dataset. Early decades hold only a few classics, so their bars rest on very few films.';
+  }
+  dataTable('genreData','Genres',['Genre','Films',MSHORT[S.m],'Median multiple','Average runtime'],ent.map(e=>[e.g,e.fs.length,fmtV(e.tot),e.med?mult(e.med):'–',Math.round(e.rn)+' min']));
+}
+
+// ---------- opening weekend against final domestic gross
+function drawOpen(){
+  const t=th(),hs=H();
+  const rows=D().filter(f=>f.op);
+  const ad=S.m==='adm';
+  const ox=f=>ad?f.opt:f.op*relFactor(f), oy=f=>ad?val(f,'adm'):f.dom*relFactor(f);
+  if(!rows.length){Plotly.purge('openChart');$('openChart').style.height='auto';$('openChart').innerHTML='<p class="empty" style="margin:16px">None of the films shown had one of the 100 biggest opening weekends.</p>';$('openData').innerHTML='';return}
+  if(!$('openChart').data)$('openChart').innerHTML='';
+  const legs=rows.map(f=>({f,l:f.dom/f.op})).sort((a,b)=>b.l-a.l);
+  const lab=[...legs.slice(0,3),...legs.slice(-3)];
+  const mx=Math.max(...rows.map(ox))*1.08,my=Math.max(...rows.map(oy))*1.08;
+  const guides=[2,3,4,5].map(m=>({type:'scatter',mode:'lines+text',x:[0,Math.min(mx,my/m)],y:[0,Math.min(mx,my/m)*m],text:['',m+'×'],textposition:'top left',textfont:{size:11,color:t.mute},line:{color:m===3?'#e5383b':t.mute,width:1,dash:'dot'},hoverinfo:'skip'}));
+  P('openChart',[...guides,{type:'scatter',mode:'markers',x:rows.map(ox),y:rows.map(oy),customdata:rows.map(f=>f.i),marker:{size:rows.map(f=>hs.has(f.i)?16:11),color:rows.map(colorOf),opacity:rows.map(f=>op(f,hs,.85)),line:{color:rows.map(f=>lcol(f,hs)),width:rows.map(f=>lw(f,hs))}},
+    hovertext:rows.map(f=>`<b>${esc(f.n)}</b><br>Opening weekend: ${ad?tickets(f.opt):money(ox(f))}<br>Final domestic: ${ad?tickets(oy(f)):money(oy(f))}<br>${mult(f.dom/f.op)} the opening`),hovertemplate:'%{hovertext}<extra></extra>'}],
+    {...base(narrow()?420:540),margin:{l:84,r:20,t:16,b:56},xaxis:{title:{text:'Opening weekend, US & Canada'+(S.m==='tix'?' (2026 $)':'')},...linAx(mx,ad?num:fmtM),range:[0,mx],gridcolor:t.grid,zeroline:false},yaxis:{title:{text:'Final domestic gross'+(S.m==='tix'?' (2026 $)':ad?' (tickets)':'')},...linAx(my,ad?num:fmtM),range:[0,my],gridcolor:t.grid,zeroline:false},
+     annotations:narrow()?[]:lab.map((o,k)=>({x:ox(o.f),y:oy(o.f),text:esc(short(o.f.n,24))+' '+mult(o.l),showarrow:true,arrowhead:0,ax:k<3?-40:40,ay:k<3?-24:20,font:{size:11,color:t.ink},bgcolor:t.card}))}).then(()=>bind('openChart'));
+  dataTable('openData','Opening weekends',['Film','Opening weekend','Final domestic','Multiple'],legs.map(o=>[o.f.n,money(o.f.op),money(o.f.dom),mult(o.l)]));
+}
+
+// ---------- tickets by country
+const TC={USA:'US & Canada',FRA:'France',DEU:'Germany',KOR:'South Korea'};
+const TCOL={USA:'#5c0f1b',FRA:'#2f6fde',DEU:'#d4a900',KOR:'#1f9d55'};
+const tixOf=f=>({USA:val(f,'adm'),...(f.ad||{})});
+function drawTickets(){
+  const t=th(),hs=H();
+  const rows=D().filter(f=>f.ad).map(f=>({f,a:tixOf(f)})).map(o=>({...o,tot:Object.values(o.a).reduce((s,x)=>s+x,0)})).sort((a,b)=>b.tot-a.tot).slice(0,25);
+  if(!rows.length){Plotly.purge('tixChart');Plotly.purge('tixMap');$('tixChart').style.height='auto';$('tixChart').innerHTML='<p class="empty" style="margin:16px">No admissions counts for films from this country.</p>';return}
+  if(!$('tixChart').data)$('tixChart').innerHTML='';
+  const r=[...rows].reverse();const names=r.map(o=>narrow()?short(o.f.n,22):o.f.n);
+  P('tixChart',Object.keys(TC).map(c=>({type:'bar',orientation:'h',name:TC[c],y:names,x:r.map(o=>o.a[c]||0),customdata:r.map(o=>o.f.i),marker:{color:TCOL[c],opacity:r.map(o=>op(o.f,hs,1))},hovertext:r.map(o=>`<b>${esc(o.f.n)}</b><br>${TC[c]}: ${o.a[c]?tickets(o.a[c]):'not in the national list'}`),hovertemplate:'%{hovertext}<extra></extra>'})),
+    {...base(Math.max(360,r.length*24+90)),barmode:'stack',showlegend:true,legend:{orientation:'h',y:1.02,yanchor:'bottom',x:0},margin:{l:10,r:20,t:40,b:40},xaxis:{...linAx(Math.max(...r.map(o=>o.tot)),num),gridcolor:t.grid},yaxis:{automargin:true,type:'category',tickfont:{size:12}}}).then(()=>bind('tixChart'));
+  const sel=$('tixFilm');const opts=D().filter(f=>f.ad).sort((a,b)=>a.n.localeCompare(b.n));
+  if(S.tfilm==null||!opts.some(f=>f.i===S.tfilm))S.tfilm=(hs.size&&[...hs].find(i=>F[i].ad))??rows[0].f.i;
+  sel.innerHTML=opts.map(f=>`<option value="${f.i}" ${f.i===S.tfilm?'selected':''}>${esc(f.n)}</option>`).join('');
+  const f=F[S.tfilm],a=tixOf(f);const cs=Object.keys(a).filter(c=>a[c]);
+  P('tixMap',[{type:'choropleth',locationmode:'ISO-3',locations:cs.flatMap(c=>c==='USA'?['USA','CAN']:[c]),z:cs.flatMap(c=>c==='USA'?[a.USA,a.USA]:[a[c]]),
+    hovertext:cs.flatMap(c=>c==='USA'?[1,2].map(()=>`<b>US & Canada</b><br>${tickets(a.USA)}`):[`<b>${TC[c]}</b><br>${tickets(a[c])}`]),hovertemplate:'%{hovertext}<extra></extra>',colorscale:[[0,'#f6c9a8'],[.5,'#e5383b'],[1,'#4a0612']],zmin:0,marker:{line:{color:t.card,width:.6}},
+    colorbar:{thickness:10,len:.6,outlinewidth:0,tickfont:{color:t.ink},tickformat:'.2s'}}],
+    {...base(narrow()?280:360),margin:{l:0,r:0,t:0,b:0},geo:{projection:{type:'natural earth'},showframe:false,showcoastlines:false,showcountries:true,countrycolor:t.grid,showland:true,landcolor:t.land,bgcolor:'rgba(0,0,0,0)',lataxis:{range:[-50,80]}}},{...cfg,scrollZoom:false});
+  $('tixSum').innerHTML=`<b>${esc(f.n)}</b>: ${cs.map(c=>`${TC[c]} ${tickets(a[c])}`).join(' · ')}. Known total ${tickets(cs.reduce((s,c)=>s+a[c],0))}.`;
+  dataTable('tixData','Tickets by country',['Film','US & Canada','France','Germany','South Korea'],rows.map(o=>[o.f.n,...Object.keys(TC).map(c=>o.a[c]?num(o.a[c]):'–')]));
+}
+
+// ---------- Wikipedia interest over time
+function drawInterest(){
+  const t=th(),hs=H();
+  const rows=D().filter(f=>f.pv&&f.pv.length);
+  {const all=D().length;$('pvCov').textContent=rows.length<all*.95?`Views are loaded for ${rows.length} of the ${all} films shown so far; the weekly refresh fills in the rest. `:''}
+  if(!rows.length){Plotly.purge('pvChart');$('pvChart').style.height='auto';$('pvChart').innerHTML='<p class="empty" style="margin:16px">Pageview data isn’t loaded yet.</p>';$('pvData').innerHTML='';return}
+  if(!$('pvChart').data)$('pvChart').innerHTML='';
+  const cur=new Date().getFullYear();
+  const full=f=>f.pv.filter(p=>p[0]<cur&&p[1]>=1000); // years under 1,000 views are pre-release stubs
+  const tot=f=>full(f).reduce((s,p)=>s+p[1],0);
+  const lastY=f=>{const p=full(f).at(-1);return p?p[1]:0};
+  const top=new Set([...rows].sort((a,b)=>lastY(b)-lastY(a)).slice(0,8).map(f=>f.i));
+  hs.forEach(i=>top.add(i));
+  const bg=rows.filter(f=>!top.has(f.i)),fg=rows.filter(f=>top.has(f.i));
+  const tr=bg.map(f=>({type:'scatter',mode:'lines',x:full(f).map(p=>p[0]),y:full(f).map(p=>p[1]),line:{color:t.grid,width:1},hoverinfo:'skip'}))
+    .concat(fg.map(f=>({type:'scatter',mode:'lines+markers',x:full(f).map(p=>p[0]),y:full(f).map(p=>p[1]),customdata:full(f).map(()=>f.i),line:{color:colorOf(f),width:hs.has(f.i)?4:2.5},marker:{size:5},name:f.n,hovertemplate:`<b>${esc(f.n)}</b><br>%{x}: %{y:,} views<extra></extra>`})));
+  const ann=fg.map(f=>{const p=full(f).at(-1);return p?{x:p[0],y:Math.log10(p[1]),text:esc(short(f.n,20)),showarrow:false,xanchor:'left',xshift:6,font:{size:11,color:colorOf(f)}}:null}).filter(Boolean).sort((a,b)=>a.y-b.y);
+  for(let k=1;k<ann.length;k++)if(ann[k].y-ann[k-1].y<.15)ann[k].y=ann[k-1].y+.15; // keep labels apart
+  P('pvChart',tr,{...base(narrow()?420:520),margin:{l:60,r:narrow()?20:150,t:16,b:40},xaxis:{gridcolor:t.grid,dtick:1,range:[2015.7,cur-.7]},yaxis:{type:'log',title:{text:'English Wikipedia views per year'},...logAx(3,8,true,num),range:[3,8],gridcolor:t.grid},annotations:narrow()?[]:ann}).then(()=>bind('pvChart'));
+  dataTable('pvData','Wikipedia views',['Film','Views since 2016',`Views in ${cur-1}`],[...rows].sort((a,b)=>tot(b)-tot(a)).map(f=>[f.n,num(tot(f)),num(lastY(f))]));
 }
 
 // ---------- franchises
@@ -199,15 +325,17 @@ function drawFr(zoom){
     marker:{colors,line:{color:t.card,width:2}},pathbar:{visible:true,textfont:{family:'Archivo'}},textfont:{family:'Archivo',color:'#fff'},level:zoom?'F:'+zoom:undefined,maxdepth:2,tiling:{pad:2}}],
     {...base(narrow()?440:560),margin:{l:4,r:4,t:30,b:4}}).then(()=>{const el=$('frChart');el.removeAllListeners?.('plotly_treemapclick');el.on('plotly_treemapclick',e=>{const p=e.points[0];if(p&&p.customdata>=0){S.sel=p.customdata;openFilm(F[p.customdata]);drawLinked();return false}})});
   $('frList').innerHTML=ent.map((e,k)=>`<li><button data-fr="${esc(e.n)}"><b>${k+1}</b><span>${esc(e.n)}<small>${e.fs.length} film${e.fs.length>1?'s':''} · best: ${esc(short([...e.fs].sort((a,b)=>val(b)-val(a))[0].n,30))}</small></span><span class="big">${fmtV(e.tot).replace(' tickets','')}</span></button></li>`).join('');
+  dataTable('frData','Franchises',['Franchise','Films',MSHORT[S.m]],ent.map(e=>[e.n,e.fs.length,fmtV(e.tot)]));
 }
 
 // ---------- profiles
 function groupStats(rows,key){
   const g={};rows.forEach(f=>{(g[f[key]]=g[f[key]]||[]).push(f)});
   return Object.entries(g).map(([n,fs])=>{
-    const mult=fs.map(f=>grossForRoi(f)/budg(f)).sort((a,b)=>a-b);
+    const ms=fs.filter(f=>f.b>0).map(f=>grossForRoi(f)/budg(f)).sort((a,b)=>a-b);
     const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
-    return{n,fs,tot:fs.reduce((s,f)=>s+val(f),0),cnt:fs.length,med:mult[Math.floor(mult.length/2)],hit:fs.filter(f=>f.ww/f.b>=2.5).length/fs.length,rt:avg(fs.filter(f=>f.rt!=null).map(f=>f.rt)),ir:avg(fs.filter(f=>f.ir!=null).map(f=>f.ir))};
+    const wb=fs.filter(f=>f.b>0);
+    return{n,fs,tot:fs.reduce((s,f)=>s+val(f),0),cnt:fs.length,med:ms.length?ms[Math.floor(ms.length/2)]:0,hit:wb.length?wb.filter(f=>f.ww/f.b>=2.5).length/wb.length:0,rt:avg(fs.filter(f=>f.rt!=null).map(f=>f.rt)),ir:avg(fs.filter(f=>f.ir!=null).map(f=>f.ir))};
   }).sort((a,b)=>b.tot-a.tot);
 }
 function drawProfiles(){
@@ -233,31 +361,45 @@ function drawProfiles(){
   const fs=[...g.fs].sort((a,b)=>val(a)-val(b)).slice(-15);const hs=H();
   P('profChart',[{type:'bar',orientation:'h',y:fs.map(f=>narrow()?short(f.n,22):f.n),x:fs.map(f=>val(f)),customdata:fs.map(f=>f.i),marker:{color:fs.map(colorOf),opacity:fs.map(f=>op(f,hs,1))},hovertext:fs.map(hov),hovertemplate:'%{hovertext}<extra></extra>'}],
     {...base(Math.max(220,fs.length*26+60)),margin:{l:10,r:16,t:10,b:40},xaxis:{...linAx(Math.max(1,...fs.map(f=>val(f)))),gridcolor:t.grid},yaxis:{automargin:true,type:'category',tickfont:{size:12}}}).then(()=>bind('profChart'));
+  dataTable('profData',S.ptype==='st'?'Studios':'Directors',[S.ptype==='st'?'Studio':'Director','Films',MSHORT[S.m],'Median multiple','Hit rate'],gs.map(x=>[x.n,x.cnt,fmtV(x.tot),x.med.toFixed(1)+'×',Math.round(x.hit*100)+'%']));
 }
 
-// ---------- video dumbbell
+// ---------- video dumbbell + streaming
 function drawVideo(){
   const t=th(),hs=H();
   const rows=D().filter(f=>f.hv).sort((a,b)=>a.hv/a.dom-b.hv/b.dom);
-  if(!rows.length){Plotly.purge('videoChart');$('videoChart').style.height='auto';$('videoChart').innerHTML='<p class="empty" style="margin:16px">No films from this country are on the home video list.</p>';return}
-  if(!$('videoChart').data)$('videoChart').innerHTML='';
-  const names=rows.map(f=>narrow()?short(f.n,22):f.n);
-  const lx=[],ly=[];rows.forEach((f,k)=>{lx.push(f.dom,f.hv,null);ly.push(names[k],names[k],null)});
-  P('videoChart',[
-    {type:'scatter',mode:'lines',x:lx,y:ly,line:{color:t.grid,width:6},hoverinfo:'skip',showlegend:false},
-    {type:'scatter',mode:'markers',name:'Domestic box office',x:rows.map(f=>f.dom),y:names,customdata:rows.map(f=>f.i),marker:{size:13,color:t.deep,opacity:rows.map(f=>op(f,hs,1)),line:{color:rows.map(f=>lcol(f,hs)),width:rows.map(f=>lw(f,hs))}},hovertext:rows.map(f=>`<b>${esc(f.n)}</b><br>Domestic box office: ${money(f.dom)}`),hovertemplate:'%{hovertext}<extra></extra>'},
-    {type:'scatter',mode:'markers+text',name:'US home video sales',x:rows.map(f=>f.hv),y:names,customdata:rows.map(f=>f.i),text:rows.map(f=>(f.hv/f.dom).toFixed(1)+'×'),textposition:rows.map(f=>f.hv>f.dom?'middle right':'middle left'),textfont:{size:11,color:t.mute},
-     marker:{size:13,color:'#e5383b',opacity:rows.map(f=>op(f,hs,1)),line:{color:rows.map(f=>lcol(f,hs)),width:rows.map(f=>lw(f,hs))}},hovertext:rows.map(f=>`<b>${esc(f.n)}</b><br>Home video: ${money(f.hv)} (${f.hvu}M units)<br>Video ÷ box office: ${(f.hv/f.dom).toFixed(1)}×`),hovertemplate:'%{hovertext}<extra></extra>'}
-  ],{...base(rows.length*34+100),showlegend:true,legend:{orientation:'h',y:1.02,yanchor:'bottom',x:0},margin:{l:10,r:30,t:40,b:40},
-    xaxis:{...linAx(9.2e8,fmtM),range:[0,9.6e8],gridcolor:t.grid,zeroline:false},yaxis:{automargin:true,type:'category',tickfont:{size:12}}}).then(()=>bind('videoChart'));
+  if(!rows.length){Plotly.purge('videoChart');$('videoChart').style.height='auto';$('videoChart').innerHTML='<p class="empty" style="margin:16px">No films from this country are on the home video list.</p>'}
+  else{
+    if(!$('videoChart').data)$('videoChart').innerHTML='';
+    const names=rows.map(f=>narrow()?short(f.n,22):f.n);
+    const lx=[],ly=[];rows.forEach((f,k)=>{lx.push(f.dom,f.hv,null);ly.push(names[k],names[k],null)});
+    P('videoChart',[
+      {type:'scatter',mode:'lines',x:lx,y:ly,line:{color:t.grid,width:6},hoverinfo:'skip',showlegend:false},
+      {type:'scatter',mode:'markers',name:'Domestic box office',x:rows.map(f=>f.dom),y:names,customdata:rows.map(f=>f.i),marker:{size:13,color:t.deep,opacity:rows.map(f=>op(f,hs,1)),line:{color:rows.map(f=>lcol(f,hs)),width:rows.map(f=>lw(f,hs))}},hovertext:rows.map(f=>`<b>${esc(f.n)}</b><br>Domestic box office: ${money(f.dom)}`),hovertemplate:'%{hovertext}<extra></extra>'},
+      {type:'scatter',mode:'markers+text',name:'US home video sales',x:rows.map(f=>f.hv),y:names,customdata:rows.map(f=>f.i),text:rows.map(f=>(f.hv/f.dom).toFixed(1)+'×'),textposition:rows.map(f=>f.hv>f.dom?'middle right':'middle left'),textfont:{size:11,color:t.mute},
+       marker:{size:13,color:'#e5383b',opacity:rows.map(f=>op(f,hs,1)),line:{color:rows.map(f=>lcol(f,hs)),width:rows.map(f=>lw(f,hs))}},hovertext:rows.map(f=>`<b>${esc(f.n)}</b><br>Home video: ${money(f.hv)} (${f.hvu}M units)<br>Video ÷ box office: ${(f.hv/f.dom).toFixed(1)}×`),hovertemplate:'%{hovertext}<extra></extra>'}
+    ],{...base(rows.length*34+100),showlegend:true,legend:{orientation:'h',y:1.02,yanchor:'bottom',x:0},margin:{l:10,r:30,t:40,b:40},
+      xaxis:{...linAx(9.2e8,fmtM),range:[0,9.6e8],gridcolor:t.grid,zeroline:false},yaxis:{automargin:true,type:'category',tickfont:{size:12}}}).then(()=>bind('videoChart'));
+  }
+  dataTable('videoData','Home video',['Film','Domestic box office','US home video','Units','Ratio'],rows.map(f=>[f.n,money(f.dom),money(f.hv),f.hvu+'M',(f.hv/f.dom).toFixed(1)+'×']));
+  // streaming: Nielsen year-end minutes
+  const sr=D().filter(f=>f.sm).flatMap(f=>f.sm.map(s=>({f,y:s[0],m:s[1],src:s[2]}))).sort((a,b)=>a.m-b.m);
+  if(!sr.length){Plotly.purge('streamChart');$('streamChart').style.height='auto';$('streamChart').innerHTML='<p class="empty" style="margin:16px">No streaming figures for films from this country.</p>';return}
+  if(!$('streamChart').data)$('streamChart').innerHTML='';
+  const lab=sr.map(o=>`${narrow()?short(o.f.n,18):o.f.n} (${o.y})`);
+  P('streamChart',[{type:'bar',orientation:'h',y:lab,x:sr.map(o=>o.m),customdata:sr.map(o=>o.f.i),marker:{color:sr.map(o=>colorOf(o.f)),opacity:sr.map(o=>op(o.f,hs,1))},
+    text:sr.map(o=>`${(o.m/1e9).toFixed(1)}B min · ${(o.m/((o.f.rn||100))/1e6).toFixed(0)}M full views`),textposition:'auto',textfont:{size:11},
+    hovertext:sr.map(o=>`<b>${esc(o.f.n)}</b>, US streaming in ${o.y}<br>${(o.m/1e9).toFixed(2)} billion minutes<br>≈ ${(o.m/(o.f.rn||100)/1e6).toFixed(0)}M full viewings at ${o.f.rn||100} min<br>Domestic box office: ${tickets(val(o.f,'adm'))}`),hovertemplate:'%{hovertext}<extra></extra>'}],
+    {...base(Math.max(300,sr.length*30+70)),margin:{l:10,r:20,t:10,b:40},xaxis:{...linAx(Math.max(...sr.map(o=>o.m)),v=>(v/1e9)+'B'),gridcolor:t.grid,title:{text:'Minutes streamed in the US in one year (Nielsen)'}},yaxis:{automargin:true,type:'category',tickfont:{size:12}}}).then(()=>bind('streamChart'));
+  dataTable('streamData','Streaming',['Film','Year streamed','Minutes','Full viewings (estimate)','Source'],[...sr].reverse().map(o=>[o.f.n,o.y,(o.m/1e9).toFixed(2)+'B',(o.m/(o.f.rn||100)/1e6).toFixed(0)+'M',new URL(o.src).hostname]));
 }
 
 // ---------- compare
 function drawCompare(){
   const fs=S.cmp.map(i=>F[i]);const t=th();
-  const rowsDef=[['Year',f=>f.y,String,null],['Reported gross',f=>f.ww,money,'max'],...(S.m==='nom'?[]:[[MSHORT[S.m],f=>val(f),v=>fmtV(v),'max']]),['Budget',f=>f.b,money,null],['Multiple of budget',f=>f.ww/f.b,v=>v.toFixed(v<10?1:0)+'×','max'],['Domestic share',f=>f.dom/f.ww*100,v=>v.toFixed(0)+'%',null],['Rotten Tomatoes',f=>f.rt,v=>v+'%','max'],['Metacritic',f=>f.mc,String,'max'],['IMDb rating',f=>f.ir,v=>v.toFixed(1),'max'],['IMDb votes',f=>f.iv,v=>(v/1e3).toFixed(0)+'K','max']];
+  const rowsDef=[['Year',f=>f.y,String,null],['Reported gross',f=>f.ww,money,'max'],['Ticket-price adjusted',f=>val(f,'tix'),money,'max'],['Tickets sold, US & Canada',f=>val(f,'adm'),tickets,'max'],['Budget',f=>f.b||null,money,null],['Multiple of budget',f=>f.b?f.ww/f.b:null,mult,'max'],['Domestic share',f=>f.dom/f.ww*100,v=>v.toFixed(0)+'%',null],['Opening weekend',f=>f.op,money,'max'],['Runtime',f=>f.rn,v=>v+' min',null],['Rotten Tomatoes',f=>f.rt,v=>v+'%','max'],['Metacritic',f=>f.mc,String,'max'],['IMDb rating',f=>f.ir,v=>v.toFixed(1),'max'],['IMDb votes',f=>f.iv,v=>(v/1e3).toFixed(0)+'K','max']];
   const best=rowsDef.map(([,g,,m])=>m&&fs.length>1?Math.max(...fs.map(f=>g(f)??-1)):null);
-  $('cmpCards').innerHTML=fs.length?fs.map(f=>`<div class="cmpcard"><h3 data-i="${f.i}" tabindex="0">${esc(f.n)}</h3><div class="note" style="margin:2px 0 0">${esc(f.d)} · ${esc(f.st)}</div><button class="x2" data-rm="${f.i}" aria-label="Remove ${esc(f.t)}">×</button><dl>${rowsDef.map(([n,g,fm],k)=>{const v=g(f);return`<dt>${esc(n)}</dt><dd class="${best[k]!=null&&v!=null&&v===best[k]?'win':''}">${v==null?'–':esc(fm(v))}</dd>`}).join('')}</dl></div>`).join('')+(fs.length<4?`<div class="empty">Room for ${4-fs.length} more</div>`:''):'<div class="empty full">No films yet. Try Avatar, Titanic and Gone with the Wind.</div>';
+  $('cmpCards').innerHTML=fs.length?fs.map(f=>`<div class="cmpcard">${f.po?`<img class="cmpposter" src="${POSTER}w154${esc(f.po)}" alt="" loading="lazy">`:''}<h3 data-i="${f.i}" tabindex="0">${esc(f.n)}</h3><div class="note" style="margin:2px 0 0">${esc(f.d)} · ${esc(f.st)}</div><button class="x2" data-rm="${f.i}" aria-label="Remove ${esc(f.t)}">×</button><dl>${rowsDef.map(([n,g,fm],k)=>{const v=g(f);return`<dt>${esc(n)}</dt><dd class="${best[k]!=null&&v!=null&&v===best[k]?'win':''}">${v==null?'–':esc(fm(v))}</dd>`}).join('')}</dl></div>`).join('')+(fs.length<4?`<div class="empty">Room for ${4-fs.length} more</div>`:''):'<div class="empty full">No films yet. Try Avatar, Titanic and Gone with the Wind.</div>';
   $('cmpCharts').hidden=!fs.length;
   if(!fs.length)return;
   const names=fs.map(f=>short(f.n,20));const cols=fs.map(colorOf);
@@ -275,10 +417,10 @@ let sortK='val',sortDir=-1;
 function drawTable(){
   const q=$('q').value.trim().toLowerCase();const hs=H();
   $('valH').textContent=MSHORT[S.m];$('tbl').classList.toggle('nom',S.m==='nom');
-  const rows=D().filter(f=>!q||(f.t+' '+f.d+' '+f.st+' '+f.fr+' '+f.cs.map(c=>CN[c]||c).join(' ')).toLowerCase().includes(q)).map(f=>({f,val:val(f)}))
+  const rows=D().filter(f=>!q||(f.t+' '+f.d+' '+f.st+' '+f.fr+' '+(f.g||[]).join(' ')+' '+f.cs.map(c=>CN[c]||c).join(' ')).toLowerCase().includes(q)).map(f=>({f,val:val(f)}))
     .sort((a,b)=>{const x=sortK==='val'?a.val:a.f[sortK]??-1,y=sortK==='val'?b.val:b.f[sortK]??-1;return(x>y?1:x<y?-1:0)*sortDir});
   $('filmsH').textContent=(S.country?`${CN[S.country]}: `:'All ')+rows.length+' films';
-  document.querySelector('#tbl tbody').innerHTML=rows.map(({f,val})=>`<tr data-i="${f.i}" tabindex="0" class="${hs.has(f.i)?'on':''}"><td><span class="dot" style="background:${STUDIO[f.st]}"></span>${esc(f.n)}</td><td class="n">${f.y}</td><td>${esc(f.d)}</td><td>${esc(f.st)}</td><td class="n">${money(f.ww)}</td><td class="n vc">${fmtV(val).replace(' tickets','')}</td><td class="n">${money(f.b)}</td><td class="n">${f.roi.toFixed(f.roi<10?1:0)}×</td><td class="n">${f.rt!=null?f.rt+'%':'–'}</td><td class="n">${f.ir!=null?f.ir.toFixed(1):'–'}</td></tr>`).join('');
+  document.querySelector('#tbl tbody').innerHTML=rows.map(({f,val})=>`<tr data-i="${f.i}" tabindex="0" class="${hs.has(f.i)?'on':''}"><td><span class="dot" style="background:${STUDIO[f.st]}"></span>${esc(f.n)}</td><td class="n">${f.y}</td><td>${esc(f.d)}</td><td>${esc(f.st)}</td><td>${esc((f.g||[]).join(', '))}</td><td class="n">${f.rn?f.rn+'′':'–'}</td><td class="n">${money(f.ww)}</td><td class="n vc">${fmtV(val).replace(' tickets','')}</td><td class="n">${f.b?money(f.b):'–'}</td><td class="n">${f.b?mult(f.roi):'–'}</td><td class="n">${f.rt!=null?f.rt+'%':'–'}</td><td class="n">${f.ir!=null?f.ir.toFixed(1):'–'}</td></tr>`).join('');
   document.querySelectorAll('#tbl th').forEach(h=>{if(h.dataset.k===sortK)h.setAttribute('aria-sort',sortDir<0?'descending':'ascending');else h.removeAttribute('aria-sort')});
 }
 
@@ -295,20 +437,29 @@ function openFilm(f){
     f.imdb&&['Box Office Mojo','https://www.boxofficemojo.com/title/'+encodeURIComponent(f.imdb)+'/']].filter(Boolean);
   const sc=(v,n,pct,max=100)=>`<div class="score"><b>${v!=null?v+(pct?'%':''):'–'}</b><span>${n}</span><div class="meter"><i style="width:${v!=null?v/max*100:0}%"></i></div></div>`;
   const inC=S.cmp.includes(f.i);
+  const srcName=f.src==='tn'?'The Numbers, all-time worldwide chart':/boxofficemojo/.test(f.su||'')?'Box Office Mojo':'Wikipedia (approximate)';
+  const bnote=[f.bwd&&`Wikidata ${money(f.bwd)}`,f.btm&&`TMDB ${money(f.btm)}`].filter(Boolean);
+  const ad=f.ad?Object.entries(tixOf(f)).filter(([,v])=>v).map(([c,v])=>`${TC[c]} ${tickets(v)}`).join(' · '):'';
+  const pvTot=f.pv?f.pv.reduce((s,p)=>s+p[1],0):0;
   $('dlgBody').innerHTML=`
+  <div class="cardtop">${f.po?`<img class="poster" src="${POSTER}w342${esc(f.po)}" alt="Poster for ${esc(f.t)}" loading="lazy">`:''}
   <dl class="facts">
    <div><dt>Reported worldwide</dt><dd>${money(f.ww)}</dd></div>
-   <div><dt>2026 $, CPI by year earned</dt><dd>${money(val(f,'cpiE'))}</dd></div>
-   <div><dt>2026 $, ticket prices</dt><dd>${money(val(f,'tix'))}</dd></div>
-   <div><dt>2026 $, local terms</dt><dd>${money(val(f,'loc'))}</dd></div>
+   <div><dt>2026 $, by ticket prices</dt><dd>${money(val(f,'tix'))}</dd></div>
    <div><dt>Tickets sold, US &amp; Canada</dt><dd>${tickets(val(f,'adm'))}</dd></div>
    <div><dt>Domestic · international</dt><dd>${money(f.dom)} · ${money(f.ww-f.dom)}</dd></div>
-   <div><dt>Budget · multiple</dt><dd>${money(f.b)} · ${f.roi.toFixed(f.roi<10?1:0)}×</dd></div>
+   <div><dt>Budget · multiple</dt><dd>${f.b?money(f.b)+' · '+mult(f.roi):'Not known'}</dd></div>
    <div><dt>Rank by reported gross</dt><dd>#${rank} of ${F.length}</dd></div>
+   ${f.op?`<div><dt>Opening weekend (US)</dt><dd>${money(f.op)} · ${mult(f.dom/f.op)} final</dd></div>`:''}
+   ${f.rn||f.g?`<div><dt>Runtime · genres</dt><dd>${f.rn?f.rn+' min':''}${f.rn&&f.g?' · ':''}${esc((f.g||[]).join(', '))}</dd></div>`:''}
    ${f.hv?`<div><dt>US home video</dt><dd>${money(f.hv)} (${f.hvu}M units)</dd></div>`:''}
-   <div><dt>Figures</dt><dd>${f.src==='tn'?'The Numbers, Dec 2026':'Approximate'}</dd></div>
-  </dl>
+   ${pvTot?`<div><dt>Wikipedia views since 2016</dt><dd>${num(pvTot)}</dd></div>`:''}
+  </dl></div>
+  ${ad?`<p class="note"><b>Tickets by country:</b> ${ad}.</p>`:''}
+  ${f.sm?`<p class="note"><b>US streaming (Nielsen):</b> ${f.sm.map(s=>`${(s[1]/1e9).toFixed(1)} billion minutes in ${s[0]}`).join(' · ')}.</p>`:''}
+  ${bnote.length?`<p class="note"><b>Budget estimates differ:</b> ${money(f.b)} used here; ${bnote.join(', ')}.</p>`:''}
   ${f.trk?`<p class="note">Earned by year (estimated): ${f.tr.map(t=>t[0]+' '+money(t[1])).join(' · ')}</p>`:''}
+  <p class="note">Grosses: ${f.su?`<a href="${esc(f.su)}" target="_blank" rel="noopener">${esc(srcName)}</a>`:esc(srcName)}.</p>
   <div class="scores">${sc(f.rt,'Rotten Tomatoes critics',true)}${sc(f.mc,'Metacritic',false)}${sc(f.ir!=null?f.ir.toFixed(1):null,'IMDb users'+(f.iv?', '+(f.iv/1e3).toFixed(0)+'K votes':''),false,10)}</div>
   <div class="links">${L.map((l,i)=>`<a ${i>1?'class="alt"':''} href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('')}</div>
   <div class="acts"><button class="btn ${inC?'':'pri'}" data-act="cmp">${inC?'Remove from comparison':'Add to comparison'}</button><button class="btn" data-act="hl">${S.sel===f.i?'Stop highlighting':'Highlight on every chart'}</button>${f.cs.map(c=>`<button class="btn" data-act="country" data-c="${c}">${S.country===c?'Show all countries':'Only films from '+esc(CN[c]||c)}</button>`).join('')}</div>`;
@@ -328,15 +479,15 @@ dlg.addEventListener('close',()=>{if(location.hash.startsWith('#film-'))setHash(
 // ---------- chips, hash, toast
 function chips(){
   const c=[];
-  if(S.country)c.push(`<button class="chip" data-chip="country">Country: <b>${esc(CN[S.country])}</b><span aria-hidden="true">×</span><span class="sr" hidden>Clear</span></button>`);
+  if(S.country)c.push(`<button class="chip" data-chip="country">Country: <b>${esc(CN[S.country])}</b><span aria-hidden="true">×</span></button>`);
   if(S.sel!=null)c.push(`<button class="chip" data-chip="sel">Highlighting: <b>${esc(short(F[S.sel].n,28))}</b><span aria-hidden="true">×</span></button>`);
   if(S.cmp.length)c.push(`<button class="chip" data-chip="cmp">Comparing <b>${S.cmp.length}</b> →</button>`);
   $('chips').innerHTML=c.join('');
 }
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if(!b)return;const k=b.dataset.chip;
   if(k==='country')setCountry(null);if(k==='sel'){S.sel=null;drawLinked();chips()}if(k==='cmp')$('compare').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
-function setHash(n){try{history.replaceState(null,'',n?'#'+n:location.pathname+location.search)}catch(e){}}
-let tt;function toast(m){const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)}
+function setHash(n){if(EMBED)return;try{history.replaceState(null,'',n?'#'+n:location.pathname+location.search)}catch(e){}}
+let tt;function toast(m,ms=2600){const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),ms)}
 document.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>{
   let n=b.dataset.share;
   if(n==='compare'&&S.cmp.length)n='compare-'+S.cmp.map(i=>F[i].imdb).join('-');
@@ -344,6 +495,11 @@ document.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>{
   if(n==='profiles'&&S.pick)n=(S.ptype==='st'?'studio-':'director-')+slug(S.pick);
   setHash(n);toast('This view now has its own link (#'+n+'). Copy it from the address bar or Share.');
 });
+// embed buttons: one chart alone, for blogs
+document.querySelectorAll('.sh').forEach(sh=>{const b=sh.querySelector('[data-share]');if(!b||b.dataset.share==='compare')return;const e=document.createElement('button');e.className='link';e.textContent='Embed';e.dataset.embed=b.dataset.share;b.after(e)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-embed]');if(!b)return;
+  const code=`<iframe src="${SITE}?embed=${b.dataset.embed}" width="100%" height="760" style="border:0" title="Box Office Marquee: ${esc(b.closest('.sh').querySelector('h2').textContent)}" loading="lazy"></iframe>`;
+  (navigator.clipboard?.writeText(code)||Promise.reject()).then(()=>toast('Embed code copied. Paste it into any page.'),()=>{prompt('Copy this embed code:',code)})});
 function applyHash(){
   const h=decodeURIComponent(location.hash.slice(1));if(!h)return;
   let m;
@@ -351,18 +507,44 @@ function applyHash(){
   else if(m=h.match(/^compare-((?:tt\d+-?){1,4})$/)){S.cmp=m[1].split('-').filter(Boolean).map(id=>F.find(x=>x.imdb===id)).filter(Boolean).map(f=>f.i).slice(0,4);drawCompare();drawLinked();chips();$('compare').scrollIntoView()}
   else if(m=h.match(/^country-([a-z]{3})$/)){const c=m[1].toUpperCase();if(CN[c]){setCountry(c,true);$('world').scrollIntoView()}}
   else if(m=h.match(/^(studio|director)-(.+)$/)){S.ptype=m[1]==='studio'?'st':'d';pressSeg('ptype',S.ptype);const all=[...new Set(F.map(f=>f[S.ptype]))];S.pick=all.find(n=>slug(n)===m[2])||null;drawProfiles();$('profiles').scrollIntoView()}
+  else if(h==='story')startStory();
 }
 addEventListener('hashchange',applyHash);
 
+// ---------- story mode
+const STEPS=[
+  {sec:'rankings',set:()=>{setMeasure('nom');S.rview='bars';pressSeg('rview','bars');S.sel=null;setYear(2026)},title:'The record books',text:()=>{const t=[...F].sort((a,b)=>b.ww-a.ww);return`In reported dollars, ${t[0].t} leads with ${money(t[0].ww)}, just ahead of ${t[1].t}. ${F.filter(f=>f.ww>=1e9).length} films have passed $1 billion.`}},
+  {sec:'rankings',set:()=>setMeasure('tix'),title:'Adjust for ticket prices',text:()=>{const t=[...F].sort((a,b)=>val(b,'tix')-val(a,'tix'));return`A ticket cost about 23 cents in 1939 and $11.31 today. Scale each year’s takings by that rise and ${t[0].t} leads at ${money(val(t[0],'tix'))}, ahead of ${t[1].t} and ${t[2].t}.`}},
+  {sec:'rankings',set:()=>setMeasure('adm'),title:'Count the audience',text:()=>{const t=[...F].sort((a,b)=>val(b,'adm')-val(a,'adm'));return`Counting tickets sold in the US and Canada, ${t[0].t} drew about ${tickets(val(t[0],'adm'))}, more than any film since. ${t[1].t} comes next with ${tickets(val(t[1],'adm'))}.`}},
+  {sec:'rankings',set:()=>{setMeasure('tix');S.rview='time';pressSeg('rview','time');setYear(2026)},title:'Where the money came from',text:()=>{const a=F.filter(f=>f.y>=2010&&f.src==='tn'),b=F.filter(f=>f.y<1990&&f.src!=='tn'&&f.dom>0);const s=x=>Math.round(x.reduce((q,f)=>q+(f.ww-f.dom),0)/x.reduce((q,f)=>q+f.ww,0)*100);return`Each pie splits a film’s takings: solid for the US and Canada, pale for the rest of the world. Big films since 2010 earned about ${s(a)}% abroad. For the classics here before 1990, it was ${s(b)}%.`}},
+  {sec:'budget',set:()=>{S.bview='flat';pressSeg('bview','flat');S.sel=F.find(f=>f.t==='John Carter')?.i??null;drawLinked();chips()},title:'The 2.5× rule',text:()=>{const n=F.filter(f=>f.b&&f.ww/f.b<2.5).length;return`Cinemas keep about half of ticket sales and marketing costs extra, so a film needs roughly 2.5 times its budget to break even. ${n} films in this set fell short, including John Carter. Paranormal Activity made almost 13,000 times its budget.`}},
+  {sec:'ratings',set:()=>{S.sel=null;S.rmode='gap';pressSeg('rmode','gap');drawLinked();chips()},title:'Critics against audiences',text:()=>{const r=F.filter(f=>f.rt!=null&&f.ir!=null);const g=[...r].sort((a,b)=>(b.ir*10-b.rt)-(a.ir*10-a.rt));return`Critics and IMDb users mostly agree. Audiences liked ${g[0].t} far more than critics did. Critics liked ${g.at(-1).t} more than audiences did.`}},
+  {sec:'world',set:()=>{S.rmode='gross';pressSeg('rmode','gross');setCountry('CHN',true)},title:'China’s rise',text:()=>{const c=F.filter(f=>f.c==='CHN').sort((a,b)=>b.ww-a.ww);return`${c.length} Chinese films are in this set, almost all from the last ten years. ${c[0].t} took ${money(c[0].ww)}, nearly all of it at home.`}},
+];
+let story=-1;
+function setMeasure(m){S.m=m;$('measure').value=m;drawAll()}
+function showStep(k){
+  story=k;const s=STEPS[k];s.set();
+  $('storyBox').hidden=false;$('storyN').textContent=`${k+1} of ${STEPS.length}`;$('storyT').textContent=s.title;$('storyP').textContent=s.text();
+  $('storyPrev').disabled=k===0;$('storyNext').textContent=k===STEPS.length-1?'Finish':'Next';
+  $(s.sec).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+function startStory(){showStep(0)}
+function endStory(){story=-1;$('storyBox').hidden=true;if(S.country)setCountry(null,true);chips()}
+$('storyBtn').onclick=startStory;
+$('storyPrev').onclick=()=>story>0&&showStep(story-1);
+$('storyNext').onclick=()=>story<STEPS.length-1?showStep(story+1):endStory();
+$('storyX').onclick=endStory;
+
 // ---------- global
-function setCountry(c,quiet){S.country=c;drawAllButHero();chips();if(!quiet)setHash(c?'country-'+c.toLowerCase():'');if(c&&!quiet)toast(`Showing films from ${CN[c]} on every chart`)}
-function drawLinked(){drawRank();drawBudget();drawRatings();drawFr();drawProfiles();drawVideo();drawTable()}
-function drawAllButHero(){drawRank();drawMap();drawBudget();drawRatings();drawFr();drawProfiles();drawVideo();drawCompare();drawTable()}
-function drawAll(){drawAllButHero()}
+function setCountry(c,quiet){S.country=c;drawAll();chips();if(!quiet)setHash(c?'country-'+c.toLowerCase():'');if(c&&!quiet)toast(`Showing films from ${CN[c]} on every chart`)}
+function drawLinked(){drawRank();drawBudget();drawRatings();drawFr();drawProfiles();drawVideo();drawOpen();drawTickets();drawInterest();drawTable()}
+function drawAll(){drawRank();drawMap();drawBudget();drawRatings();drawGenres();drawOpen();drawTickets();drawInterest();drawFr();drawProfiles();drawVideo();drawCompare();drawTable()}
 function pressSeg(k,v){const s=document.querySelector(`.seg[data-ctl="${k}"]`);if(s)s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===String(v)))}
 
+if(EMBED&&$(EMBED)){document.body.classList.add('embed');$(EMBED).classList.add('embedded')}
 fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
-  F=d.map((f,i)=>({...f,i,roi:f.ww/f.b}));
+  F=d.map((f,i)=>({...f,i,roi:f.b?f.ww/f.b:0}));
   const cnt={};F.forEach(f=>cnt[f.t]=(cnt[f.t]||0)+1);F.forEach(f=>f.n=cnt[f.t]>1?f.t+' ('+f.y+')':f.t);
   const byD={};F.forEach(f=>byD[f.d]=(byD[f.d]||0)+f.ww);
   DIRS=Object.entries(byD).sort((a,b)=>b[1]-a[1]).slice(0,10).map(x=>x[0]);DIRS.forEach((n,i)=>dcol[n]=DPAL[i]);
@@ -377,30 +559,51 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
 document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   const k=s.dataset.ctl;pressSeg(k,b.dataset.v);
   const v=k==='topn'?+b.dataset.v:b.dataset.v;
-  ({color:()=>{S.color=v;drawAllButHero()},rview:()=>{S.rview=v;drawRank()},topn:()=>{S.topn=v;drawRank()},split:()=>{S.split=v;drawRank()},
+  ({color:()=>{S.color=v;drawAll()},rview:()=>{S.rview=v;drawRank()},topn:()=>{S.topn=v;drawRank()},
     bview:()=>{S.bview=v;drawBudget()},cam:()=>{S.cam=v;drawBudget()},rmode:()=>{S.rmode=v;drawRatings()},fview:()=>{S.fview=v;drawFr()},
-    ptype:()=>{S.ptype=v;S.pick=null;drawProfiles()}})[k]();
+    ptype:()=>{S.ptype=v;S.pick=null;drawProfiles()},gview:()=>{S.gview=v;drawGenres()}})[k]();
 }));
-$('measure').onchange=e=>{S.m=e.target.value;try{localStorage.setItem('fc-measure',S.m)}catch(x){}drawAllButHero()};
+$('measure').onchange=e=>{S.m=e.target.value;try{localStorage.setItem('fc-measure',S.m)}catch(x){}drawAll()};
 $('year').oninput=e=>{if(S.timer)togglePlay();setYear(+e.target.value)};
 $('play').onclick=togglePlay;
 $('zAxis').onchange=e=>{S.z=e.target.value;drawBudget()};
 $('rx').onchange=e=>{S.rx=e.target.value;drawRatings()};
 $('pick').onchange=e=>{S.pick=e.target.value;drawProfiles();setHash((S.ptype==='st'?'studio-':'director-')+slug(S.pick))};
+$('tixFilm').onchange=e=>{S.tfilm=+e.target.value;drawTickets()};
 $('q').oninput=drawTable;
 document.querySelectorAll('#tbl th').forEach(h=>h.onclick=()=>{const k=h.dataset.k;if(sortK===k)sortDir*=-1;else{sortK=k;sortDir=(k==='t'||k==='d'||k==='st')?1:-1}drawTable()});
 const tb=document.querySelector('#tbl tbody');
 const rowOpen=r=>{const f=F[+r.dataset.i];S.sel=f.i;openFilm(f);drawLinked();chips()};
 tb.addEventListener('click',e=>{const r=e.target.closest('tr');if(r)rowOpen(r)});
-tb.addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('tr');if(r)rowOpen(r)}});
+tb.addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('tr');if(r){e.preventDefault();rowOpen(r)}}});
 $('champs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCountry(S.country===b.dataset.c?null:b.dataset.c)});
 $('frList').addEventListener('click',e=>{const b=e.target.closest('button');if(b){drawFr(b.dataset.fr);$('frChart').scrollIntoView({block:'nearest'})}});
 const findTitle=s=>{s=s.trim().toLowerCase();return F.find(f=>f.n.toLowerCase()===s)||F.find(f=>f.n.toLowerCase().startsWith(s))||F.find(f=>f.n.toLowerCase().includes(s))};
 $('cmpAdd').onclick=()=>{const f=findTitle($('cmpIn').value);if(!f||!$('cmpIn').value.trim()){toast('No film matches that title');return}addCmp(f.i);$('cmpIn').value=''};
-$('cmpIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('cmpAdd').click()});
+$('cmpIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('cmpAdd').click()}});
 $('cmpClear').onclick=()=>{S.cmp=[];drawCompare();drawLinked();chips()};
 $('cmpCards').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){rmCmp(+r.dataset.rm);return}const h=e.target.closest('h3[data-i]');if(h)openFilm(F[+h.dataset.i])});
-$('cmpCards').addEventListener('keydown',e=>{const h=e.target.closest('h3[data-i]');if(h&&e.key==='Enter')openFilm(F[+h.dataset.i])});
+$('cmpCards').addEventListener('keydown',e=>{const h=e.target.closest('h3[data-i]');if(h&&e.key==='Enter'){e.preventDefault()}if(h&&e.key==='Enter')openFilm(F[+h.dataset.i])});
+// search box: jump to any film
+const goFind=()=>{const v=$('find').value;if(!v.trim())return;const f=findTitle(v);if(!f){toast('No film matches “'+v+'”');return}S.sel=f.i;openFilm(f);drawLinked();chips();$('find').value='';$('find').blur()};
+$('find').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();goFind()}if(e.key==='Escape')$('find').blur()});
+$('find').addEventListener('change',()=>{if(F.some(f=>f.n===$('find').value))goFind()});
+// keyboard shortcuts
+const SECS=['rankings','world','budget','ratings','genres','openings','tickets','interest','franchises','profiles','video','compare','films'];
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='select'||tag==='textarea'||dlg.open||$('keys').open)return;
+  const k=e.key;
+  if(k==='/'){e.preventDefault();$('find').focus()}
+  else if(k==='?'){$('keys').showModal()}
+  else if(k==='m'){const o=['tix','nom','adm'];setMeasure(o[(o.indexOf(S.m)+1)%3]);toast('Measure: '+MSHORT[S.m])}
+  else if(k==='s'){story<0?startStory():endStory()}
+  else if(k==='j'||k==='k'){const y=innerHeight*.3;let i=SECS.findIndex(id=>$(id).getBoundingClientRect().top>y);if(i<0)i=SECS.length;const n=k==='j'?i:Math.max(0,i-2);$(SECS[Math.min(n,SECS.length-1)]).scrollIntoView()}
+  else if(k==='c'&&S.country){setCountry(null)}
+  else if(story>=0&&(k==='ArrowRight'||k==='ArrowLeft')){k==='ArrowRight'?$('storyNext').click():$('storyPrev').click()}
+});
+$('keysX').onclick=()=>$('keys').close();
+$('keysBtn').onclick=()=>$('keys').showModal();
 
 const themeObs=new MutationObserver(()=>{if(F.length)drawAll()});themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(F.length)drawAll()});

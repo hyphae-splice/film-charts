@@ -4,10 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Most successful films of all time</title>
-<meta name="claude:search" content="An interactive website charting the most successful films ever made. Rank films by reported gross, four inflation methods or tickets sold, scrub a year slider to watch the top 10 change, filter by country on a world map, and explore budget against revenue in a flat ROI matrix or 3D. Also has franchise and studio or director profiles, ratings against gross, box office against home video, a four-film comparison, and links to IMDb, TMDB, Rotten Tomatoes and Wikipedia. Styled like a cinema marquee in velvet red and screen white.">
+<meta name="description" content="Interactive charts of the 279 most successful films ever made: box office adjusted for ticket prices, tickets sold, a world map, budgets and returns, genres, opening weekends, ratings, franchises and streaming.">
+<meta property="og:title" content="Box Office Marquee: the most successful films of all time">
+<meta property="og:description" content="Rank 279 films by reported gross, ticket-price adjusted gross or tickets sold, and explore budgets, genres, ratings, franchises and more.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hyphae-splice.github.io/film-charts/">
+<meta property="og:image" content="https://hyphae-splice.github.io/film-charts/docs/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="An interactive website charting the 279 most successful films ever made. Rank films by ticket-price adjusted dollars, reported gross or tickets sold, scrub a year slider to watch the top 10 change, and see each film on the timeline as a pie of US and international takings. Filter by country on a world map, explore budget against revenue in a flat ROI matrix or 3D, genres by decade, opening weekends against final gross, tickets sold by country, Wikipedia interest, franchises, studio and director profiles, ratings, home video and streaming, and a four-film comparison. Includes film search, a guided tour, keyboard shortcuts, embeddable charts and TMDB posters. Styled like a cinema marquee in velvet red and gold.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f3ec,#140608);--ink:light-dark(#1d0b0e,#f6eee6);--mute:light-dark(#6b5458,#c2aeb0);
@@ -17,7 +24,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:130px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;font-optical-sizing:auto;line-height:1.08;letter-spacing:-.015em;margin:0}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.04;letter-spacing:.03em;text-transform:uppercase;margin:0}
+.sh h2::after,footer h2::after{content:"";display:block;height:10px;margin-top:10px;width:252px;max-width:72%;background:radial-gradient(circle,var(--gold) 3px,transparent 3.6px) 0 50%/18px 10px repeat-x;filter:drop-shadow(0 0 3px #ffcc4d88)}
+.dlg-head h3,.cmpcard h3{text-transform:none;letter-spacing:.01em}
 h1{font-size:clamp(36px,5.4vw,62px)}
 h2{font-size:clamp(30px,4vw,46px)}
 h3{font-size:24px}
@@ -26,8 +35,8 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:20}
 nav{background:var(--band);color:var(--bandink);border-bottom:3px solid var(--gold)}
 nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;padding-block:6px;scrollbar-width:none}
-nav b{flex:none;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:20px;margin-right:10px;white-space:nowrap}
-nav a{flex:none;text-decoration:none;padding:9px 11px;border-radius:999px;font-weight:600;font-size:14px}
+nav b{flex:none;font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-size:20px;margin-right:10px;white-space:nowrap}
+nav a{flex:none;text-decoration:none;padding:9px 8px;border-radius:999px;font-weight:600;font-size:14px}
 nav a:hover,nav a:focus-visible{background:#ffffff1f}
 .bar{background:var(--card);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:8px}
@@ -118,7 +127,26 @@ footer{background:var(--band);color:var(--bandink);padding:36px 0 48px;font-size
 footer a{color:#ffd9a0}
 footer ul{padding-left:18px}
 footer li{margin-bottom:6px}
-#loading{font-size:15px;color:#f0cfc8}
+#loading{font-size:15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+details.data{margin-top:10px}details.data summary{cursor:pointer;font-size:13px;color:var(--mute);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+details.data .tablebox{max-height:340px;margin-top:6px}details.data table{font-size:13px}details.data th[scope=row]{font-weight:500;color:var(--ink);font-size:13px;cursor:default}
+.key{margin-left:6px}.key i.pie{border-radius:50%;background:conic-gradient(var(--ink) 0 35%,color-mix(in srgb,var(--ink) 30%,transparent) 0)}
+.cardtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.poster{width:132px;border-radius:10px;box-shadow:0 6px 18px #0005;display:block}
+@media(max-width:520px){.cardtop{grid-template-columns:minmax(0,1fr)}.poster{width:110px}}
+.cmpposter{width:64px;float:right;margin:0 44px 6px 8px;border-radius:6px}
+.find{min-width:220px;flex:1;max-width:320px}
+.tixgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
+@media(max-width:900px){.tixgrid{grid-template-columns:minmax(0,1fr)}}
+#storyBox{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(640px,calc(100% - 24px));background:var(--band);color:var(--bandink);border:2px solid var(--gold);border-radius:16px;padding:16px 18px;z-index:40;box-shadow:0 20px 60px #0007}
+#storyBox h3{font-size:24px;color:var(--gold);margin:2px 0 6px}#storyBox p{margin:0 0 12px}
+#storyBox .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#storyBox small{opacity:.8;margin-right:auto}
+#storyBox .btn{min-height:40px}#storyBox .x{top:8px;right:8px;width:40px;height:40px}
+#keys{max-width:460px}#keys kbd{display:inline-block;min-width:1.8em;text-align:center;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;font:600 14px Archivo,sans-serif;background:var(--bg)}
+#keys dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0}#keys dd{margin:0}
+body.embed .top,body.embed footer,body.embed section:not(.embedded),body.embed .link{display:none}body.embed section{border:0;padding:16px 0}
+.tmdb{height:14px;vertical-align:middle;margin-left:4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -127,31 +155,30 @@ footer li{margin-bottom:6px}
 <div class="top">
 <nav aria-label="Sections"><div class="wrap">
 <b>Box Office Marquee</b>
-<a href="#rankings">Rankings</a><a href="#world">By country</a><a href="#budget">Budget &amp; ROI</a><a href="#ratings">Ratings</a><a href="#franchises">Franchises</a><a href="#profiles">Studios &amp; directors</a><a href="#video">Home video</a><a href="#compare">Compare</a><a href="#films">All films</a><a href="#method">Method</a>
+<a href="#rankings">Rankings</a><a href="#world">By country</a><a href="#budget">Budget &amp; ROI</a><a href="#ratings">Ratings</a><a href="#genres">Genres</a><a href="#openings">Openings</a><a href="#tickets">Tickets</a><a href="#interest">Interest</a><a href="#franchises">Franchises</a><a href="#profiles">Studios &amp; directors</a><a href="#video">Video &amp; streaming</a><a href="#compare">Compare</a><a href="#films">All films</a><a href="#method">Method</a>
 </div></nav>
 <div class="bar"><div class="wrap">
 <label><span class="lbl">Measure</span><select id="measure" aria-label="Measure used by every chart">
-<option value="nom">Reported gross (nominal $)</option>
-<option value="cpiE">Inflation-adjusted, by year earned (US CPI)</option>
-<option value="tix">Ticket-price adjusted, by year earned</option>
-<option value="loc">Local terms: US CPI at home, local CPI and FX abroad</option>
-<option value="cpiR">Inflation-adjusted, by release year (simple)</option>
+<option value="tix">Ticket-price adjusted (2026 $, by year earned)</option>
+<option value="nom">Reported gross (as earned)</option>
 <option value="adm">Tickets sold in US &amp; Canada (estimate)</option>
 </select></label>
 <span><span class="lbl">Colour by</span><span class="seg" data-ctl="color"><button aria-pressed="true" data-v="studio">Studio</button><button aria-pressed="false" data-v="director">Director</button></span></span>
+<input type="search" id="find" class="find" list="titles" placeholder="Find a film  ( / )" aria-label="Find a film and open its card">
+<button class="btn pri" id="storyBtn">Take the tour</button>
+<button class="link" id="keysBtn" aria-label="Keyboard shortcuts">Shortcuts ?</button>
 <div class="chips" id="chips" aria-live="polite"></div>
 </div></div>
 </div>
 
 <section id="rankings"><div class="wrap">
 <div class="sh"><h2>The all-time rankings, year by year</h2><button class="link" data-share="rankings">Link to this view</button></div>
-<p class="lede">Drag the year, or press play, to see the chart as it stood at the end of each year, counting only money earned by then. Switch between ranked bars and a timeline of release dates. Click any film to highlight it on every chart.</p>
+<p class="lede">Drag the year, or press play, to see the chart as it stood at the end of each year, counting only money earned by then. Each bar and each timeline dot splits a film’s takings between the US and Canada (solid) and the rest of the world (pale). Click any film to highlight it on every chart.</p>
 <p id="loading" class="lede">Loading charts…</p>
 <div class="controls">
 <span class="seg" data-ctl="rview"><button aria-pressed="true" data-v="bars">Ranked bars</button><button aria-pressed="false" data-v="time">Timeline</button></span>
 <span id="barOpts" class="controls" style="margin:0">
 <span><span class="lbl">Show</span><span class="seg" data-ctl="topn"><button aria-pressed="true" data-v="10">10</button><button aria-pressed="false" data-v="25">25</button><button aria-pressed="false" data-v="50">50</button></span></span>
-<span class="seg" data-ctl="split"><button aria-pressed="true" data-v="total">Total</button><button aria-pressed="false" data-v="split">Domestic / international</button></span>
 </span>
 </div>
 <div class="controls">
@@ -161,6 +188,7 @@ footer li{margin-bottom:6px}
 <div id="rankChart" class="chart"></div>
 <div class="legend" id="rankLegend"></div>
 <p class="note" id="rankNote"></p>
+<details class="data" id="rankData"></details>
 </div></section>
 
 <section id="world"><div class="wrap">
@@ -170,6 +198,7 @@ footer li{margin-bottom:6px}
 <div id="mapChart" class="chart"></div>
 <ul class="list" id="champs"></ul>
 </div>
+<details class="data" id="mapData"></details>
 </div></section>
 
 <section id="budget"><div class="wrap">
@@ -178,13 +207,14 @@ footer li{margin-bottom:6px}
 <div class="controls">
 <span class="seg" data-ctl="bview"><button aria-pressed="true" data-v="flat">ROI matrix</button><button aria-pressed="false" data-v="3d">3D</button></span>
 <span id="opts3d" class="controls" style="margin:0" hidden>
-<label><span class="lbl">Depth</span><select id="zAxis"><option value="y">Release year</option><option value="rt">Rotten Tomatoes score</option><option value="ir">IMDb user rating</option><option value="intl">International share of gross</option></select></label>
+<label><span class="lbl">Depth</span><select id="zAxis"><option value="y">Release year</option><option value="rt">Rotten Tomatoes score</option><option value="ir">IMDb user rating</option><option value="intl">International share of gross</option><option value="rn">Runtime</option></select></label>
 <span><span class="lbl">Camera</span><span class="seg" data-ctl="cam"><button aria-pressed="true" data-v="angle">Angled</button><button aria-pressed="false" data-v="top">Top (ROI)</button><button aria-pressed="false" data-v="side">Gross over time</button><button aria-pressed="false" data-v="front">Budget over time</button></span></span>
 </span>
 </div>
 <div id="budgetChart" class="chart"></div>
 <div class="legend" id="budgetLegend"></div>
 <p class="note" id="budgetNote"></p>
+<details class="data" id="budgetData"></details>
 </div></section>
 
 <section id="ratings"><div class="wrap">
@@ -196,6 +226,43 @@ footer li{margin-bottom:6px}
 <span class="stat" id="corr" style="padding:6px 12px"></span>
 </div>
 <div id="ratingChart" class="chart"></div>
+<details class="data" id="ratingData"></details>
+</div></section>
+
+<section id="genres"><div class="wrap">
+<div class="sh"><h2>Genres</h2><button class="link" data-share="genres">Link to this view</button></div>
+<p class="lede">Which kinds of film earn the most, and how the mix has changed. Genres come from IMDb, which gives each film up to three.</p>
+<div class="controls"><span class="seg" data-ctl="gview"><button aria-pressed="true" data-v="total">Totals</button><button aria-pressed="false" data-v="decade">Share by decade</button></span></div>
+<div id="genreChart" class="chart"></div>
+<p class="note" id="genreNote"></p>
+<details class="data" id="genreData"></details>
+</div></section>
+
+<section id="openings"><div class="wrap">
+<div class="sh"><h2>Opening weekend against final gross</h2><button class="link" data-share="openings">Link to this view</button></div>
+<p class="lede">How far each film travelled after its first weekend in the US and Canada. The dotted lines mark finishing at 2, 3, 4 and 5 times the opening. Films well above the 3× line had long legs. Films near 2× opened big and faded fast.</p>
+<div id="openChart" class="chart"></div>
+<p class="note">Opening weekends come from The Numbers’ list of the 100 biggest, so only films in that list appear. Older films opened slowly in a few cities, so a first-weekend figure isn’t comparable for them.</p>
+<details class="data" id="openData"></details>
+</div></section>
+
+<section id="tickets"><div class="wrap">
+<div class="sh"><h2>Tickets sold, country by country</h2><button class="link" data-share="tickets">Link to this view</button></div>
+<p class="lede">France, Germany and South Korea count admissions, not just takings. Added to the US and Canada estimate, they show how many people actually saw each film. Pick a film to map its audience.</p>
+<div class="tixgrid">
+<div><div id="tixChart" class="chart"></div></div>
+<div style="min-width:0"><label style="display:flex;gap:8px;align-items:center"><span class="lbl">Film</span><select id="tixFilm" aria-label="Film to map" style="max-width:calc(100% - 50px)"></select></label><div id="tixMap" class="chart" style="margin-top:10px"></div><p class="note" id="tixSum"></p></div>
+</div>
+<p class="note">US and Canada tickets are estimated from domestic takings and average ticket prices. France, Germany and South Korea are reported admissions from Wikipedia’s all-time national lists, which only cover the biggest films in each country, so a missing bar means the film isn’t in that list, not zero.</p>
+<details class="data" id="tixData"></details>
+</div></section>
+
+<section id="interest"><div class="wrap">
+<div class="sh"><h2>Which films people still look up</h2><button class="link" data-share="interest">Link to this view</button></div>
+<p class="lede">English Wikipedia views per year since 2016, a rough measure of lasting interest. The eight films with the most views last year are named. Highlight a film anywhere on the page to add it.</p>
+<div id="pvChart" class="chart"></div>
+<p class="note"><span id="pvCov"></span>Views from people, not bots, across desktop and mobile, from the Wikimedia pageviews API. A film’s views jump when it is released, re-released or gets a sequel.</p>
+<details class="data" id="pvData"></details>
 </div></section>
 
 <section id="franchises"><div class="wrap">
@@ -206,6 +273,7 @@ footer li{margin-bottom:6px}
 <div id="frChart" class="chart"></div>
 <ul class="list" id="frList"></ul>
 </div>
+<details class="data" id="frData"></details>
 </div></section>
 
 <section id="profiles"><div class="wrap">
@@ -219,13 +287,20 @@ footer li{margin-bottom:6px}
 <div id="profRank" class="chart"></div>
 <div><h3 id="profName"></h3><div class="stats" id="profStats"></div><div id="profChart" class="chart"></div></div>
 </div>
+<details class="data" id="profData"></details>
 </div></section>
 
 <section id="video"><div class="wrap">
-<div class="sh"><h2>Box office versus home video</h2><button class="link" data-share="video">Link to this view</button></div>
+<div class="sh"><h2>Box office, home video and streaming</h2><button class="link" data-share="video">Link to this view</button></div>
 <p class="lede">For the 20 best-selling US home video titles, each line runs from what the film took in North American cinemas to what it earned on VHS, DVD and Blu-ray. A red end to the right means the shelf beat the cinema. Family classics led: Aladdin earned about $748 million on video, more than three times its domestic box office.</p>
 <div id="videoChart" class="chart"></div>
 <p class="note">Video revenue is an estimate of US sales across all formats, from Wikipedia's list of best-selling films in the United States (compiled from The Numbers and trade press). Box office is domestic, lifetime and nominal. <strong>Streaming era:</strong> Frozen (2014) is the newest film on the list. Since the mid-2010s, home revenue has moved to digital purchases, rentals and streaming licences, which studios do not publish film by film, so later hits have no comparable figure. Treat the chart as a record of the disc era, not of how films earn at home today.</p>
+<details class="data" id="videoData"></details>
+<h3 style="margin:34px 0 6px;font-size:26px">Streaming: minutes watched in a year</h3>
+<p class="lede">Nielsen publishes minutes streamed in the US for the year’s most-watched titles. These are the films in this set that made its year-end movie lists. Dividing by runtime gives a rough count of full viewings, to set beside tickets sold.</p>
+<div id="streamChart" class="chart"></div>
+<p class="note">Nielsen year-end lists for 2023, 2024 and 2025, as reported by Cartoon Brew, Animation Magazine and AOL. Streaming services don’t publish revenue for each film, so minutes are the only comparable figure.</p>
+<details class="data" id="streamData"></details>
 </div></section>
 
 <section id="compare"><div class="wrap">
@@ -246,7 +321,7 @@ footer li{margin-bottom:6px}
 <p class="lede">Search, sort by any column, and click a row for ratings and links. The value column follows the measure chosen at the top.</p>
 <div class="controls"><input type="search" id="q" placeholder="Search title, director, studio, franchise or country" aria-label="Search films" style="flex:1;max-width:460px"></div>
 <div class="tablebox scroll"><table class="stack" id="tbl"><thead><tr>
-<th data-k="t">Film</th><th data-k="y" class="n">Year</th><th data-k="d">Director</th><th data-k="st">Studio</th><th data-k="ww" class="n">Reported</th><th data-k="val" class="n vc" id="valH">Measure</th><th data-k="b" class="n">Budget</th><th data-k="roi" class="n">Multiple</th><th data-k="rt" class="n">RT</th><th data-k="ir" class="n">IMDb</th>
+<th data-k="t">Film</th><th data-k="y" class="n">Year</th><th data-k="d">Director</th><th data-k="st">Studio</th><th data-k="g">Genres</th><th data-k="rn" class="n">Runtime</th><th data-k="ww" class="n">Reported</th><th data-k="val" class="n vc" id="valH">Measure</th><th data-k="b" class="n">Budget</th><th data-k="roi" class="n">Multiple</th><th data-k="rt" class="n">RT</th><th data-k="ir" class="n">IMDb</th>
 </tr></thead><tbody></tbody></table></div>
 </div></section>
 
@@ -254,17 +329,20 @@ footer li{margin-bottom:6px}
 <h2 style="font-size:32px">Sources and method</h2>
 <p id="asof"></p>
 <ul>
-<li><b>Grosses.</b> The all-time top 200 come from <a href="https://www.the-numbers.com/box-office-records/worldwide/all-movies/cumulative/all-time">The Numbers</a>. Demon Slayer: Infinity Castle comes from <a href="https://www.boxofficemojo.com/title/tt32820897/">Box Office Mojo</a>. Classics, low-budget hits and the extra films from other countries use commonly reported Box Office Mojo and The Numbers figures, and their cards are marked as approximate.</li>
-<li><b>Budgets.</b> From <a href="https://www.the-numbers.com/movie/budgets/all">The Numbers budget list</a> and Wikidata, otherwise widely reported estimates. Marketing is not included.</li>
+<li><b>Grosses.</b> The all-time top 200 come from <a href="https://www.the-numbers.com/box-office-records/worldwide/all-movies/cumulative/all-time">The Numbers</a>. Demon Slayer: Infinity Castle comes from <a href="https://www.boxofficemojo.com/title/tt32820897/">Box Office Mojo</a>. Classics, low-budget hits and the extra films from other countries use commonly reported figures, mostly from Wikipedia, and each card links to its source.</li>
+<li><b>Budgets.</b> From <a href="https://www.the-numbers.com/movie/budgets/all">The Numbers budget list</a> and Wikidata, otherwise widely reported estimates. Marketing is not included. Two small international films have no known budget and are left off the budget charts.</li>
 <li><b>Year earned.</b> Lifetime grosses are split into the original run and major re-releases: 3D and anniversary reissues, the Star Wars Special Edition, and the Disney classics' reissues every seven years or so. Each part is then adjusted from its own year. The splits for the oldest films are estimates built from reported reissue grosses. Films with no major re-release count everything in their release year.</li>
-<li><b>Ticket prices.</b> Average US ticket prices by year from The Numbers and the National Association of Theatre Owners (via <a href="https://www.davemanuel.com/movie-ticket-prices-by-year.php">this compilation</a>), with missing years interpolated. 2025 and 2026 use $11.31.</li>
-<li><b>Tickets sold.</b> Domestic gross earned in each year, divided by that year's average US ticket price. US and Canada only, because there is no comparable price series for every other market.</li>
-<li><b>Local terms.</b> The domestic share uses US CPI. Each film's international share is converted to local currency at that year's exchange rate, inflated with local CPI, then converted back at the latest rate. For Hollywood films this uses a basket of the biggest overseas markets, weighted by era: Japan and Europe before 2000, then China rising to the largest share after 2012, with Russia dropped from 2022. Films made outside the US use their home country. CPI and exchange rates come from the <a href="https://data.worldbank.org/">World Bank</a> (FP.CPI.TOTL, PA.NUS.FCRF). 2026 extends each country's last annual inflation rate and holds 2025 exchange rates. Earnings before 1960 fall back to US CPI, and so do Iran and Argentina, because their official exchange rates differ sharply from market rates. Dollars earned overseas are split from domestic dollars by the film's overall domestic share, which is an approximation.</li>
-<li><b>Release-year CPI</b> is the simple method most charts use. It overstates films that were re-released many times, because their later money was earned at higher prices.</li>
+<li><b>Ticket-price adjusted.</b> Each year’s takings are multiplied by how much the average US ticket has risen since that year, using US ticket prices from The Numbers and the National Association of Theatre Owners (via <a href="https://www.davemanuel.com/movie-ticket-prices-by-year.php">this compilation</a>), with missing years interpolated. 2025 and 2026 use $11.31. International takings are scaled the same way, because no comparable price series exists for every other market. Budgets on the ROI chart are scaled by the release year’s ticket price, so a film’s multiple is the same as in reported dollars. General inflation (CPI) and local-currency views were dropped because they mostly repeat this picture with more assumptions.</li>
+<li><b>Tickets sold.</b> Domestic gross earned in each year, divided by that year's average US ticket price. US and Canada only, because there is no comparable price series for every other market. The Tickets section adds reported admissions for France, Germany and South Korea.</li>
 <li><b>Ratings and links.</b> IMDb, TMDB, Rotten Tomatoes and Wikipedia identifiers, plus Rotten Tomatoes and Metacritic scores, come from the <a href="https://query.wikidata.org/">Wikidata Query Service</a>. IMDb user ratings and vote counts come from <a href="https://datasets.imdbws.com/">IMDb's public datasets</a> (personal, non-commercial use). Toy Story 5's critic scores are left blank because Wikidata repeats Zootopia 2's.</li>
 <li><b>Home video.</b> <a href="https://en.wikipedia.org/wiki/List_of_best-selling_films_in_the_United_States">Wikipedia, best-selling films in the United States</a>.</li>
 <li><b>Franchises and countries.</b> Assigned by hand. Sony's Spider-Man films from 2017 on sit in the Marvel Cinematic Universe. Co-productions list every main production country.</li>
-<li><b>TMDB.</b> Its API needs a personal key, so each card links to the film's TMDB page instead.</li>
+<li><b>Posters, genres and runtimes.</b> Posters and a second budget figure come from <a href="https://www.themoviedb.org/">TMDB</a><img class="tmdb" src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB">. This product uses the TMDB API but is not endorsed or certified by TMDB. Genres and runtimes come from <a href="https://developer.imdb.com/non-commercial-datasets/">IMDb’s datasets</a>. Where TMDB or Wikidata gives a budget more than 20% away from the one used here, the film’s card says so.</li>
+<li><b>Opening weekends.</b> <a href="https://www.the-numbers.com/box-office-records/domestic/all-movies/weekend/1st">The Numbers, biggest US and Canada opening weekends</a> (top 100).</li>
+<li><b>Admissions abroad.</b> Wikipedia’s all-time lists for <a href="https://en.wikipedia.org/wiki/List_of_highest-grossing_films_in_France">France</a>, <a href="https://en.wikipedia.org/wiki/List_of_highest-grossing_films_in_Germany">Germany</a> and <a href="https://en.wikipedia.org/wiki/List_of_highest-grossing_films_in_South_Korea">South Korea</a>, which draw on the CNC, FFA and Korean Film Council.</li>
+<li><b>Streaming.</b> Nielsen’s year-end most-streamed movie lists for 2023 to 2025, as reported by <a href="https://www.cartoonbrew.com/streaming/the-7-most-streamed-films-last-year-were-all-animated-237455.html">Cartoon Brew</a>, <a href="https://www.animationmagazine.net/2025/01/animation-dominated-2024-streaming-charts-with-bluey-moana-in-top-spots/">Animation Magazine</a> and <a href="https://www.aol.com/articles/adam-sandlers-happy-gilmore-2-213508358.html">AOL</a>.</li>
+<li><b>Interest.</b> Yearly English Wikipedia views from the <a href="https://wikitech.wikimedia.org/wiki/Analytics/AQS/Pageviews">Wikimedia pageviews API</a>, people only.</li>
+<li><b>Embedding.</b> Every section has an Embed button that copies an iframe showing that chart alone.</li>
 </ul>
 </div></footer>
 
@@ -273,8 +351,25 @@ footer li{margin-bottom:6px}
 <div class="dlg-body" id="dlgBody"></div>
 </div></dialog>
 <div id="toast" role="status"></div>
+<div id="storyBox" hidden role="region" aria-label="Guided tour" aria-live="polite">
+<button class="x" id="storyX" aria-label="End the tour">×</button>
+<h3 id="storyT"></h3><p id="storyP"></p>
+<div class="row"><small id="storyN"></small><button class="btn" id="storyPrev">Back</button><button class="btn pri" id="storyNext">Next</button></div>
+</div>
+<dialog id="keys" aria-labelledby="keysT"><div style="position:relative">
+<div class="dlg-head"><h3 id="keysT">Keyboard shortcuts</h3><button class="x" id="keysX" aria-label="Close">×</button></div>
+<div class="dlg-body"><dl>
+<dt><kbd>/</kbd></dt><dd>Find a film</dd>
+<dt><kbd>m</kbd></dt><dd>Switch measure</dd>
+<dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next or previous section</dd>
+<dt><kbd>s</kbd></dt><dd>Start or end the tour</dd>
+<dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Move through the tour</dd>
+<dt><kbd>c</kbd></dt><dd>Clear the country filter</dd>
+<dt><kbd>?</kbd></dt><dd>Show this list</dd>
+<dt><kbd>Esc</kbd></dt><dd>Close a card or this list</dd>
+</dl></div></div></dialog>
 
-<script src="lib/plotly-4.2.0.min.js"></script>
+<script src="lib/plotly-custom.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

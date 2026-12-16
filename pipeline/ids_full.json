@@ -5,7 +5,10 @@
 "rtid": "m/avengers_endgame",
 "wiki": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
 "rt": "94%",
-"mc": "78/100"
+"mc": "78/100",
+"wdcost": [
+356000000
+]
 },
 "Avatar|2009": {
 "imdb": "tt0499549",
@@ -13,7 +16,10 @@
 "rtid": "m/avatar",
 "wiki": "https://en.wikipedia.org/wiki/Avatar_(2009_film)",
 "rt": "81%",
-"mc": "83/100"
+"mc": "83/100",
+"wdcost": [
+237000000
+]
 },
 "Spider-Man: Brand New Day|2026": {
 "imdb": "tt22084616",
@@ -21,7 +27,10 @@
 "rtid": "m/spider_man_brand_new_day",
 "wiki": "https://en.wikipedia.org/wiki/Spider-Man:_Brand_New_Day",
 "rt": "90%",
-"mc": "66/100"
+"mc": "66/100",
+"wdcost": [
+225000000
+]
 },
 "Avatar: The Way of Water|2022": {
 "imdb": "tt1630029",
@@ -29,7 +38,10 @@
 "rtid": "m/avatar_the_way_of_water",
 "wiki": "https://en.wikipedia.org/wiki/Avatar:_The_Way_of_Water",
 "rt": "76%",
-"mc": "67/100"
+"mc": "67/100",
+"wdcost": [
+250000000
+]
 },
 "Titanic|1997": {
 "imdb": "tt0120338",
@@ -37,7 +49,10 @@
 "rtid": "m/titanic",
 "wiki": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
 "rt": "88%",
-"mc": "75/100"
+"mc": "75/100",
+"wdcost": [
+200000000
+]
 },
 "Star Wars: The Force Awakens|2015": {
 "imdb": "tt2488496",
@@ -45,7 +60,10 @@
 "rtid": "m/star_wars_episode_vii_the_force_awakens",
 "wiki": "https://en.wikipedia.org/wiki/Star_Wars:_The_Force_Awakens",
 "rt": "93%",
-"mc": "80/100"
+"mc": "80/100",
+"wdcost": [
+245000000
+]
 },
 "Avengers: Infinity War|2018": {
 "imdb": "tt4154756",
@@ -53,7 +71,10 @@
 "rtid": "m/avengers_infinity_war",
 "wiki": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War",
 "rt": "85%",
-"mc": "68/100"
+"mc": "68/100",
+"wdcost": [
+400000000
+]
 },
 "Ne Zha 2|2025": {
 "imdb": "tt34956443",
@@ -61,7 +82,8 @@
 "rtid": "m/ne_zha_ii",
 "wiki": "https://en.wikipedia.org/wiki/Ne_Zha_2",
 "rt": "91%",
-"mc": "68/100"
+"mc": "68/100",
+"wdcost": null
 },
 "Spider-Man: No Way Home|2021": {
 "imdb": "tt10872600",
@@ -69,7 +91,10 @@
 "rtid": "m/spider_man_no_way_home",
 "wiki": "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home",
 "rt": "93%",
-"mc": "71/100"
+"mc": "71/100",
+"wdcost": [
+200000000
+]
 },
 "The Odyssey|2026": {
 "imdb": "tt41605854",
@@ -77,7 +102,8 @@
 "rtid": "m/the_odyssey_2026_2",
 "wiki": null,
 "rt": null,
-"mc": null
+"mc": null,
+"wdcost": null
 },
 "Inside Out 2|2024": {
 "imdb": "tt22022452",
@@ -85,7 +111,10 @@
 "rtid": "m/inside_out_2",
 "wiki": "https://en.wikipedia.org/wiki/Inside_Out_2",
 "rt": "91%",
-"mc": "73/100"
+"mc": "73/100",
+"wdcost": [
+200000000
+]
 },
 "Jurassic World|2015": {
 "imdb": "tt0369610",
@@ -93,7 +122,10 @@
 "rtid": "m/jurassic_world",
 "wiki": "https://en.wikipedia.org/wiki/Jurassic_World",
 "rt": "72%",
-"mc": "59/100"
+"mc": "59/100",
+"wdcost": [
+150000000
+]
 },
 "The Lion King|2019": {
 "imdb": "tt6105098",
@@ -101,7 +133,8 @@
 "rtid": "m/the_lion_king_2019",
 "wiki": "https://en.wikipedia.org/wiki/The_Lion_King_(2019_film)",
 "rt": "52%",
-"mc": "55/100"
+"mc": "55/100",
+"wdcost": null
 },
 "The Avengers|2012": {
 "imdb": "tt0848228",
@@ -109,7 +142,10 @@
 "rtid": "m/marvels_the_avengers",
 "wiki": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
 "rt": "91%",
-"mc": "69/100"
+"mc": "69/100",
+"wdcost": [
+220000000
+]
 },
 "Furious 7|2015": {
 "imdb": "tt2820852",
@@ -117,7 +153,10 @@
 "rtid": "m/furious_7",
 "wiki": "https://en.wikipedia.org/wiki/Furious_7",
 "rt": "81%",
-"mc": "67/100"
+"mc": "67/100",
+"wdcost": [
+190000000
+]
 },
 "Top Gun: Maverick|2022": {
 "imdb": "tt1745960",
@@ -125,7 +164,10 @@
 "rtid": "m/top_gun_maverick",
 "wiki": "https://en.wikipedia.org/wiki/Top_Gun:_Maverick",
 "rt": "96%",
-"mc": "78/100"
+"mc": "78/100",
+"wdcost": [
+152000000
+]
 },
 "Barbie|2023": {
 "imdb": "tt1517268",
@@ -133,7 +175,10 @@
 "rtid": "m/barbie",
 "wiki": "https://en.wikipedia.org/wiki/Barbie_(film)",
 "rt": "88%",
-"mc": "80/100"
+"mc": "80/100",
+"wdcost": [
+145000000
+]
 },
 "Avengers: Age of Ultron|2015": {
 "imdb": "tt2395427",
@@ -141,7 +186,10 @@
 "rtid": "m/avengers_age_of_ultron",
 "wiki": "https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron",
 "rt": "75%",
-"mc": "66/100"
+"mc": "66/100",
+"wdcost": [
+250000000
+]
 },
 "Deadpool & Wolverine|2024": {
 "imdb": "tt6263850",
@@ -149,7 +197,10 @@
 "rtid": "m/deadpool_and_wolverine",
 "wiki": "https://en.wikipedia.org/wiki/Deadpool_%26_Wolverine",
 "rt": "78%",
-"mc": "56/100"
+"mc": "56/100",
+"wdcost": [
+200000000
+]
 },
 "Black Panther|2018": {
 "imdb": "tt1825683",
@@ -157,7 +208,10 @@
 "rtid": "m/black_panther_2018",
 "wiki": "https://en.wikipedia.org/wiki/Black_Panther_(film)",
 "rt": "96%",
-"mc": "88/100"
+"mc": "88/100",
+"wdcost": [
+200000000
+]
 },
 "Star Wars: The Last Jedi|2017": {
 "imdb": "tt2527336",
@@ -165,7 +219,10 @@
 "rtid": "m/star_wars_the_last_jedi",
 "wiki": "https://en.wikipedia.org/wiki/Star_Wars:_The_Last_Jedi",
 "rt": "91%",
-"mc": "84/100"
+"mc": "84/100",
+"wdcost": [
+200000000
+]
 },
 "Jurassic World: Fallen Kingdom|2018": {
 "imdb": "tt4881806",
@@ -173,7 +230,10 @@
 "rtid": "m/jurassic_world_fallen_kingdom",
 "wiki": "https://en.wikipedia.org/wiki/Jurassic_World:_Fallen_Kingdom",
 "rt": "46%",
-"mc": "51/100"
+"mc": "51/100",
+"wdcost": [
+170000000
+]
 },
 "Harry Potter and the Deathly Hallows \u2013 Part 2|2011": {
 "imdb": "tt1201607",
@@ -181,7 +241,10 @@
 "rtid": "m/harry_potter_and_the_deathly_hallows_part_2",
 "wiki": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Deathly_Hallows_%E2%80%93_Part_2",
 "rt": "96%",
-"mc": "85/100"
+"mc": "85/100",
+"wdcost": [
+250000000
+]
 },
 "Frozen|2013": {
 "imdb": "tt2294629",
@@ -189,7 +252,10 @@
 "rtid": "m/frozen_2013",
 "wiki": "https://en.wikipedia.org/wiki/Frozen_(2013_film)",
 "rt": "89%",
-"mc": "75/100"
+"mc": "75/100",
+"wdcost": [
+150000000
+]
 },
 "Beauty and the Beast|2017": {
 "imdb": "tt2771200",
@@ -197,7 +263,10 @@
 "rtid": "m/beauty_and_the_beast_2017",
 "wiki": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(2017_film)",
 "rt": "71%",
-"mc": "65/100"
+"mc": "65/100",
+"wdcost": [
+160000000
+]
 },
 "Incredibles 2|2018": {
 "imdb": "tt3606756",
@@ -205,7 +274,10 @@
 "rtid": "m/incredibles_2",
 "wiki": "https://en.wikipedia.org/wiki/Incredibles_2",
 "rt": "93%",
-"mc": "80/100"
+"mc": "80/100",
+"wdcost": [
+200000000
+]
 },
 "Iron Man 3|2013": {
 "imdb": "tt1300854",
@@ -213,7 +285,10 @@
 "rtid": "m/iron_man_3",
 "wiki": "https://en.wikipedia.org/wiki/Iron_Man_3",
 "rt": "79%",
-"mc": "62/100"
+"mc": "62/100",
+"wdcost": [
+200000000
+]
 },
 "The Fate of the Furious|2017": {
 "imdb": "tt4630562",
@@ -221,7 +296,10 @@
 "rtid": "m/the_fate_of_the_furious",
 "wiki": "https://en.wikipedia.org/wiki/The_Fate_of_the_Furious",
 "rt": "67%",
-"mc": "56/100"
+"mc": "56/100",
+"wdcost": [
+250000000
+]
 },
 "Minions|2015": {
 "imdb": "tt2293640",
@@ -229,7 +307,10 @@
 "rtid": "m/minions",
 "wiki": "https://en.wikipedia.org/wiki/Minions_(film)",
 "rt": "55%",
-"mc": "56/100"
+"mc": "56/100",
+"wdcost": [
+74000000
+]
 },
 "Captain America: Civil War|2016": {
 "imdb": "tt3498820",
@@ -237,7 +318,10 @@
 "rtid": "m/captain_america_civil_war",
 "wiki": "https://en.wikipedia.org/wiki/Captain_America:_Civil_War",
 "rt": "90%",
-"mc": "75/100"
+"mc": "75/100",
+"wdcost": [
+250000000
+]
 },
 "Aquaman|2018": {
 "imdb": "tt1477834",
@@ -245,7 +329,10 @@
 "rtid": "m/aquaman_2018",
 "wiki": "https://en.wikipedia.org/wiki/Aquaman_(film)",
 "rt": "65%",
-"mc": "55/100"
+"mc": "55/100",
+"wdcost": [
+160000000
+]
 },
 "Spider-Man: Far From Home|2019": {
 "imdb": "tt6320628",
@@ -253,7 +340,10 @@
 "rtid": "m/spider_man_far_from_home",
 "wiki": "https://en.wikipedia.org/wiki/Spider-Man:_Far_From_Home",
 "rt": "91%",
-"mc": "69/100"
+"mc": "69/100",
+"wdcost": [
+160000000
+]
 },
 "Captain Marvel|2019": {
 "imdb": "tt4154664",
@@ -261,7 +351,10 @@
 "rtid": "m/captain_marvel",
 "wiki": "https://en.wikipedia.org/wiki/Captain_Marvel_(film)",
 "rt": "79%",
-"mc": "64/100"
+"mc": "64/100",
+"wdcost": [
+152000000
+]
 },
 "The Lord of the Rings: The Return of the King|2003": {
 "imdb": "tt0167260",
@@ -269,7 +362,10 @@
 "rtid": "m/the_lord_of_the_rings_the_return_of_the_king",
 "wiki": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
 "rt": "94%",
-"mc": "94/100"
+"mc": "94/100",
+"wdcost": [
+94000000
+]
 },
 "Transformers: Dark of the Moon|2011": {
 "imdb": "tt1399103",
@@ -277,7 +373,8 @@
 "rtid": "m/transformers_dark_of_the_moon",
 "wiki": "https://en.wikipedia.org/wiki/Transformers:_Dark_of_the_Moon",
 "rt": "35%",
-"mc": "42/100"
+"mc": "42/100",
+"wdcost": null
 },
 "Skyfall|2012": {
 "imdb": "tt1074638",
@@ -285,7 +382,10 @@
 "rtid": "m/skyfall",
 "wiki": "https://en.wikipedia.org/wiki/Skyfall",
 "rt": "92%",
-"mc": "81/100"
+"mc": "81/100",
+"wdcost": [
+200000000
+]
 },
 "Transformers: Age of Extinction|2014": {
 "imdb": "tt2109248",
@@ -293,7 +393,10 @@
 "rtid": "m/transformers_age_of_extinction",
 "wiki": "https://en.wikipedia.org/wiki/Transformers:_Age_of_Extinction",
 "rt": "18%",
-"mc": "32/100"
+"mc": "32/100",
+"wdcost": [
+210000000
+]
 },
 "The Dark Knight Rises|2012": {
 "imdb": "tt1345836",
@@ -301,7 +404,10 @@
 "rtid": "m/the_dark_knight_rises",
 "wiki": "https://en.wikipedia.org/wiki/The_Dark_Knight_Rises",
 "rt": "87%",
-"mc": "78/100"
+"mc": "78/100",
+"wdcost": [
+250000000
+]
 },
 "Joker|2019": {
 "imdb": "tt7286456",
@@ -309,7 +415,10 @@
 "rtid": "m/joker_2019",
 "wiki": "https://en.wikipedia.org/wiki/Joker_(2019_film)",
 "rt": "68%",
-"mc": "59/100"
+"mc": "59/100",
+"wdcost": [
+55000000
+]
 },
 "Star Wars: The Rise of Skywalker|2019": {
 "imdb": "tt2527338",
@@ -317,7 +426,10 @@
 "rtid": "m/star_wars_the_rise_of_skywalker",
 "wiki": "https://en.wikipedia.org/wiki/Star_Wars:_The_Rise_of_Skywalker",
 "rt": "51%",
-"mc": "53/100"
+"mc": "53/100",
+"wdcost": [
+275000000
+]
 },
 "Pirates of the Caribbean: Dead Man's Chest|2006": {
 "imdb": "tt0383574",
@@ -325,7 +437,10 @@
 "rtid": "m/pirates_of_the_caribbean_dead_mans_chest",
 "wiki": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_Dead_Man%27s_Chest",
 "rt": "53%",
-"mc": "53/100"
+"mc": "53/100",
+"wdcost": [
+225000000
+]
 },
 "Jurassic Park|1993": {
 "imdb": "tt0107290",
@@ -333,7 +448,10 @@
 "rtid": "m/jurassic_park",
 "wiki": "https://en.wikipedia.org/wiki/Jurassic_Park",
 "rt": "92%",
-"mc": "68/100"
+"mc": "68/100",
+"wdcost": [
+63000000
+]
 },
 "Star Wars: Episode I \u2013 The Phantom Menace|1999": {
 "imdb": "tt0120915",
@@ -341,7 +459,10 @@
 "rtid": "m/star_wars_episode_i_the_phantom_menace",
 "wiki": "https://en.wikipedia.org/wiki/Star_Wars:_Episode_I_%E2%80%93_The_Phantom_Menace",
 "rt": "54%",
-"mc": "51/100"
+"mc": "51/100",
+"wdcost": [
+115000000
+]
 },
 "Pirates of the Caribbean: On Stranger Tides|2011": {
 "imdb": "tt1298650",
@@ -349,7 +470,10 @@
 "rtid": "m/pirates_of_the_caribbean_on_stranger_tides",
 "wiki": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides",
 "rt": "33%",
-"mc": "45/100"
+"mc": "45/100",
+"wdcost": [
+410000000
+]
 },
 "Aladdin|2019": {
 "imdb": "tt6139732",
@@ -357,7 +481,10 @@
 "rtid": "m/aladdin",
 "wiki": "https://en.wikipedia.org/wiki/Aladdin_(2019_film)",
 "rt": "57%",
-"mc": "53/100"
+"mc": "53/100",
+"wdcost": [
+183000000
+]
 },
 "Lilo & Stitch|2025": {
 "imdb": "tt11655566",
@@ -365,7 +492,10 @@
 "rtid": "m/lilo_and_stitch_2025",
 "wiki": "https://en.wikipedia.org/wiki/Lilo_%26_Stitch_(2025_film)",
 "rt": "72%",
-"mc": "53/100"
+"mc": "53/100",
+"wdcost": [
+100000000
+]
 },
 "Alice in Wonderland|2010": {
 "imdb": "tt1014759",
@@ -373,7 +503,10 @@
 "rtid": "m/1221547-alice_in_wonderland",
 "wiki": "https://en.wikipedia.org/wiki/Alice_in_Wonderland_(2010_film)",
 "rt": "50%",
-"mc": "53/100"
+"mc": "53/100",
+"wdcost": [
+200000000
+]
 },
 "Michael|2026": {
 "imdb": "tt11378946",
@@ -381,7 +514,10 @@
 "rtid": "m/michael",
 "wiki": "https://en.wikipedia.org/wiki/Michael_(2026_film)",
 "rt": "38%",
-"mc": "39/100"
+"mc": "39/100",
+"wdcost": [
+170000000
+]
 },
 "The Hobbit: An Unexpected Journey|2012": {
 "imdb": "tt0903624",
@@ -389,7 +525,10 @@
 "rtid": "m/the_hobbit_an_unexpected_journey",
 "wiki": "https://en.wikipedia.org/wiki/The_Hobbit:_An_Unexpected_Journey",
 "rt": "64%",
-"mc": "58/100"
+"mc": "58/100",
+"wdcost": [
+180000000
+]
 },
 "The Super Mario Galaxy Movie|2026": {
 "imdb": "tt28650488",
@@ -397,7 +536,10 @@
 "rtid": "m/the_super_mario_galaxy_movie",
 "wiki": "https://en.wikipedia.org/wiki/The_Super_Mario_Galaxy_Movie",
 "rt": "42%",
-"mc": "37/100"
+"mc": "37/100",
+"wdcost": [
+110000000
+]
 },
 "The Dark Knight|2008": {
 "imdb": "tt0468569",
@@ -405,7 +547,10 @@
 "rtid": "m/the_dark_knight",
 "wiki": "https://en.wikipedia.org/wiki/The_Dark_Knight",
 "rt": "94%",
-"mc": "85/100"
+"mc": "85/100",
+"wdcost": [
+185000000
+]
 },
 "Jurassic World Dominion|2022": {
 "imdb": "tt8041270",
@@ -413,7 +558,10 @@
 "rtid": "m/jurassic_world_dominion",
 "wiki": "https://en.wikipedia.org/wiki/Jurassic_World_Dominion",
 "rt": "29%",
-"mc": "38/100"
+"mc": "38/100",
+"wdcost": [
+165000000
+]
 },
 "The Lion King|1994": {
 "imdb": "tt0110357",
@@ -421,7 +569,10 @@
 "rtid": "m/the_lion_king",
 "wiki": "https://en.wikipedia.org/wiki/The_Lion_King",
 "rt": "92%",
-"mc": "88/100"
+"mc": "88/100",
+"wdcost": [
+45000000
+]
 },
 "Oppenheimer|2023": {
 "imdb": "tt15398776",
@@ -429,7 +580,10 @@
 "rtid": "m/oppenheimer_2023",
 "wiki": "https://en.wikipedia.org/wiki/Oppenheimer_(film)",
 "rt": "93%",
-"mc": "90/100"
+"mc": "90/100",
+"wdcost": [
+100000000
+]
 },
 "Harry Potter and the Philosopher's Stone|2001": {
 "imdb": "tt0241527",
@@ -437,7 +591,10 @@
 "rtid": "m/harry_potter_and_the_sorcerers_stone",
 "wiki": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone_(film)",
 "rt": "80%",
-"mc": "65/100"
+"mc": "65/100",
+"wdcost": [
+125000000
+]
 },
 "Jumanji: Welcome to the Jungle|2017": {
 "imdb": "tt2283362",
@@ -445,7 +602,10 @@
 "rtid": "m/jumanji_welcome_to_the_jungle",
 "wiki": "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle",
 "rt": "77%",
-"mc": "58/100"
+"mc": "58/100",
+"wdcost": [
+90000000
+]
 },
 "A Minecraft Movie|2025": {
 "imdb": "tt3566834",
@@ -453,7 +613,10 @@
 "rtid": "m/a_minecraft_movie",
 "wiki": "https://en.wikipedia.org/wiki/A_Minecraft_Movie",
 "rt": "47%",
-"mc": "45/100"
+"mc": "45/100",
+"wdcost": [
+150000000
+]
 },
 "Pirates of the Caribbean: At World's End|2007": {
 "imdb": "tt0449088",
@@ -461,7 +624,10 @@
 "rtid": "m/pirates_of_the_caribbean_3",
 "wiki": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_At_World%27s_End",
 "rt": "43%",
-"mc": "50/100"
+"mc": "50/100",
+"wdcost": [
+300000000
+]
 },
 "The Hobbit: The Desolation of Smaug|2013": {
 "imdb": "tt1170358",
@@ -469,7 +635,10 @@
 "rtid": "m/the_hobbit_the_desolation_of_smaug",
 "wiki": "https://en.wikipedia.org/wiki/The_Hobbit:_The_Desolation_of_Smaug",
 "rt": "74%",
-"mc": "66/100"
+"mc": "66/100",
+"wdcost": [
+225000000
+]
 },
 "Doctor Strange in the Multiverse of Madness|2022": {
 "imdb": "tt9419884",
@@ -477,7 +646,10 @@
 "rtid": "m/doctor_strange_in_the_multiverse_of_madness",
 "wiki": "https://en.wikipedia.org/wiki/Doctor_Strange_in_the_Multiverse_of_Madness",
 "rt": "73%",
-"mc": "60/100"
+"mc": "60/100",
+"wdcost": [
+200000000
+]
 },
 "The Jungle Book|2016": {
 "imdb": "tt3040964",
@@ -485,7 +657,10 @@
 "rtid": "m/the_jungle_book_2016",
 "wiki": "https://en.wikipedia.org/wiki/The_Jungle_Book_(2016_film)",
 "rt": "94%",
-"mc": "77/100"
+"mc": "77/100",
+"wdcost": [
+175000000
+]
 },
 "Harry Potter and the Deathly Hallows \u2013 Part 1|2010": {
 "imdb": "tt0926084",
@@ -493,7 +668,10 @@
 "rtid": "m/harry_potter_and_the_deathly_hallows_part_1",
 "wiki": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Deathly_Hallows_%E2%80%93_Part_1",
 "rt": "77%",
-"mc": "65/100"
+"mc": "65/100",
+"wdcost": [
+250000000
+]
 },
 "The Hobbit: The Battle of the Five Armies|2014": {
 "imdb": "tt2310332",
@@ -501,7 +679,10 @@
 "rtid": "m/the_hobbit_the_battle_of_the_five_armies",
 "wiki": "https://en.wikipedia.org/wiki/The_Hobbit:_The_Battle_of_the_Five_Armies",
 "rt": "59%",
-"mc": "59/100"
+"mc": "59/100",
+"wdcost": [
+250000000
+]
 },
 "Harry Potter and the Order of the Phoenix|2007": {
 "imdb": "tt0373889",
@@ -509,7 +690,10 @@
 "rtid": "m/harry_potter_and_the_order_of_the_phoenix",
 "wiki": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film)",
 "rt": "78%",
-"mc": "71/100"
+"mc": "71/100",
+"wdcost": [
+150000000
+]
 },
 "Finding Nemo|2003": {
 "imdb": "tt0266543",
@@ -517,7 +701,10 @@
 "rtid": "m/finding_nemo",
 "wiki": "https://en.wikipedia.org/wiki/Finding_Nemo",
 "rt": "99%",
-"mc": "90/100"
+"mc": "90/100",
+"wdcost": [
+94000000
+]
 },
 "The Lord of the Rings: The Two Towers|2002": {
 "imdb": "tt0167261",
@@ -525,7 +712,10 @@
 "rtid": "m/the_lord_of_the_rings_the_two_towers",
 "wiki": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
 "rt": "95%",
-"mc": "87/100"
+"mc": "87/100",
+"wdcost": [
+94000000
+]
 },
 "Harry Potter and the Half-Blood Prince|2009": {
 "imdb": "tt0417741",
@@ -533,7 +723,10 @@
 "rtid": "m/harry_potter_and_the_half_blood_prince",
 "wiki": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
 "rt": "83%",
-"mc": "78/100"
+"mc": "78/100",
+"wdcost": [
+250000000
+]
 },
 "Star Wars: Episode III \u2013 Revenge of the Sith|2005": {
 "imdb": "tt0121766",
@@ -541,7 +734,10 @@
 "rtid": "m/star_wars_episode_iii_revenge_of_the_sith",
 "wiki": "https://en.wikipedia.org/wiki/Star_Wars:_Episode_III_%E2%80%93_Revenge_of_the_Sith",
 "rt": "79%",
-"mc": "68/100"
+"mc": "68/100",
+"wdcost": [
+113000000
+]
 },
 "The Lord of the Rings: The Fellowship of the Ring|2001": {
 "imdb": "tt0120737",
@@ -549,7 +745,10 @@
 "rtid": "m/the_lord_of_the_rings_the_fellowship_of_the_ring",
 "wiki": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
 "rt": "91%",
-"mc": "92/100"
+"mc": "92/100",
+"wdcost": [
+93000000
+]
 },
 "Spider-Man 3|2007": {
 "imdb": "tt0413300",
@@ -557,7 +756,10 @@
 "rtid": "m/spiderman_3",
 "wiki": "https://en.wikipedia.org/wiki/Spider-Man_3",
 "rt": "62%",
-"mc": "59/100"
+"mc": "59/100",
+"wdcost": [
+258000000
+]
 },
 "Harry Potter and the Goblet of Fire|2005": {
 "imdb": "tt0330373",
@@ -565,7 +767,10 @@
 "rtid": "m/harry_potter_and_the_goblet_of_fire",
 "wiki": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
 "rt": "88%",
-"mc": "81/100"
+"mc": "81/100",
+"wdcost": [
+150000000
+]
 },
 "Ice Age: Dawn of the Dinosaurs|2009": {
 "imdb": "tt1080016",
@@ -573,7 +778,10 @@
 "rtid": "m/ice_age_dawn_of_the_dinosaurs",
 "wiki": "https://en.wikipedia.org/wiki/Ice_Age:_Dawn_of_the_Dinosaurs",
 "rt": "46%",
-"mc": "50/100"
+"mc": "50/100",
+"wdcost": [
+90000000
+]
 },
 "The Secret Life of Pets|2016": {
 "imdb": "tt2709768",
@@ -581,7 +789,10 @@
 "rtid": "m/the_secret_life_of_pets",
 "wiki": "https://en.wikipedia.org/wiki/The_Secret_Life_of_Pets",
 "rt": "71%",
-"mc": "61/100"
+"mc": "61/100",
+"wdcost": [
+75000000
+]
 },
 "Spider-Man: Homecoming|2017": {
 "imdb": "tt2250912",
@@ -589,7 +800,10 @@
 "rtid": "m/spider_man_homecoming",
 "wiki": "https://en.wikipedia.org/wiki/Spider-Man:_Homecoming",
 "rt": "92%",
-"mc": "73/100"
+"mc": "73/100",
+"wdcost": [
+175000000
+]
 },
 "Ice Age: Continental Drift|2012": {
 "imdb": "tt1667889",
@@ -597,7 +811,10 @@
 "rtid": "m/ice_age_continental_drift",
 "wiki": "https://en.wikipedia.org/wiki/Ice_Age:_Continental_Drift",
 "rt": "37%",
-"mc": "49/100"
+"mc": "49/100",
+"wdcost": [
+95000000
+]
 },
 "Bohemian Rhapsody|2018": {
 "imdb": "tt1727824",
@@ -605,7 +822,8 @@
 "rtid": "m/bohemian_rhapsody",
 "wiki": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody_(film)",
 "rt": "60%",
-"mc": "49/100"
+"mc": "49/100",
+"wdcost": null
 },
 "Spectre|2015": {
 "imdb": "tt2379713",
@@ -613,7 +831,10 @@
 "rtid": "m/spectre_2015",
 "wiki": "https://en.wikipedia.org/wiki/Spectre_(2015_film)",
 "rt": "63%",
-"mc": "60/100"
+"mc": "60/100",
+"wdcost": [
+245000000
+]
 },
 "Harry Potter and the Chamber of Secrets|2002": {
 "imdb": "tt0295297",
@@ -621,7 +842,10 @@
 "rtid": "m/harry_potter_and_the_chamber_of_secrets",
 "wiki": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
 "rt": "82%",
-"mc": "63/100"
+"mc": "63/100",
+"wdcost": [
+100000000
+]
 },
 "Batman v Superman: Dawn of Justice|2016": {
 "imdb": "tt2975590",
@@ -629,7 +853,10 @@
 "rtid": "m/batman_v_superman_dawn_of_justice",
 "wiki": "https://en.wikipedia.org/wiki/Batman_v_Superman:_Dawn_of_Justice",
 "rt": "28%",
-"mc": "44/100"
+"mc": "44/100",
+"wdcost": [
+250000000
+]
 },
 "Guardians of the Galaxy Vol. 2|2017": {
 "imdb": "tt3896198",
@@ -637,15 +864,21 @@
 "rtid": "m/guardians_of_the_galaxy_vol_2",
 "wiki": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._2",
 "rt": "85%",
-"mc": "67/100"
+"mc": "67/100",
+"wdcost": [
+200000000
+]
 },
 "The Hunger Games: Catching Fire|2013": {
 "imdb": "tt1951264",
 "tmdb": "101299",
 "rtid": "m/the_hunger_games_catching_fire",
 "wiki": "https://en.wikipedia.org/wiki/The_Hunger_Games:_Catching_Fire",
-"rt": "90%",
-"mc": "76/100"
+"rt": "89%",
+"mc": "76/100",
+"wdcost": [
+130000000
+]
 },
 "Black Panther: Wakanda Forever|2022": {
 "imdb": "tt9114286",
@@ -653,7 +886,10 @@
 "rtid": "m/black_panther_wakanda_forever",
 "wiki": "https://en.wikipedia.org/wiki/Black_Panther:_Wakanda_Forever",
 "rt": "84%",
-"mc": "67/100"
+"mc": "67/100",
+"wdcost": [
+250000000
+]
 },
 "Inside Out|2015": {
 "imdb": "tt2096673",
@@ -661,7 +897,10 @@
 "rtid": "m/inside_out_2015",
 "wiki": "https://en.wikipedia.org/wiki/Inside_Out",
 "rt": "98%",
-"mc": "94/100"
+"mc": "94/100",
+"wdcost": [
+175000000
+]
 },
 "Gone with the Wind|1939": {
 "imdb": "tt0031381",
@@ -669,7 +908,8 @@
 "rtid": "m/gone_with_the_wind",
 "wiki": "https://en.wikipedia.org/wiki/Gone_with_the_Wind_(film)",
 "rt": "90%",
-"mc": "97/100"
+"mc": "97/100",
+"wdcost": null
 },
 "Snow White and the Seven Dwarfs|1937": {
 "imdb": "tt0029583",
@@ -677,7 +917,11 @@
 "rtid": "m/snow_white_and_the_seven_dwarfs",
 "wiki": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(film)",
 "rt": "97%",
-"mc": "96/100"
+"mc": "96/100",
+"wdcost": [
+1480000,
+1488423
+]
 },
 "Cinderella|1950": {
 "imdb": "tt0042332",
@@ -685,7 +929,10 @@
 "rtid": "m/cinderella",
 "wiki": "https://en.wikipedia.org/wiki/Cinderella_(1950_film)",
 "rt": "95%",
-"mc": "85/100"
+"mc": "85/100",
+"wdcost": [
+2200000
+]
 },
 "One Hundred and One Dalmatians|1961": {
 "imdb": "tt0055254",
@@ -693,7 +940,10 @@
 "rtid": "m/101_dalmatians",
 "wiki": "https://en.wikipedia.org/wiki/One_Hundred_and_One_Dalmatians",
 "rt": "98%",
-"mc": "83/100"
+"mc": "83/100",
+"wdcost": [
+4000000
+]
 },
 "The Sound of Music|1965": {
 "imdb": "tt0059742",
@@ -701,7 +951,8 @@
 "rtid": "m/sound_of_music",
 "wiki": "https://en.wikipedia.org/wiki/The_Sound_of_Music_(film)",
 "rt": "83%",
-"mc": "63/100"
+"mc": "63/100",
+"wdcost": null
 },
 "The Exorcist|1973": {
 "imdb": "tt0070047",
@@ -709,7 +960,10 @@
 "rtid": "m/exorcist",
 "wiki": "https://en.wikipedia.org/wiki/The_Exorcist",
 "rt": "84%",
-"mc": "81/100"
+"mc": "81/100",
+"wdcost": [
+12000000
+]
 },
 "Jaws|1975": {
 "imdb": "tt0073195",
@@ -717,7 +971,10 @@
 "rtid": "m/jaws",
 "wiki": "https://en.wikipedia.org/wiki/Jaws_(film)",
 "rt": "97%",
-"mc": "87/100"
+"mc": "87/100",
+"wdcost": [
+9000000
+]
 },
 "Star Wars|1977": {
 "imdb": "tt0076759",
@@ -725,7 +982,10 @@
 "rtid": "m/star_wars_episode_iv_a_new_hope",
 "wiki": "https://en.wikipedia.org/wiki/Star_Wars_(film)",
 "rt": "94%",
-"mc": "90/100"
+"mc": "90/100",
+"wdcost": [
+11000000
+]
 },
 "E.T. the Extra-Terrestrial|1982": {
 "imdb": "tt0083866",
@@ -733,7 +993,10 @@
 "rtid": "m/et_the_extraterrestrial",
 "wiki": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
 "rt": "99%",
-"mc": "92/100"
+"mc": "92/100",
+"wdcost": [
+10500000
+]
 },
 "Beauty and the Beast|1991": {
 "imdb": "tt0101414",
@@ -741,7 +1004,10 @@
 "rtid": "m/beauty_and_the_beast_1991",
 "wiki": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(1991_film)",
 "rt": "95%",
-"mc": "95/100"
+"mc": "95/100",
+"wdcost": [
+25000000
+]
 },
 "Aladdin|1992": {
 "imdb": "tt0103639",
@@ -749,7 +1015,10 @@
 "rtid": "m/aladdin_1992",
 "wiki": "https://en.wikipedia.org/wiki/Aladdin_(1992_Disney_film)",
 "rt": "96%",
-"mc": "86/100"
+"mc": "86/100",
+"wdcost": [
+28000000
+]
 },
 "Toy Story|1995": {
 "imdb": "tt0114709",
@@ -757,7 +1026,10 @@
 "rtid": "m/toy_story",
 "wiki": "https://en.wikipedia.org/wiki/Toy_Story",
 "rt": "100%",
-"mc": "96/100"
+"mc": "96/100",
+"wdcost": [
+30000000
+]
 },
 "Independence Day|1996": {
 "imdb": "tt0116629",
@@ -765,7 +1037,10 @@
 "rtid": "m/1071806-independence_day",
 "wiki": "https://en.wikipedia.org/wiki/Independence_Day_(1996_film)",
 "rt": "67%",
-"mc": "59/100"
+"mc": "59/100",
+"wdcost": [
+75000000
+]
 },
 "The Blair Witch Project|1999": {
 "imdb": "tt0185937",
@@ -773,7 +1048,10 @@
 "rtid": "m/blair_witch_project",
 "wiki": "https://en.wikipedia.org/wiki/The_Blair_Witch_Project",
 "rt": "86%",
-"mc": "80/100"
+"mc": "80/100",
+"wdcost": [
+60000
+]
 },
 "How the Grinch Stole Christmas|2000": {
 "imdb": "tt0170016",
@@ -781,7 +1059,10 @@
 "rtid": "m/how_the_grinch_stole_christmas",
 "wiki": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas_(2000_film)",
 "rt": "50%",
-"mc": "46/100"
+"mc": "46/100",
+"wdcost": [
+123000000
+]
 },
 "Shrek|2001": {
 "imdb": "tt0126029",
@@ -789,7 +1070,10 @@
 "rtid": "m/shrek",
 "wiki": "https://en.wikipedia.org/wiki/Shrek",
 "rt": "89%",
-"mc": "84/100"
+"mc": "84/100",
+"wdcost": [
+60000000
+]
 },
 "Spider-Man|2002": {
 "imdb": "tt0145487",
@@ -797,7 +1081,10 @@
 "rtid": "m/spiderman",
 "wiki": "https://en.wikipedia.org/wiki/Spider-Man_(2002_film)",
 "rt": "90%",
-"mc": "73/100"
+"mc": "73/100",
+"wdcost": [
+139000000
+]
 },
 "My Big Fat Greek Wedding|2002": {
 "imdb": "tt0259446",
@@ -805,7 +1092,10 @@
 "rtid": "m/my_big_fat_greek_wedding",
 "wiki": "https://en.wikipedia.org/wiki/My_Big_Fat_Greek_Wedding",
 "rt": "76%",
-"mc": "62/100"
+"mc": "62/100",
+"wdcost": [
+5000000
+]
 },
 "Cars|2006": {
 "imdb": "tt0317219",
@@ -813,7 +1103,10 @@
 "rtid": "m/cars",
 "wiki": "https://en.wikipedia.org/wiki/Cars_(film)",
 "rt": "75%",
-"mc": "73/100"
+"mc": "73/100",
+"wdcost": [
+120000000
+]
 },
 "Paranormal Activity|2009": {
 "imdb": "tt1179904",
@@ -821,7 +1114,10 @@
 "rtid": "m/paranormal_activity",
 "wiki": "https://en.wikipedia.org/wiki/Paranormal_Activity",
 "rt": "83%",
-"mc": "68/100"
+"mc": "68/100",
+"wdcost": [
+15000
+]
 },
 "John Carter|2012": {
 "imdb": "tt0401729",
@@ -829,7 +1125,10 @@
 "rtid": "m/john_carter",
 "wiki": "https://en.wikipedia.org/wiki/John_Carter_(film)",
 "rt": "52%",
-"mc": "51/100"
+"mc": "51/100",
+"wdcost": [
+250000000
+]
 },
 "The Marvels|2023": {
 "imdb": "tt10676048",
@@ -837,7 +1136,10 @@
 "rtid": "m/the_marvels",
 "wiki": "https://en.wikipedia.org/wiki/The_Marvels",
 "rt": "62%",
-"mc": "50/100"
+"mc": "50/100",
+"wdcost": [
+220000000
+]
 },
 "Dangal|2016": {
 "imdb": "tt5074352",
@@ -845,7 +1147,8 @@
 "rtid": "m/dangal",
 "wiki": "https://en.wikipedia.org/wiki/Dangal_(2016_film)",
 "rt": "89%",
-"mc": null
+"mc": null,
+"wdcost": null
 },
 "Parasite|2019": {
 "imdb": "tt6751668",
@@ -853,7 +1156,10 @@
 "rtid": "m/parasite_2019",
 "wiki": "https://en.wikipedia.org/wiki/Parasite_(2019_film)",
 "rt": "99%",
-"mc": "97/100"
+"mc": "97/100",
+"wdcost": [
+13200000
+]
 },
 "The Mermaid|2016": {
 "imdb": "tt4701660",
@@ -861,7 +1167,8 @@
 "rtid": "m/mei_ren_yu",
 "wiki": "https://en.wikipedia.org/wiki/The_Mermaid_(2016_film)",
 "rt": "95%",
-"mc": null
+"mc": null,
+"wdcost": null
 },
 "Lucy|2014": {
 "imdb": "tt2872732",
@@ -869,7 +1176,10 @@
 "rtid": "m/lucy_2014",
 "wiki": "https://en.wikipedia.org/wiki/Lucy_(2014_film)",
 "rt": "66%",
-"mc": "62/100"
+"mc": "62/100",
+"wdcost": [
+40000000
+]
 },
 "Life Is Beautiful|1997": {
 "imdb": "tt0118799",
@@ -877,7 +1187,10 @@
 "rtid": "m/1084398-life_is_beautiful",
 "wiki": "https://en.wikipedia.org/wiki/Life_Is_Beautiful",
 "rt": "81%",
-"mc": "58/100"
+"mc": "58/100",
+"wdcost": [
+19000000
+]
 },
 "The Impossible|2012": {
 "imdb": "tt1649419",
@@ -885,7 +1198,10 @@
 "rtid": "m/the_impossible_2012",
 "wiki": "https://en.wikipedia.org/wiki/The_Impossible_(2012_film)",
 "rt": "82%",
-"mc": "73/100"
+"mc": "73/100",
+"wdcost": [
+45000000
+]
 },
 "Mad Max: Fury Road|2015": {
 "imdb": "tt1392190",
@@ -893,7 +1209,10 @@
 "rtid": "m/mad_max_fury_road",
 "wiki": "https://en.wikipedia.org/wiki/Mad_Max:_Fury_Road",
 "rt": "97%",
-"mc": "90/100"
+"mc": "90/100",
+"wdcost": [
+150000000
+]
 },
 "The Girl with the Dragon Tattoo|2009": {
 "imdb": "tt1132620",
@@ -901,7 +1220,8 @@
 "rtid": "m/the_girl_with_the_dragon_tattoo_2009",
 "wiki": "https://en.wikipedia.org/wiki/The_Girl_with_the_Dragon_Tattoo_(2009_film)",
 "rt": "85%",
-"mc": "76/100"
+"mc": "76/100",
+"wdcost": null
 },
 "Instructions Not Included|2013": {
 "imdb": "tt2378281",
@@ -909,7 +1229,10 @@
 "rtid": "m/no_se_aceptan_devoluciones",
 "wiki": "https://en.wikipedia.org/wiki/Instructions_Not_Included",
 "rt": "63%",
-"mc": null
+"mc": null,
+"wdcost": [
+5000000
+]
 },
 "Stalingrad|2013": {
 "imdb": "tt1966566",
@@ -917,7 +1240,8 @@
 "rtid": "m/stalingrad_2014",
 "wiki": "https://en.wikipedia.org/wiki/Stalingrad_(2013_film)",
 "rt": "51%",
-"mc": "49/100"
+"mc": "49/100",
+"wdcost": null
 },
 "A Separation|2011": {
 "imdb": "tt1832382",
@@ -925,7 +1249,10 @@
 "rtid": "m/a_separation_2011",
 "wiki": "https://en.wikipedia.org/wiki/A_Separation",
 "rt": "99%",
-"mc": "95/100"
+"mc": "95/100",
+"wdcost": [
+800000
+]
 },
 "The Secret in Their Eyes|2009": {
 "imdb": "tt1305806",
@@ -933,7 +1260,8 @@
 "rtid": "m/secret_in_their_eyes",
 "wiki": "https://en.wikipedia.org/wiki/The_Secret_in_Their_Eyes",
 "rt": "89%",
-"mc": "80/100"
+"mc": "80/100",
+"wdcost": null
 },
 "Downfall|2004": {
 "imdb": "tt0363163",
@@ -941,7 +1269,8 @@
 "rtid": "m/downfall",
 "wiki": "https://en.wikipedia.org/wiki/Downfall_(2004_film)",
 "rt": "90%",
-"mc": "82/100"
+"mc": "82/100",
+"wdcost": null
 },
 "Zootopia 2|2025": {
 "imdb": "tt26443597",
@@ -949,15 +1278,21 @@
 "rtid": "m/zootopia_2",
 "wiki": "https://en.wikipedia.org/wiki/Zootopia_2",
 "rt": "92%",
-"mc": "73/100"
+"mc": "73/100",
+"wdcost": [
+150000000
+]
 },
 "Avatar: Fire and Ash|2025": {
 "imdb": "tt1757678",
 "tmdb": "83533",
 "rtid": "m/avatar_fire_and_ash",
 "wiki": "https://en.wikipedia.org/wiki/Avatar:_Fire_and_Ash",
-"rt": "91%",
-"mc": "61/100"
+"rt": "68%",
+"mc": "61/100",
+"wdcost": [
+250000000
+]
 },
 "Frozen II|2019": {
 "imdb": "tt4520988",
@@ -965,7 +1300,10 @@
 "rtid": "m/frozen_ii",
 "wiki": "https://en.wikipedia.org/wiki/Frozen_2",
 "rt": "77%",
-"mc": "64/100"
+"mc": "64/100",
+"wdcost": [
+150000000
+]
 },
 "The Super Mario Bros. Movie|2023": {
 "imdb": "tt6718170",
@@ -973,7 +1311,10 @@
 "rtid": "m/the_super_mario_bros_movie",
 "wiki": "https://en.wikipedia.org/wiki/The_Super_Mario_Bros._Movie",
 "rt": "59%",
-"mc": "46/100"
+"mc": "46/100",
+"wdcost": [
+100000000
+]
 },
 "Toy Story 5|2026": {
 "imdb": "tt29355505",
@@ -981,7 +1322,10 @@
 "rtid": "m/toy_story_5",
 "wiki": "https://en.wikipedia.org/wiki/Toy_Story_5",
 "rt": null,
-"mc": null
+"mc": null,
+"wdcost": [
+250000000
+]
 },
 "Toy Story 4|2019": {
 "imdb": "tt1979376",
@@ -989,7 +1333,10 @@
 "rtid": "m/toy_story_4",
 "wiki": "https://en.wikipedia.org/wiki/Toy_Story_4",
 "rt": "96%",
-"mc": "84/100"
+"mc": "84/100",
+"wdcost": [
+200000000
+]
 },
 "Toy Story 3|2010": {
 "imdb": "tt0435761",
@@ -997,7 +1344,10 @@
 "rtid": "m/toy_story_3",
 "wiki": "https://en.wikipedia.org/wiki/Toy_Story_3",
 "rt": "98%",
-"mc": "92/100"
+"mc": "92/100",
+"wdcost": [
+200000000
+]
 },
 "Moana 2|2024": {
 "imdb": "tt13622970",
@@ -1005,7 +1355,10 @@
 "rtid": "m/moana_2",
 "wiki": "https://en.wikipedia.org/wiki/Moana_2",
 "rt": "61%",
-"mc": "58/100"
+"mc": "58/100",
+"wdcost": [
+150000000
+]
 },
 "Rogue One: A Star Wars Story|2016": {
 "imdb": "tt3748528",
@@ -1013,7 +1366,10 @@
 "rtid": "m/rogue_one_a_star_wars_story",
 "wiki": "https://en.wikipedia.org/wiki/Rogue_One",
 "rt": "84%",
-"mc": "65/100"
+"mc": "65/100",
+"wdcost": [
+200000000
+]
 },
 "Despicable Me 3|2017": {
 "imdb": "tt3469046",
@@ -1021,7 +1377,10 @@
 "rtid": "m/despicable_me_3",
 "wiki": "https://en.wikipedia.org/wiki/Despicable_Me_3",
 "rt": "58%",
-"mc": "49/100"
+"mc": "49/100",
+"wdcost": [
+75000000
+]
 },
 "Finding Dory|2016": {
 "imdb": "tt2277860",
@@ -1029,7 +1388,10 @@
 "rtid": "m/finding_dory",
 "wiki": "https://en.wikipedia.org/wiki/Finding_Dory",
 "rt": "94%",
-"mc": "77/100"
+"mc": "77/100",
+"wdcost": [
+200000000
+]
 },
 "Zootopia|2016": {
 "imdb": "tt2948356",
@@ -1037,7 +1399,10 @@
 "rtid": "m/zootopia",
 "wiki": "https://en.wikipedia.org/wiki/Zootopia",
 "rt": "98%",
-"mc": "78/100"
+"mc": "78/100",
+"wdcost": [
+150000000
+]
 },
 "Despicable Me 4|2024": {
 "imdb": "tt7510222",
@@ -1045,7 +1410,8 @@
 "rtid": "m/despicable_me_4",
 "wiki": "https://en.wikipedia.org/wiki/Despicable_Me_4",
 "rt": "56%",
-"mc": "52/100"
+"mc": "52/100",
+"wdcost": null
 },
 "Despicable Me 2|2013": {
 "imdb": "tt1690953",
@@ -1053,7 +1419,10 @@
 "rtid": "m/despicable_me_2",
 "wiki": "https://en.wikipedia.org/wiki/Despicable_Me_2",
 "rt": "75%",
-"mc": "62/100"
+"mc": "62/100",
+"wdcost": [
+76000000
+]
 },
 "Minions: The Rise of Gru|2022": {
 "imdb": "tt5113044",
@@ -1061,7 +1430,10 @@
 "rtid": "m/minions_the_rise_of_gru",
 "wiki": "https://en.wikipedia.org/wiki/Minions:_The_Rise_of_Gru",
 "rt": "70%",
-"mc": "56/100"
+"mc": "56/100",
+"wdcost": [
+85000000
+]
 },
 "Shrek 2|2004": {
 "imdb": "tt0298148",
@@ -1069,7 +1441,10 @@
 "rtid": "m/shrek_2",
 "wiki": "https://en.wikipedia.org/wiki/Shrek_2",
 "rt": "89%",
-"mc": "75/100"
+"mc": "75/100",
+"wdcost": [
+150000000
+]
 },
 "Jurassic World Rebirth|2025": {
 "imdb": "tt31036941",
@@ -1077,7 +1452,10 @@
 "rtid": "m/jurassic_world_rebirth",
 "wiki": "https://en.wikipedia.org/wiki/Jurassic_World_Rebirth",
 "rt": "50%",
-"mc": "50/100"
+"mc": "50/100",
+"wdcost": [
+180000000
+]
 },
 "Rocky|1976": {
 "imdb": "tt0075148",
@@ -1085,7 +1463,10 @@
 "rtid": "m/1017776-rocky",
 "wiki": "https://en.wikipedia.org/wiki/Rocky",
 "rt": "91%",
-"mc": "70/100"
+"mc": "70/100",
+"wdcost": [
+1000000
+]
 },
 "The Little Mermaid|1989": {
 "imdb": "tt0097757",
@@ -1093,7 +1474,10 @@
 "rtid": "m/the_little_mermaid_1989",
 "wiki": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
 "rt": "92%",
-"mc": "88/100"
+"mc": "88/100",
+"wdcost": [
+40000000
+]
 },
 "Demon Slayer: Kimetsu no Yaiba \u2013 The Movie: Infinity Castle|2025": {
 "imdb": "tt32820897",
@@ -1101,7 +1485,8 @@
 "rtid": "m/demon_slayer_kimetsu_no_yaiba_the_movie_infinity_castle",
 "wiki": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_%E2%80%93_The_Movie:_Infinity_Castle",
 "rt": "98%",
-"mc": "67/100"
+"mc": "67/100",
+"wdcost": null
 },
 "Elite Squad: The Enemy Within|2010": {
 "imdb": "tt1555149",
@@ -1109,7 +1494,8 @@
 "rtid": "m/elite_squad_the_enemy_within",
 "wiki": "https://en.wikipedia.org/wiki/Elite_Squad:_The_Enemy_Within",
 "rt": "91%",
-"mc": "71/100"
+"mc": "71/100",
+"wdcost": null
 },
 "Bambi|1942": {
 "tmdb": "3170",
@@ -1117,7 +1503,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Bambi",
 "rt": "91%",
 "mc": "91/100",
-"imdb": "tt0034492"
+"imdb": "tt0034492",
+"wdcost": [
+1200000
+]
 },
 "Peter Pan|1953": {
 "tmdb": "10693",
@@ -1125,7 +1514,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Peter_Pan_(1953_film)",
 "rt": "78%",
 "mc": "76/100",
-"imdb": "tt0046183"
+"imdb": "tt0046183",
+"wdcost": [
+4000000
+]
 },
 "Lady and the Tramp|1955": {
 "tmdb": "10340",
@@ -1133,7 +1525,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Lady_and_the_Tramp",
 "rt": "93%",
 "mc": "78/100",
-"imdb": "tt0048280"
+"imdb": "tt0048280",
+"wdcost": [
+4000000
+]
 },
 "The Ten Commandments|1956": {
 "tmdb": "6844",
@@ -1141,7 +1536,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Ten_Commandments_(1956_film)",
 "rt": "84%",
 "mc": null,
-"imdb": "tt0049833"
+"imdb": "tt0049833",
+"wdcost": [
+13500000
+]
 },
 "Ben-Hur|1959": {
 "tmdb": "665",
@@ -1149,7 +1547,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Ben-Hur_(1959_film)",
 "rt": "87%",
 "mc": "90/100",
-"imdb": "tt0052618"
+"imdb": "tt0052618",
+"wdcost": [
+15000000
+]
 },
 "Goldfinger|1964": {
 "tmdb": "658",
@@ -1157,7 +1558,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Goldfinger_(film)",
 "rt": "99%",
 "mc": "87/100",
-"imdb": "tt0058150"
+"imdb": "tt0058150",
+"wdcost": [
+3000000
+]
 },
 "The Jungle Book|1967": {
 "tmdb": "9325",
@@ -1165,7 +1569,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Jungle_Book_(1967_film)",
 "rt": "86%",
 "mc": "65/100",
-"imdb": "tt0061852"
+"imdb": "tt0061852",
+"wdcost": [
+4000000
+]
 },
 "The Godfather|1972": {
 "tmdb": "238",
@@ -1173,7 +1580,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Godfather",
 "rt": "97%",
 "mc": "100/100",
-"imdb": "tt0068646"
+"imdb": "tt0068646",
+"wdcost": [
+7000000
+]
 },
 "Grease|1978": {
 "tmdb": "621",
@@ -1181,7 +1591,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Grease_(film)",
 "rt": "66%",
 "mc": "70/100",
-"imdb": "tt0077631"
+"imdb": "tt0077631",
+"wdcost": [
+6000000
+]
 },
 "Raiders of the Lost Ark|1981": {
 "tmdb": "85",
@@ -1189,7 +1602,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark",
 "rt": "94%",
 "mc": "86/100",
-"imdb": "tt0082971"
+"imdb": "tt0082971",
+"wdcost": [
+18000000
+]
 },
 "Ghostbusters|1984": {
 "tmdb": "620",
@@ -1197,7 +1613,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Ghostbusters",
 "rt": "95%",
 "mc": "71/100",
-"imdb": "tt0087332"
+"imdb": "tt0087332",
+"wdcost": [
+30000000
+]
 },
 "Back to the Future|1985": {
 "tmdb": "105",
@@ -1205,7 +1624,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Back_to_the_Future",
 "rt": "92%",
 "mc": "88/100",
-"imdb": "tt0088763"
+"imdb": "tt0088763",
+"wdcost": [
+19000000
+]
 },
 "Top Gun|1986": {
 "tmdb": "744",
@@ -1213,7 +1635,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Top_Gun",
 "rt": "59%",
 "mc": "50/100",
-"imdb": "tt0092099"
+"imdb": "tt0092099",
+"wdcost": [
+15000000
+]
 },
 "Ghost|1990": {
 "tmdb": "251",
@@ -1221,7 +1646,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Ghost_(1990_film)",
 "rt": "76%",
 "mc": "52/100",
-"imdb": "tt0099653"
+"imdb": "tt0099653",
+"wdcost": [
+22000000
+]
 },
 "Home Alone|1990": {
 "tmdb": "771",
@@ -1229,7 +1657,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Home_Alone",
 "rt": "67%",
 "mc": "63/100",
-"imdb": "tt0099785"
+"imdb": "tt0099785",
+"wdcost": [
+18000000
+]
 },
 "Terminator 2: Judgment Day|1991": {
 "tmdb": "280",
@@ -1237,7 +1668,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Terminator_2:_Judgment_Day",
 "rt": "91%",
 "mc": "75/100",
-"imdb": "tt0103064"
+"imdb": "tt0103064",
+"wdcost": [
+102000000
+]
 },
 "Forrest Gump|1994": {
 "tmdb": "13",
@@ -1245,7 +1679,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Forrest_Gump",
 "rt": "75%",
 "mc": "82/100",
-"imdb": "tt0109830"
+"imdb": "tt0109830",
+"wdcost": [
+55000000
+]
 },
 "The Lost World: Jurassic Park|1997": {
 "tmdb": "330",
@@ -1253,7 +1690,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Lost_World:_Jurassic_Park",
 "rt": "57%",
 "mc": "59/100",
-"imdb": "tt0119567"
+"imdb": "tt0119567",
+"wdcost": [
+73000000
+]
 },
 "Men in Black|1997": {
 "tmdb": "607",
@@ -1261,7 +1701,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Men_in_Black_(1997_film)",
 "rt": "91%",
 "mc": "72/100",
-"imdb": "tt0119654"
+"imdb": "tt0119654",
+"wdcost": [
+90000000
+]
 },
 "Star Wars: Episode II \u2013 Attack of the Clones|2002": {
 "tmdb": "1894",
@@ -1269,7 +1712,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Star_Wars:_Episode_II_%E2%80%93_Attack_of_the_Clones",
 "rt": "62%",
 "mc": "54/100",
-"imdb": "tt0121765"
+"imdb": "tt0121765",
+"wdcost": [
+115000000
+]
 },
 "The Sixth Sense|1999": {
 "tmdb": "745",
@@ -1277,7 +1723,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Sixth_Sense",
 "rt": "86%",
 "mc": "64/100",
-"imdb": "tt0167404"
+"imdb": "tt0167404",
+"wdcost": [
+40000000
+]
 },
 "Am\u00e9lie|2001": {
 "tmdb": "194",
@@ -1285,7 +1734,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Am%C3%A9lie",
 "rt": "90%",
 "mc": "70/100",
-"imdb": "tt0211915"
+"imdb": "tt0211915",
+"wdcost": [
+10000000
+]
 },
 "The Matrix Reloaded|2003": {
 "tmdb": "604",
@@ -1293,7 +1745,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Matrix_Reloaded",
 "rt": "73%",
 "mc": "62/100",
-"imdb": "tt0234215"
+"imdb": "tt0234215",
+"wdcost": [
+150000000
+]
 },
 "Harry Potter and the Prisoner of Azkaban|2004": {
 "tmdb": "673",
@@ -1301,7 +1756,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban_(film)",
 "rt": "91%",
 "mc": "82/100",
-"imdb": "tt0304141"
+"imdb": "tt0304141",
+"wdcost": [
+130000000
+]
 },
 "Spider-Man 2|2004": {
 "tmdb": "558",
@@ -1309,7 +1767,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Spider-Man_2",
 "rt": "93%",
 "mc": "83/100",
-"imdb": "tt0316654"
+"imdb": "tt0316654",
+"wdcost": [
+200000000
+]
 },
 "The Incredibles|2004": {
 "tmdb": "9806",
@@ -1317,7 +1778,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Incredibles",
 "rt": "97%",
 "mc": "90/100",
-"imdb": "tt0317705"
+"imdb": "tt0317705",
+"wdcost": [
+92000000
+]
 },
 "Pirates of the Caribbean: The Curse of the Black Pearl|2003": {
 "tmdb": "22",
@@ -1325,7 +1789,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl",
 "rt": "79%",
 "mc": "63/100",
-"imdb": "tt0325980"
+"imdb": "tt0325980",
+"wdcost": [
+140000000
+]
 },
 "The Passion of the Christ|2004": {
 "tmdb": "615",
@@ -1333,7 +1800,8 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Passion_of_the_Christ",
 "rt": "49%",
 "mc": "47/100",
-"imdb": "tt0335345"
+"imdb": "tt0335345",
+"wdcost": null
 },
 "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe|2005": {
 "tmdb": "411",
@@ -1341,7 +1809,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
 "rt": "75%",
 "mc": "75/100",
-"imdb": "tt0363771"
+"imdb": "tt0363771",
+"wdcost": [
+180000000
+]
 },
 "Indiana Jones and the Kingdom of the Crystal Skull|2008": {
 "tmdb": "217",
@@ -1349,7 +1820,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Kingdom_of_the_Crystal_Skull",
 "rt": "77%",
 "mc": "65/100",
-"imdb": "tt0367882"
+"imdb": "tt0367882",
+"wdcost": [
+185000000
+]
 },
 "Casino Royale|2006": {
 "tmdb": "36557",
@@ -1357,7 +1831,8 @@
 "wiki": "https://en.wikipedia.org/wiki/Casino_Royale_(2006_film)",
 "rt": "94%",
 "mc": "80/100",
-"imdb": "tt0381061"
+"imdb": "tt0381061",
+"wdcost": null
 },
 "The Da Vinci Code|2006": {
 "tmdb": "591",
@@ -1365,7 +1840,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Da_Vinci_Code_(film)",
 "rt": "25%",
 "mc": "46/100",
-"imdb": "tt0382625"
+"imdb": "tt0382625",
+"wdcost": [
+125000000
+]
 },
 "Ratatouille|2007": {
 "tmdb": "2062",
@@ -1373,7 +1851,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Ratatouille_(film)",
 "rt": "96%",
 "mc": "96/100",
-"imdb": "tt0382932"
+"imdb": "tt0382932",
+"wdcost": [
+150000000
+]
 },
 "War of the Worlds|2005": {
 "tmdb": "74",
@@ -1381,7 +1862,10 @@
 "wiki": "https://en.wikipedia.org/wiki/War_of_the_Worlds_(2005_film)",
 "rt": "76%",
 "mc": "73/100",
-"imdb": "tt0407304"
+"imdb": "tt0407304",
+"wdcost": [
+132000000
+]
 },
 "Shrek the Third|2007": {
 "tmdb": "810",
@@ -1389,7 +1873,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Shrek_the_Third",
 "rt": "41%",
 "mc": "58/100",
-"imdb": "tt0413267"
+"imdb": "tt0413267",
+"wdcost": [
+160000000
+]
 },
 "Ice Age: The Meltdown|2006": {
 "tmdb": "950",
@@ -1397,7 +1884,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Ice_Age:_The_Meltdown",
 "rt": "56%",
 "mc": "59/100",
-"imdb": "tt0438097"
+"imdb": "tt0438097",
+"wdcost": [
+80000000
+]
 },
 "Kung Fu Panda|2008": {
 "tmdb": "9502",
@@ -1405,7 +1895,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Kung_Fu_Panda_(film)",
 "rt": "87%",
 "mc": "74/100",
-"imdb": "tt0441773"
+"imdb": "tt0441773",
+"wdcost": [
+130000000
+]
 },
 "Hancock|2008": {
 "tmdb": "8960",
@@ -1413,7 +1906,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Hancock_(film)",
 "rt": "42%",
 "mc": "49/100",
-"imdb": "tt0448157"
+"imdb": "tt0448157",
+"wdcost": [
+150000000
+]
 },
 "Life of Pi|2012": {
 "tmdb": "87827",
@@ -1421,7 +1917,8 @@
 "wiki": "https://en.wikipedia.org/wiki/Life_of_Pi_(film)",
 "rt": "86%",
 "mc": "79/100",
-"imdb": "tt0454876"
+"imdb": "tt0454876",
+"wdcost": null
 },
 "Madagascar: Escape 2 Africa|2008": {
 "tmdb": "10527",
@@ -1429,7 +1926,8 @@
 "wiki": "https://en.wikipedia.org/wiki/Madagascar:_Escape_2_Africa",
 "rt": "64%",
 "mc": "61/100",
-"imdb": "tt0479952"
+"imdb": "tt0479952",
+"wdcost": null
 },
 "Man of Steel|2013": {
 "tmdb": "49521",
@@ -1437,7 +1935,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Man_of_Steel_(film)",
 "rt": "57%",
 "mc": "55/100",
-"imdb": "tt0770828"
+"imdb": "tt0770828",
+"wdcost": [
+225000000
+]
 },
 "Interstellar|2014": {
 "tmdb": "157336",
@@ -1445,7 +1946,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Interstellar_(film)",
 "rt": "73%",
 "mc": "74/100",
-"imdb": "tt0816692"
+"imdb": "tt0816692",
+"wdcost": [
+165000000
+]
 },
 "Quantum of Solace|2008": {
 "tmdb": "10764",
@@ -1453,7 +1957,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Quantum_of_Solace",
 "rt": "63%",
 "mc": "58/100",
-"imdb": "tt0830515"
+"imdb": "tt0830515",
+"wdcost": [
+200000000
+]
 },
 "Shrek Forever After|2010": {
 "tmdb": "10192",
@@ -1461,7 +1968,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Shrek_Forever_After",
 "rt": "58%",
 "mc": "58/100",
-"imdb": "tt0892791"
+"imdb": "tt0892791",
+"wdcost": [
+165000000
+]
 },
 "The Amazing Spider-Man|2012": {
 "tmdb": "1930",
@@ -1469,7 +1979,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Amazing_Spider-Man_(film)",
 "rt": "71%",
 "mc": "66/100",
-"imdb": "tt0948470"
+"imdb": "tt0948470",
+"wdcost": [
+230000000
+]
 },
 "Justice League|2017": {
 "tmdb": "141052",
@@ -1477,7 +1990,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Justice_League_(film)",
 "rt": "39%",
 "mc": "45/100",
-"imdb": "tt0974015"
+"imdb": "tt0974015",
+"wdcost": [
+300000000
+]
 },
 "Up|2009": {
 "tmdb": "14160",
@@ -1485,7 +2001,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Up_(2009_film)",
 "rt": "98%",
 "mc": "88/100",
-"imdb": "tt1049413"
+"imdb": "tt1049413",
+"wdcost": [
+175000000
+]
 },
 "Thor: Love and Thunder|2022": {
 "tmdb": "616037",
@@ -1493,7 +2012,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Thor:_Love_and_Thunder",
 "rt": "64%",
 "mc": "57/100",
-"imdb": "tt10648342"
+"imdb": "tt10648342",
+"wdcost": [
+250000000
+]
 },
 "Welcome to the Sticks|2008": {
 "tmdb": "8265",
@@ -1501,7 +2023,8 @@
 "wiki": "https://en.wikipedia.org/wiki/Welcome_to_the_Sticks",
 "rt": "67%",
 "mc": null,
-"imdb": "tt1064932"
+"imdb": "tt1064932",
+"wdcost": null
 },
 "2012|2009": {
 "tmdb": "14161",
@@ -1509,7 +2032,10 @@
 "wiki": "https://en.wikipedia.org/wiki/2012_(film)",
 "rt": "39%",
 "mc": "49/100",
-"imdb": "tt1190080"
+"imdb": "tt1190080",
+"wdcost": [
+280000000
+]
 },
 "Doctor Strange|2016": {
 "tmdb": "284052",
@@ -1517,7 +2043,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Doctor_Strange_(2016_film)",
 "rt": "89%",
 "mc": "72/100",
-"imdb": "tt1211837"
+"imdb": "tt1211837",
+"wdcost": [
+165000000
+]
 },
 "Iron Man 2|2010": {
 "tmdb": "10138",
@@ -1525,7 +2054,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Iron_Man_2",
 "rt": "72%",
 "mc": "57/100",
-"imdb": "tt1228705"
+"imdb": "tt1228705",
+"wdcost": [
+200000000
+]
 },
 "Mission: Impossible \u2013 Ghost Protocol|2011": {
 "tmdb": "56292",
@@ -1533,7 +2065,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Ghost_Protocol",
 "rt": "93%",
 "mc": "73/100",
-"imdb": "tt1229238"
+"imdb": "tt1229238",
+"wdcost": [
+145000000
+]
 },
 "The Twilight Saga: New Moon|2009": {
 "tmdb": "18239",
@@ -1541,7 +2076,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Twilight_Saga:_New_Moon",
 "rt": "29%",
 "mc": "44/100",
-"imdb": "tt1259571"
+"imdb": "tt1259571",
+"wdcost": [
+50000000
+]
 },
 "Wicked|2024": {
 "tmdb": "402431",
@@ -1549,7 +2087,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Wicked_(2024_film)",
 "rt": "88%",
 "mc": "73/100",
-"imdb": "tt1262426"
+"imdb": "tt1262426",
+"wdcost": [
+145000000
+]
 },
 "Madagascar 3: Europe's Most Wanted|2012": {
 "tmdb": "80321",
@@ -1557,7 +2098,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Madagascar_3:_Europe%27s_Most_Wanted",
 "rt": "77%",
 "mc": "60/100",
-"imdb": "tt1277953"
+"imdb": "tt1277953",
+"wdcost": [
+145000000
+]
 },
 "Kung Fu Panda 2|2011": {
 "tmdb": "49444",
@@ -1565,7 +2109,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Kung_Fu_Panda_2",
 "rt": "82%",
 "mc": "67/100",
-"imdb": "tt1302011"
+"imdb": "tt1302011",
+"wdcost": [
+150000000
+]
 },
 "Mufasa: The Lion King|2024": {
 "tmdb": "762509",
@@ -1573,7 +2120,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Mufasa:_The_Lion_King",
 "rt": "56%",
 "mc": "56/100",
-"imdb": "tt13186482"
+"imdb": "tt13186482",
+"wdcost": [
+200000000
+]
 },
 "The Twilight Saga: Breaking Dawn \u2013 Part 1|2011": {
 "tmdb": "50619",
@@ -1581,7 +2131,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Twilight_Saga:_Breaking_Dawn_%E2%80%93_Part_1",
 "rt": "25%",
 "mc": "45/100",
-"imdb": "tt1324999"
+"imdb": "tt1324999",
+"wdcost": [
+127000000
+]
 },
 "The Twilight Saga: Eclipse|2010": {
 "tmdb": "24021",
@@ -1589,7 +2142,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Twilight_Saga:_Eclipse",
 "rt": "46%",
 "mc": "58/100",
-"imdb": "tt1325004"
+"imdb": "tt1325004",
+"wdcost": [
+68000000
+]
 },
 "Suicide Squad|2016": {
 "tmdb": "297761",
@@ -1597,7 +2153,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Suicide_Squad_(2016_film)",
 "rt": "26%",
 "mc": "40/100",
-"imdb": "tt1386697"
+"imdb": "tt1386697",
+"wdcost": [
+175000000
+]
 },
 "It|2017": {
 "tmdb": "346364",
@@ -1605,7 +2164,10 @@
 "wiki": "https://en.wikipedia.org/wiki/It_(2017_film)",
 "rt": "85%",
 "mc": "69/100",
-"imdb": "tt1396484"
+"imdb": "tt1396484",
+"wdcost": [
+35000000
+]
 },
 "Men in Black 3|2012": {
 "tmdb": "41154",
@@ -1613,7 +2175,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Men_in_Black_3",
 "rt": "67%",
 "mc": "58/100",
-"imdb": "tt1409024"
+"imdb": "tt1409024",
+"wdcost": [
+225000000
+]
 },
 "The Hangover Part II|2011": {
 "tmdb": "45243",
@@ -1621,7 +2186,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Hangover_Part_II",
 "rt": "34%",
 "mc": "44/100",
-"imdb": "tt1411697"
+"imdb": "tt1411697",
+"wdcost": [
+80000000
+]
 },
 "Deadpool|2016": {
 "tmdb": "293660",
@@ -1629,7 +2197,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Deadpool_(film)",
 "rt": "85%",
 "mc": "65/100",
-"imdb": "tt1431045"
+"imdb": "tt1431045",
+"wdcost": [
+58000000
+]
 },
 "Monsters University|2013": {
 "tmdb": "62211",
@@ -1637,7 +2208,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Monsters_University",
 "rt": "80%",
 "mc": "65/100",
-"imdb": "tt1453405"
+"imdb": "tt1453405",
+"wdcost": [
+200000000
+]
 },
 "Gravity|2013": {
 "tmdb": "49047",
@@ -1645,7 +2219,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Gravity_(2013_film)",
 "rt": "96%",
 "mc": "96/100",
-"imdb": "tt1454468"
+"imdb": "tt1454468",
+"wdcost": [
+100000000
+]
 },
 "Dune: Part Two|2024": {
 "tmdb": "693134",
@@ -1653,7 +2230,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Dune:_Part_Two",
 "rt": "92%",
 "mc": "79/100",
-"imdb": "tt15239678"
+"imdb": "tt15239678",
+"wdcost": [
+190000000
+]
 },
 "Maleficent|2014": {
 "tmdb": "102651",
@@ -1661,7 +2241,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Maleficent_(film)",
 "rt": "54%",
 "mc": "56/100",
-"imdb": "tt1587310"
+"imdb": "tt1587310",
+"wdcost": [
+180000000
+]
 },
 "Fast Five|2011": {
 "tmdb": "51497",
@@ -1669,7 +2252,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Fast_Five",
 "rt": "78%",
 "mc": "66/100",
-"imdb": "tt1596343"
+"imdb": "tt1596343",
+"wdcost": [
+125000000
+]
 },
 "F1|2025": {
 "tmdb": "911430",
@@ -1677,7 +2263,10 @@
 "wiki": "https://en.wikipedia.org/wiki/F1_(film)",
 "rt": "82%",
 "mc": "68/100",
-"imdb": "tt16311594"
+"imdb": "tt16311594",
+"wdcost": [
+250000000
+]
 },
 "How to Train Your Dragon 2|2014": {
 "tmdb": "82702",
@@ -1685,7 +2274,10 @@
 "wiki": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_2",
 "rt": "92%",
 "mc": "77/100",
-"imdb": "tt1646971"
+"imdb": "tt1646971",
+"wdcost": [
+145000000
+]
 },
 "Pirates of the Caribbean: Dead Men Tell No Tales|2017": {
 "tmdb": "166426",
@@ -1693,7 +2285,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales",
 "rt": "30%",
 "mc": "39/100",
-"imdb": "tt1790809"
+"imdb": "tt1790809",
+"wdcost": [
+230000000
+]
 },
 "Captain America: The Winter Soldier|2014": {
 "tmdb": "100402",
@@ -1701,7 +2296,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Captain_America:_The_Winter_Soldier",
 "rt": "90%",
 "mc": "70/100",
-"imdb": "tt1843866"
+"imdb": "tt1843866",
+"wdcost": [
+170000000
+]
 },
 "The Amazing Spider-Man 2|2014": {
 "tmdb": "102382",
@@ -1709,7 +2307,8 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Amazing_Spider-Man_2",
 "rt": "50%",
 "mc": "53/100",
-"imdb": "tt1872181"
+"imdb": "tt1872181",
+"wdcost": null
 },
 "The Batman|2022": {
 "tmdb": "414906",
@@ -1717,7 +2316,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Batman_(film)",
 "rt": "85%",
 "mc": "72/100",
-"imdb": "tt1877830"
+"imdb": "tt1877830",
+"wdcost": [
+200000000
+]
 },
 "X-Men: Days of Future Past|2014": {
 "tmdb": "127585",
@@ -1725,7 +2327,10 @@
 "wiki": "https://en.wikipedia.org/wiki/X-Men:_Days_of_Future_Past",
 "rt": "90%",
 "mc": "75/100",
-"imdb": "tt1877832"
+"imdb": "tt1877832",
+"wdcost": [
+210000000
+]
 },
 "Fast & Furious 6|2013": {
 "tmdb": "82992",
@@ -1733,7 +2338,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Fast_%26_Furious_6",
 "rt": "71%",
 "mc": "61/100",
-"imdb": "tt1905041"
+"imdb": "tt1905041",
+"wdcost": [
+160000000
+]
 },
 "The Hunger Games: Mockingjay \u2013 Part 1|2014": {
 "tmdb": "131631",
@@ -1741,7 +2349,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Hunger_Games:_Mockingjay_%E2%80%93_Part_1",
 "rt": "70%",
 "mc": "64/100",
-"imdb": "tt1951265"
+"imdb": "tt1951265",
+"wdcost": [
+125000000
+]
 },
 "The Hunger Games: Mockingjay \u2013 Part 2|2015": {
 "tmdb": "131634",
@@ -1749,7 +2360,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Hunger_Games:_Mockingjay_%E2%80%93_Part_2",
 "rt": "70%",
 "mc": "65/100",
-"imdb": "tt1951266"
+"imdb": "tt1951266",
+"wdcost": [
+160000000
+]
 },
 "Thor: The Dark World|2013": {
 "tmdb": "76338",
@@ -1757,7 +2371,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Thor:_The_Dark_World",
 "rt": "67%",
 "mc": "54/100",
-"imdb": "tt1981115"
+"imdb": "tt1981115",
+"wdcost": [
+170000000
+]
 },
 "Guardians of the Galaxy|2014": {
 "tmdb": "118340",
@@ -1765,7 +2382,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)",
 "rt": "91%",
 "mc": "76/100",
-"imdb": "tt2015381"
+"imdb": "tt2015381",
+"wdcost": [
+170000000
+]
 },
 "Dawn of the Planet of the Apes|2014": {
 "tmdb": "119450",
@@ -1773,7 +2393,8 @@
 "wiki": "https://en.wikipedia.org/wiki/Dawn_of_the_Planet_of_the_Apes",
 "rt": "91%",
 "mc": "79/100",
-"imdb": "tt2103281"
+"imdb": "tt2103281",
+"wdcost": null
 },
 "Big Hero 6|2014": {
 "tmdb": "177572",
@@ -1781,7 +2402,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Big_Hero_6_(film)",
 "rt": "90%",
 "mc": "74/100",
-"imdb": "tt2245084"
+"imdb": "tt2245084",
+"wdcost": [
+165000000
+]
 },
 "Mission: Impossible \u2013 Rogue Nation|2015": {
 "tmdb": "177677",
@@ -1789,7 +2413,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Rogue_Nation",
 "rt": "94%",
 "mc": "75/100",
-"imdb": "tt2381249"
+"imdb": "tt2381249",
+"wdcost": [
+150000000
+]
 },
 "No Time to Die|2021": {
 "tmdb": "370172",
@@ -1797,7 +2424,10 @@
 "wiki": "https://en.wikipedia.org/wiki/No_Time_to_Die",
 "rt": "83%",
 "mc": "68/100",
-"imdb": "tt2382320"
+"imdb": "tt2382320",
+"wdcost": [
+250000000
+]
 },
 "How to Train Your Dragon|2025": {
 "tmdb": "1087192",
@@ -1805,7 +2435,10 @@
 "wiki": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_(2025_film)",
 "rt": "78%",
 "mc": "61/100",
-"imdb": "tt26743210"
+"imdb": "tt26743210",
+"wdcost": [
+150000000
+]
 },
 "Fantastic Beasts and Where to Find Them|2016": {
 "tmdb": "259316",
@@ -1813,7 +2446,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Fantastic_Beasts_and_Where_to_Find_Them_(film)",
 "rt": "74%",
 "mc": "66/100",
-"imdb": "tt3183660"
+"imdb": "tt3183660",
+"wdcost": [
+180000000
+]
 },
 "Logan|2017": {
 "tmdb": "263115",
@@ -1821,7 +2457,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Logan_(film)",
 "rt": "93%",
 "mc": "77/100",
-"imdb": "tt3315342"
+"imdb": "tt3315342",
+"wdcost": [
+97000000
+]
 },
 "Transformers: The Last Knight|2017": {
 "tmdb": "335988",
@@ -1829,7 +2468,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Transformers:_The_Last_Knight",
 "rt": "16%",
 "mc": "27/100",
-"imdb": "tt3371366"
+"imdb": "tt3371366",
+"wdcost": [
+217000000
+]
 },
 "Sing|2016": {
 "tmdb": "335797",
@@ -1837,7 +2479,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Sing_(2016_American_film)",
 "rt": "71%",
 "mc": "59/100",
-"imdb": "tt3470600"
+"imdb": "tt3470600",
+"wdcost": [
+75000000
+]
 },
 "Moana|2016": {
 "tmdb": "277834",
@@ -1845,7 +2490,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Moana_(2016_film)",
 "rt": "95%",
 "mc": "81/100",
-"imdb": "tt3521164"
+"imdb": "tt3521164",
+"wdcost": [
+150000000
+]
 },
 "The Admiral: Roaring Currents|2014": {
 "tmdb": "282631",
@@ -1853,7 +2501,8 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Admiral:_Roaring_Currents",
 "rt": "88%",
 "mc": null,
-"imdb": "tt3541262"
+"imdb": "tt3541262",
+"wdcost": null
 },
 "The Martian|2015": {
 "tmdb": "286217",
@@ -1861,7 +2510,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Martian_(film)",
 "rt": "91%",
 "mc": "80/100",
-"imdb": "tt3659388"
+"imdb": "tt3659388",
+"wdcost": [
+108000000
+]
 },
 "Fantastic Beasts: The Crimes of Grindelwald|2018": {
 "tmdb": "338952",
@@ -1869,7 +2521,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Fantastic_Beasts:_The_Crimes_of_Grindelwald",
 "rt": "36%",
 "mc": "52/100",
-"imdb": "tt4123430"
+"imdb": "tt4123430",
+"wdcost": [
+200000000
+]
 },
 "Mission: Impossible \u2013 Fallout|2018": {
 "tmdb": "353081",
@@ -1877,7 +2532,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Fallout",
 "rt": "97%",
 "mc": "87/100",
-"imdb": "tt4912910"
+"imdb": "tt4912910",
+"wdcost": [
+178000000
+]
 },
 "Ant-Man and the Wasp|2018": {
 "tmdb": "363088",
@@ -1885,7 +2543,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp",
 "rt": "87%",
 "mc": "70/100",
-"imdb": "tt5095030"
+"imdb": "tt5095030",
+"wdcost": [
+162000000
+]
 },
 "F9|2021": {
 "tmdb": "385128",
@@ -1893,7 +2554,10 @@
 "wiki": "https://en.wikipedia.org/wiki/F9_(film)",
 "rt": "59%",
 "mc": "58/100",
-"imdb": "tt5433138"
+"imdb": "tt5433138",
+"wdcost": [
+200000000
+]
 },
 "Fast X|2023": {
 "tmdb": "385687",
@@ -1901,7 +2565,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Fast_X",
 "rt": "56%",
 "mc": "56/100",
-"imdb": "tt5433140"
+"imdb": "tt5433140",
+"wdcost": [
+340000000
+]
 },
 "Deadpool 2|2018": {
 "tmdb": "383498",
@@ -1909,7 +2576,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Deadpool_2",
 "rt": "83%",
 "mc": "66/100",
-"imdb": "tt5463162"
+"imdb": "tt5463162",
+"wdcost": [
+110000000
+]
 },
 "Superman|2025": {
 "tmdb": "1061474",
@@ -1917,7 +2587,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Superman_(2025_film)",
 "rt": "83%",
 "mc": "68/100",
-"imdb": "tt5950044"
+"imdb": "tt5950044",
+"wdcost": [
+225000000
+]
 },
 "Wonka|2023": {
 "tmdb": "787699",
@@ -1925,7 +2598,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Wonka_(film)",
 "rt": "82%",
 "mc": "66/100",
-"imdb": "tt6166392"
+"imdb": "tt6166392",
+"wdcost": [
+125000000
+]
 },
 "Fast & Furious Presents: Hobbs & Shaw|2019": {
 "tmdb": "384018",
@@ -1933,7 +2609,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Hobbs_%26_Shaw",
 "rt": "67%",
 "mc": "60/100",
-"imdb": "tt6806448"
+"imdb": "tt6806448",
+"wdcost": [
+200000000
+]
 },
 "Jumanji: The Next Level|2019": {
 "tmdb": "512200",
@@ -1941,7 +2620,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Jumanji:_The_Next_Level",
 "rt": "71%",
 "mc": "58/100",
-"imdb": "tt7975244"
+"imdb": "tt7975244",
+"wdcost": [
+125000000
+]
 },
 "RRR|2022": {
 "tmdb": "579974",
@@ -1949,7 +2631,8 @@
 "wiki": "https://en.wikipedia.org/wiki/RRR",
 "rt": "93%",
 "mc": "83/100",
-"imdb": "tt8178634"
+"imdb": "tt8178634",
+"wdcost": null
 },
 "Spider-Man: Across the Spider-Verse|2023": {
 "tmdb": "569094",
@@ -1957,7 +2640,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Spider-Man:_Across_the_Spider-Verse",
 "rt": "95%",
 "mc": "86/100",
-"imdb": "tt9362722"
+"imdb": "tt9362722",
+"wdcost": [
+100000000
+]
 },
 "Mission: Impossible \u2013 The Final Reckoning|2025": {
 "tmdb": "575265",
@@ -1965,7 +2651,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_The_Final_Reckoning",
 "rt": "80%",
 "mc": "67/100",
-"imdb": "tt9603208"
+"imdb": "tt9603208",
+"wdcost": [
+400000000
+]
 },
 "Transformers|2007": {
 "tmdb": "1858",
@@ -1973,7 +2662,8 @@
 "wiki": "https://en.wikipedia.org/wiki/Transformers_(film)",
 "rt": "57%",
 "mc": "61/100",
-"imdb": "tt0418279"
+"imdb": "tt0418279",
+"wdcost": null
 },
 "Wonder Woman|2017": {
 "tmdb": "297762",
@@ -1981,7 +2671,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Wonder_Woman_(2017_film)",
 "rt": "93%",
 "mc": "76/100",
-"imdb": "tt0451279"
+"imdb": "tt0451279",
+"wdcost": [
+149000000
+]
 },
 "The Hunger Games|2012": {
 "tmdb": "70160",
@@ -1989,7 +2682,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Hunger_Games_(film)",
 "rt": "84%",
 "mc": "68/100",
-"imdb": "tt1392170"
+"imdb": "tt1392170",
+"wdcost": [
+78000000
+]
 },
 "Coco|2017": {
 "tmdb": "354912",
@@ -1997,7 +2693,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
 "rt": "97%",
 "mc": "81/100",
-"imdb": "tt2380307"
+"imdb": "tt2380307",
+"wdcost": [
+225000000
+]
 },
 "The Empire Strikes Back|1980": {
 "tmdb": "1891",
@@ -2005,7 +2704,10 @@
 "wiki": "https://en.wikipedia.org/wiki/The_Empire_Strikes_Back",
 "rt": "93%",
 "mc": "82/100",
-"imdb": "tt0080684"
+"imdb": "tt0080684",
+"wdcost": [
+18000000
+]
 },
 "Return of the Jedi|1983": {
 "tmdb": "1892",
@@ -2013,7 +2715,10 @@
 "wiki": "https://en.wikipedia.org/wiki/Return_of_the_Jedi",
 "rt": "83%",
 "mc": "58/100",
-"imdb": "tt0086190"
+"imdb": "tt0086190",
+"wdcost": [
+32500000
+]
 },
 "Your Name|2016": {
 "tmdb": "372058",
@@ -2021,7 +2726,8 @@
 "wiki": "https://en.wikipedia.org/wiki/Your_Name",
 "rt": "98%",
 "mc": "81/100",
-"imdb": "tt5311514"
+"imdb": "tt5311514",
+"wdcost": null
 },
 "Pushpa 2: The Rule|2024": {
 "tmdb": "857598",
@@ -2029,6 +2735,256 @@
 "wiki": "https://en.wikipedia.org/wiki/Pushpa_2:_The_Rule",
 "rt": null,
 "mc": null,
-"imdb": "tt16539454"
+"imdb": "tt16539454",
+"wdcost": null
+},
+"District 9|2009": {
+"imdb": "tt1136608",
+"tmdb": "17654",
+"rtid": "m/district_9",
+"wiki": "https://en.wikipedia.org/wiki/District_9",
+"rt": "90%",
+"mc": "81/100",
+"wdcost": [
+30000000
+]
+},
+"Porky's|1981": {
+"imdb": "tt0084522",
+"tmdb": "10246",
+"rtid": "m/1016561-porkys",
+"wiki": "https://en.wikipedia.org/wiki/Porky%27s",
+"rt": "35%",
+"mc": "40/100",
+"wdcost": [
+5000000
+]
+},
+"How to Make Millions Before Grandma Dies|2024": {
+"imdb": "tt31392609",
+"tmdb": "1103621",
+"rtid": "m/how_to_make_millions_before_grandma_dies",
+"wiki": "https://en.wikipedia.org/wiki/How_to_Make_Millions_Before_Grandma_Dies",
+"rt": "100%",
+"mc": "74/100",
+"wdcost": null
+},
+"Miracle in Cell No. 7|2019": {
+"imdb": "tt10431500",
+"tmdb": "637920",
+"rtid": "m/miracle_in_cell_no_7_2020",
+"wiki": "https://en.wikipedia.org/wiki/Miracle_in_Cell_No._7_(2019_Turkish_film)",
+"wdcost": null
+},
+"The House of No Man|2023": {
+"imdb": "tt26427249",
+"tmdb": "1056126",
+"wiki": "https://en.wikipedia.org/wiki/The_House_of_No_Man",
+"wdcost": null
+},
+"The Battle at Lake Changjin|2021": {
+"imdb": "tt13462900",
+"tmdb": "779029",
+"rtid": "m/the_battle_at_lake_changjin",
+"wiki": "https://en.wikipedia.org/wiki/The_Battle_at_Lake_Changjin",
+"rt": "36%",
+"mc": null,
+"wdcost": [
+200000000
+]
+},
+"Wolf Warrior 2|2017": {
+"imdb": "tt7131870",
+"tmdb": "452557",
+"rtid": "m/wolf_warrior_ii",
+"wiki": "https://en.wikipedia.org/wiki/Wolf_Warrior_2",
+"rt": "67%",
+"mc": "44/100",
+"wdcost": null
+},
+"Hi, Mom|2021": {
+"imdb": "tt13364790",
+"tmdb": "758891",
+"rtid": "m/hi_mom_2021",
+"wiki": "https://en.wikipedia.org/wiki/Hi,_Mom_(2021_film)",
+"rt": null,
+"mc": null,
+"wdcost": [
+59000000
+]
+},
+"Ne Zha|2019": {
+"imdb": "tt10627720",
+"tmdb": "615453",
+"rtid": "m/ne_zha",
+"wiki": "https://en.wikipedia.org/wiki/Ne_Zha_(2019_film)",
+"rt": "88%",
+"mc": null,
+"wdcost": [
+20000000
+]
+},
+"The Wandering Earth|2019": {
+"imdb": "tt7605074",
+"tmdb": "535167",
+"rtid": "m/the_wandering_earth",
+"wiki": "https://en.wikipedia.org/wiki/The_Wandering_Earth",
+"rt": "70%",
+"mc": "57/100",
+"wdcost": [
+50000000,
+75000000
+]
+},
+"Detective Chinatown 3|2021": {
+"imdb": "tt10370822",
+"tmdb": "602666",
+"rtid": null,
+"wiki": "https://en.wikipedia.org/wiki/Detective_Chinatown_3",
+"rt": null,
+"mc": null,
+"wdcost": [
+116630000
+]
+},
+"The Wandering Earth 2|2023": {
+"imdb": "tt13539646",
+"tmdb": "842675",
+"rtid": "m/the_wandering_earth_ii",
+"wiki": "https://en.wikipedia.org/wiki/The_Wandering_Earth_2",
+"rt": "81%",
+"mc": "56/100",
+"wdcost": null
+},
+"Operation Red Sea|2018": {
+"imdb": "tt6878882",
+"tmdb": "460555",
+"rtid": "m/operation_red_sea",
+"wiki": "https://en.wikipedia.org/wiki/Operation_Red_Sea",
+"rt": "80%",
+"mc": null,
+"wdcost": [
+70000000
+]
+},
+"Monster Hunt|2015": {
+"imdb": "tt3781476",
+"tmdb": "334298",
+"rtid": "m/monster_hunt",
+"wiki": "https://en.wikipedia.org/wiki/Monster_Hunt",
+"rt": "66%",
+"mc": null,
+"wdcost": null
+},
+"Demon Slayer: Kimetsu no Yaiba \u2013 The Movie: Mugen Train|2020": {
+"imdb": "tt11032374",
+"tmdb": "635302",
+"rtid": "m/demon_slayer_kimetsu_no_yaiba_the_movie_mugen_train",
+"wiki": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_%E2%80%93_The_Movie:_Mugen_Train",
+"rt": "98%",
+"mc": "72/100",
+"wdcost": null
+},
+"Spirited Away|2001": {
+"imdb": "tt0245429",
+"tmdb": "129",
+"rtid": "m/spirited_away",
+"wiki": "https://en.wikipedia.org/wiki/Spirited_Away",
+"rt": "96%",
+"mc": "96/100",
+"wdcost": null
+},
+"Baahubali 2: The Conclusion|2017": {
+"imdb": "tt4849438",
+"tmdb": "350312",
+"rtid": "m/baahubali_2_the_conclusion",
+"wiki": "https://en.wikipedia.org/wiki/Baahubali_2:_The_Conclusion",
+"rt": "88%",
+"mc": null,
+"wdcost": null
+},
+"Train to Busan|2016": {
+"imdb": "tt5700672",
+"tmdb": "396535",
+"rtid": "m/train_to_busan",
+"wiki": "https://en.wikipedia.org/wiki/Train_to_Busan",
+"rt": "95%",
+"mc": "73/100",
+"wdcost": [
+8500000
+]
+},
+"The Intouchables|2011": {
+"imdb": "tt1675434",
+"tmdb": "77338",
+"rtid": "m/the_intouchables",
+"wiki": "https://en.wikipedia.org/wiki/The_Intouchables",
+"rt": "76%",
+"mc": "57/100",
+"wdcost": [
+11500000
+]
+},
+"Taken 2|2012": {
+"imdb": "tt1397280",
+"tmdb": "82675",
+"rtid": "m/taken_2_2012",
+"wiki": "https://en.wikipedia.org/wiki/Taken_2",
+"rt": "22%",
+"mc": "45/100",
+"wdcost": [
+45000000
+]
+},
+"The Fifth Element|1997": {
+"imdb": "tt0119116",
+"tmdb": "18",
+"rtid": "m/fifth_element",
+"wiki": "https://en.wikipedia.org/wiki/The_Fifth_Element",
+"rt": "71%",
+"mc": "52/100",
+"wdcost": [
+90000000
+]
+},
+"The King's Speech|2010": {
+"imdb": "tt1504320",
+"tmdb": "45269",
+"rtid": "m/the_kings_speech",
+"wiki": "https://en.wikipedia.org/wiki/The_King%27s_Speech",
+"rt": "94%",
+"mc": "88/100",
+"wdcost": null
+},
+"Slumdog Millionaire|2008": {
+"imdb": "tt1010048",
+"tmdb": "12405",
+"rtid": "m/slumdog_millionaire",
+"wiki": "https://en.wikipedia.org/wiki/Slumdog_Millionaire",
+"rt": "92%",
+"mc": "84/100",
+"wdcost": [
+15000000
+]
+},
+"Paddington|2014": {
+"imdb": "tt1109624",
+"tmdb": "116149",
+"rtid": "m/paddington",
+"wiki": "https://en.wikipedia.org/wiki/Paddington_(film)",
+"rt": "97%",
+"mc": "77/100",
+"wdcost": [
+55000000
+]
+},
+"Crocodile Dundee|1986": {
+"imdb": "tt0090555",
+"tmdb": "9671",
+"rtid": "m/crocodile_dundee",
+"wiki": "https://en.wikipedia.org/wiki/Crocodile_Dundee",
+"rt": "89%",
+"mc": "62/100",
+"wdcost": null
 }
 }

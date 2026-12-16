@@ -17,14 +17,18 @@ jobs:
         with:
           python-version: "3.12"
       - name: Refresh sources
-        run: python3 pipeline/refresh_sources.py
+        working-directory: pipeline
+        env:
+          TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
+        run: python3 -I refresh_sources.py
       - name: Build data.json
-        run: python3 pipeline/build2.py
+        working-directory: pipeline
+        run: python3 -I build2.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json pipeline/ids_full.json pipeline/data2/cpi.json pipeline/data2/fx.json
+          git add data.json pipeline/ids_full.json pipeline/data2/basics_subset.tsv pipeline/data2/tmdb.json pipeline/data2/pageviews.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Weekly data refresh"
           git push

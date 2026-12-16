@@ -9,32 +9,58 @@ for l in open('films.txt').read().splitlines():
   if not l or l.startswith('#'): continue
   t,y,ww,dom,b,st,dr,c=l.split('|'); rows.append(dict(t=t,y=int(y),ww=int(ww),dom=int(dom),b=int(b),st=st.replace('Chinese studios','Asian studios'),d=dr,c=c,src='tn' if sec=='top' else 'est'))
 ids=json.load(open('ids_full.json'))
-for x in csv.DictReader(open('t3.csv')):
-  pass
-new={}
-for x in csv.DictReader(open('t3.csv')):
-  new.setdefault(x['imdb'],x)
-newmap={'The Battle at Lake Changjin':'tt13462900','Wolf Warrior 2':'tt7131870','Hi, Mom':'tt13364790','Ne Zha':'tt10627720','The Wandering Earth':'tt7605074','Detective Chinatown 3':'tt10370822','The Wandering Earth 2':'tt13539646','Operation Red Sea':'tt6878882','Monster Hunt':'tt3781476','Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train':'tt11032374','Spirited Away':'tt0245429','Baahubali 2: The Conclusion':'tt4849438','Train to Busan':'tt5700672','The Intouchables':'tt1675434','Taken 2':'tt1397280','The Fifth Element':'tt0119116',"The King's Speech":'tt1504320','Slumdog Millionaire':'tt1010048','Paddington':'tt1109624','Crocodile Dundee':'tt0090555'}
-imdbR=json.load(open('data2/imdb_all.json')) if False else None
 hv={'The Lion King|1994':(48.5,852),'Finding Nemo|2003':(40.6,801.4),'Snow White and the Seven Dwarfs|1937':(36,598),'Aladdin|1992':(34.63,748),'Beauty and the Beast|1991':(34,554),'Titanic|1997':(30.3,655),'Toy Story|1995':(26.65,401),'Avatar|2009':(26.5,400),'Jurassic Park|1993':(26,345),'Spider-Man|2002':(26,727),'The Little Mermaid|1989':(25.87,565),'Cinderella|1950':(25.8,293),'Shrek|2001':(25.3,450),'Independence Day|1996':(24.3,588),'Cars|2006':(23.4,334),'Frozen|2013':(22.4,415.651),'The Dark Knight|2008':(21.8,317),'One Hundred and One Dalmatians|1961':(21.1,264),'How the Grinch Stole Christmas|2000':(20.8,337),'Shrek 2|2004':(20.7,348)}
 for r in rows:
-  k=r['t']+'|'+str(r['y'])
-  if k in ids:
-    i=ids[k]; r.update(imdb=i.get('imdb'),tmdb=i.get('tmdb'),rtid=i.get('rtid'),wiki=i.get('wiki'),rt=int(i['rt'].rstrip('%')) if i.get('rt') else None,mc=int(i['mc'].split('/')[0]) if i.get('mc') else None)
-  elif r['t'] in newmap:
-    x=new[newmap[r['t']]]; r.update(imdb=newmap[r['t']],tmdb=x['tmdb'] or None,rtid=x['rtid'] or None,wiki=x['wiki'] or None,rt=int(x['rt'].rstrip('%')) if x['rt'] else None,mc=int(x['mc'].split('/')[0]) if x['mc'] else None)
+  k=r['t']+'|'+str(r['y']); i=ids[k]
+  r.update(imdb=i.get('imdb'),tmdb=i.get('tmdb'),rtid=i.get('rtid'),wiki=i.get('wiki'),rt=int(i['rt'].rstrip('%')) if i.get('rt') else None,mc=int(i['mc'].split('/')[0]) if i.get('mc') else None)
   if r['t']=='The Odyssey': r['wiki']='https://en.wikipedia.org/wiki/The_Odyssey_(2026_film)'
   if k in hv: r['hvu'],r['hv']=hv[k][0],round(hv[k][1]*1e6)
-# IMDb audience
-ids_needed={r['imdb'] for r in rows if r.get('imdb')}
+  # budget cross-check against Wikidata (USD figures only); keep the closest figure when it differs by over 20%
+  wc=i.get('wdcost') or []
+  if wc and r['b']:
+    c=min(wc,key=lambda x:abs(x-r['b']))
+    if abs(c-r['b'])/r['b']>0.2: r['bwd']=c
+  # where the figures come from
+  r['su']={'tn':'https://www.the-numbers.com/box-office-records/worldwide/all-movies/cumulative/all-time'}.get(r['src']) or r.get('wiki')
+if True:
+  for r in rows:
+    if r['t'].startswith('Demon Slayer') and 'Infinity Castle' in r['t']: r['su']='https://www.boxofficemojo.com/title/tt32820897/'
+# IMDb audience ratings, genres and runtimes
+need={r['imdb'] for r in rows}
 im={}
 with gzip.open('data2/ratings.tsv.gz','rt') as g:
   next(g)
   for l in g:
     t,a,v=l.rstrip('\n').split('\t')
-    if t in ids_needed: im[t]=(float(a),int(v))
+    if t in need: im[t]=(float(a),int(v))
+bs={x['tconst']:x for x in csv.DictReader(open('data2/basics_subset.tsv'),delimiter='\t')}
+tm=json.load(open('data2/tmdb.json')) if os.path.exists('data2/tmdb.json') else {}
+pv=json.load(open('data2/pageviews.json')) if os.path.exists('data2/pageviews.json') else {}
 for r in rows:
-  if r.get('imdb') in im: r['ir'],r['iv']=im[r['imdb']]
+  if r['imdb'] in im: r['ir'],r['iv']=im[r['imdb']]
+  b=bs.get(r['imdb'])
+  if b:
+    if b['runtime'].isdigit(): r['rn']=int(b['runtime'])
+    if b['genres']!='\\N': r['g']=b['genres'].split(',')
+  t=tm.get(r['imdb'])
+  if t:
+    if t.get('poster'): r['po']=t['poster']
+    if not r.get('rn') and t.get('runtime'): r['rn']=t['runtime']
+    if t.get('genres'): r['tg']=t['genres']
+    if t.get('budget') and r['b'] and abs(t['budget']-r['b'])/r['b']>0.2: r['btm']=t['budget']
+  p=pv.get(r['imdb'])
+  if p: r['pv']=[[int(y),v] for y,v in sorted(p.items())]
+# opening weekends (domestic): The Numbers' 100 biggest, titles written as in films.txt
+for x in csv.DictReader(open('data2/openings.csv')):
+  for r in rows:
+    if r['t']==x['title'] and str(r['y'])==x['year']: r['op']=int(x['opening'])
+# admissions outside the US (national counts) and US streaming minutes (Nielsen year-end lists)
+for x in csv.DictReader(open('data2/admissions.csv')):
+  for r in rows:
+    if r['t']==x['title'] and str(r['y'])==x['year']: r.setdefault('ad',{})[x['country']]=int(x['admissions'])
+for x in csv.DictReader(open('data2/streaming.csv')):
+  for r in rows:
+    if r['t']==x['title'] and str(r['y'])==x['film_year']: r.setdefault('sm',[]).append([int(x['stream_year']),int(x['minutes']),x['source']])
 # ---------- franchises
 FR=[('Marvel Cinematic Universe',['Avengers','Iron Man','Black Panther','Captain America','Captain Marvel','Guardians of the Galaxy','Doctor Strange','Thor','Ant-Man','Deadpool & Wolverine','The Marvels','Spider-Man: No Way Home','Spider-Man: Far From Home','Spider-Man: Homecoming','Spider-Man: Brand New Day']),
 ('Star Wars',['Star Wars','Rogue One','The Empire Strikes Back','Return of the Jedi']),('Avatar',['Avatar']),('Jurassic Park',['Jurassic']),('Fast & Furious',['Furious','Fast Five','Fast X','F9']),
@@ -92,65 +118,19 @@ for r in rows:
     orig=spec['fix']*1e6; s=sum(a for _,a in t); sc=(r['ww']-orig)/s; t=[[y,a*sc] for y,a in t]
   else: orig=r['ww']-sum(a for _,a in t)
   r['tr']=[[r['y'],round(orig)]]+[[y,round(a)] for y,a in t]; r['trk']=1
-# ---------- factor tables
-CPI={1937:14.4,1938:14.1,1939:13.9,1940:14.0,1941:14.7,1942:16.3,1943:17.3,1944:17.6,1945:18.0,1946:19.5,1947:22.3,1948:24.1,1949:23.8,1950:24.1,1951:26.0,1952:26.5,1953:26.7,1954:26.9,1955:26.8,1956:27.2,1957:28.1,1958:28.9,1959:29.1}
-wb=json.load(open('data2/cpi.json'))[1]; fxr=json.load(open('data2/fx.json'))[1]
-LC={};FX={}
-for x in wb:
-  if x['value'] is not None: LC.setdefault(x['countryiso3code'],{})[int(x['date'])]=x['value']
-for x in fxr:
-  if x['value'] is not None: FX.setdefault(x['countryiso3code'],{})[int(x['date'])]=x['value']
-US={1960:29.6,1961:29.9,1962:30.2,1963:30.6,1964:31.0,1965:31.5,1966:32.4,1967:33.4,1968:34.8,1969:36.7,1970:38.8,1971:40.5,1972:41.8,1973:44.4,1974:49.3,1975:53.8,1976:56.9,1977:60.6,1978:65.2,1979:72.6,1980:82.4,1981:90.9,1982:96.5,1983:99.6,1984:103.9,1985:107.6,1986:109.6,1987:113.6,1988:118.3,1989:124.0,1990:130.7,1991:136.2,1992:140.3,1993:144.5,1994:148.2,1995:152.4,1996:156.9,1997:160.5,1998:163.0,1999:166.6,2000:172.2,2001:177.1,2002:179.9,2003:184.0,2004:188.9,2005:195.3,2006:201.6,2007:207.3,2008:215.3,2009:214.5,2010:218.1,2011:224.9,2012:229.6,2013:233.0,2014:236.7,2015:237.0,2016:240.0,2017:245.1,2018:251.1,2019:255.7,2020:258.8,2021:271.0,2022:292.7,2023:304.7,2024:313.7,2025:322.2,2026:330.0}
-CPI.update(US)
-cpi=lambda y:CPI[min(max(y,1937),2026)]
+# ---------- ticket prices (average US price by year)
 TIX={1933:.23,1937:.23,1940:.24,1943:.27,1946:.33,1948:.36,1954:.45,1958:.68,1963:.85,1967:1.20,1971:1.65,1974:1.87,1975:2.05,1976:2.13,1977:2.23,1978:2.34,1979:2.51,1980:2.69,1981:2.78,1982:2.94,1983:3.15,1984:3.36,1985:3.55,1986:3.71,1987:3.91,1988:4.11,1989:3.97,1990:4.23,1991:4.21,1992:4.15,1993:4.14,1994:4.18,1995:4.35,1996:4.42,1997:4.59,1998:4.69,1999:5.08,2000:5.39,2001:5.66,2002:5.81,2003:6.03,2004:6.21,2005:6.41,2006:6.55,2007:6.88,2008:7.18,2009:7.50,2010:7.89,2011:7.93,2012:7.96,2013:8.13,2014:8.17,2015:8.43,2016:8.65,2017:8.97,2018:9.11,2019:9.16,2020:9.18,2021:10.17,2022:10.53,2023:10.94,2024:11.31,2025:11.31,2026:11.31}
 ks=sorted(TIX)
 def tix(y):
   y=min(max(y,1933),2026)
   if y in TIX: return TIX[y]
   lo=max(k for k in ks if k<y); hi=min(k for k in ks if k>y); return TIX[lo]+(TIX[hi]-TIX[lo])*(y-lo)/(hi-lo)
-LEG={'DEU':1.95583,'FRA':6.55957,'ITA':1936.27,'ESP':166.386}
-def lc(c,y):
-  d=LC[c]; last=max(d)
-  if y>last:  # extrapolate with last annual growth
-    g=d[last]/d[last-1]; return d[last]*g**(y-last)
-  return d.get(y)
-def fx(c,y):
-  d=FX[c]; y=min(y,max(d)); v=d.get(y)
-  if v is None: return None
-  if c in LEG and y<1999: v=v/LEG[c]
-  return v
-def locf(c,y):
-  """USD earned in country c in year y, restated in 2026 USD via local CPI and FX"""
-  if c=='USA' or c not in LC or c not in FX or c in ('IRN','ARG') or y<1960: return cpi(2026)/cpi(y)
-  a,b=lc(c,y),lc(c,2026); f0,f1=fx(c,y),fx(c,2026)
-  if not all([a,b,f0,f1]): return cpi(2026)/cpi(y)
-  return (b/a)*(f0/f1)
-def basket(y):
-  if y<2000: w={'GBR':.15,'JPN':.2,'DEU':.1,'FRA':.09,'ITA':.06,'ESP':.06,'AUS':.06,'MEX':.04,'BRA':.04,'KOR':.03}
-  elif y<2012: w={'JPN':.14,'GBR':.11,'DEU':.08,'FRA':.09,'ITA':.04,'ESP':.05,'AUS':.07,'MEX':.05,'BRA':.04,'KOR':.05,'CHN':.06,'RUS':.05,'IND':.02}
-  else: w={'CHN':.22,'GBR':.08,'JPN':.07,'KOR':.05,'DEU':.05,'FRA':.05,'AUS':.05,'MEX':.05,'BRA':.03,'ITA':.03,'ESP':.03,'RUS':.03 if y<2022 else 0,'IND':.03}
-  s=sum(w.values()); return sum(v*locf(c,y) for c,v in w.items())/s
 for r in rows:
   share=r['dom']/r['ww'] if r['ww'] else 0
-  out=[]
-  for y,a in r['tr']:
-    d=a*share; i=a-d
-    if r['c']=='USA' or r['st'] not in ('Asian studios','Other') or r['c'] in ('GBR','NZL','AUS'):
-      intl=i*basket(y)
-    else:
-      intl=i*locf(r['c'],y)
-    out.append([y,a,round(a*cpi(2026)/cpi(y)),round(a*tix(2026)/tix(y)),round(d*cpi(2026)/cpi(y)+intl),round(d/tix(y))])
-  r['tr']=out
-  r['b26']=round(r['b']*cpi(2026)/cpi(r['y']))
-  r['cpiR']=round(r['ww']*cpi(2026)/cpi(r['y']))
+  # tranche = [year earned, reported $, 2026 $ by ticket price, US & Canada tickets]
+  r['tr']=[[y,a,round(a*tix(2026)/tix(y)),round(a*share/tix(y))] for y,a in r['tr']]
+  r['b26']=round(r['b']*tix(2026)/tix(r['y']))
+  if r.get('op'): r['opt']=round(r['op']/tix(r['y']))
 films=[{k:v for k,v in r.items() if v is not None} for r in rows]
 json.dump(films,open('../data.json','w'),separators=(',',':'),ensure_ascii=False)
-print(len(films),len(json.dumps(films,ensure_ascii=False)))
-def s(i): return sum(t[i] for t in r['tr'])
-res=[]
-for r in films:
-  res.append((r['t'],r['y'],r['ww'],r['cpiR'],sum(t[2] for t in r['tr']),sum(t[3] for t in r['tr']),sum(t[4] for t in r['tr']),sum(t[5] for t in r['tr'])))
-for i,n in ((3,'cpiR'),(4,'cpiE'),(5,'tix'),(6,'loc'),(7,'adm')):
-  print(n,[(x[0][:22],round(x[i]/(1e9 if i<7 else 1e6),2)) for x in sorted(res,key=lambda x:-x[i])[:7]])
-print([(r['t'],r.get('ir'),r.get('iv')) for r in films if 'ir' not in r])
+print(len(films),'films;',sum('op' in f for f in films),'openings;',sum('ad' in f for f in films),'with admissions;',sum('g' in f for f in films),'genres;',sum('bwd' in f for f in films),'budget flags')

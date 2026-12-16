@@ -15,39 +15,28 @@ These splits are **estimates**. They matter most for the pre-1980 films, and the
 
 ## The measures
 
+The site keeps three measures. Reported gross is the raw baseline; ticket-price adjusted is the default because it answers the question most people mean by "biggest": how big was this film compared with what going to the cinema cost at the time?
+
 | Measure | Formula, per tranche *(year y, amount a)* | Notes |
 |---|---|---|
+| Ticket-price adjusted (`tix`, default) | a × Ticket₂₀₂₆ / Ticket_y | Average US ticket price (NATO / The Numbers; 2026 uses the 2025 value of $11.31). Gaps are interpolated linearly. |
 | Reported gross (`nom`) | a | As reported, nominal. |
-| Inflation by year earned (`cpiE`) | a × CPI₂₀₂₆ / CPI_y | US CPI-U annual average. The default "inflation" view. |
-| Inflation, release year only (`cpiR`) | total × CPI₂₀₂₆ / CPI_release | What most published lists do. It overstates classics, because their reissue money is inflated from the original release year. |
-| Ticket-price adjusted (`tix`) | a × Ticket₂₀₂₆ / Ticket_y | Average US ticket price (NATO / The Numbers; 2026 uses the 2025 value of $11.31). Gaps are interpolated linearly. |
-| Local currency terms (`loc`) | domestic share × US CPI factor + international share × local factor | See below. |
-| Tickets sold (`adm`) | domestic share of a / Ticket_y | US and Canada admissions only. Worldwide admissions aren't estimated, because ticket prices vary too much by market. |
+| Tickets sold (`adm`) | domestic share of a / Ticket_y | US and Canada admissions only. Worldwide admissions aren't estimated, because ticket prices vary too much by market. Reported admissions for France, Germany and South Korea are shown separately in the Tickets section. |
 
 A measure's total is the sum over the tranches. The year slider in Rankings counts only tranches earned up to the chosen year. That's why *Gone with the Wind* climbs through the 1960s and 1970s as its reissues come in.
 
-### Local currency terms
+### Why the CPI and local-currency views were dropped
 
-A dollar earned in Japan in 1980 didn't come from US prices. This measure restates the **international** share of each tranche with the local economy's inflation and exchange-rate movement:
+Earlier builds also had CPI by year earned, CPI by release year only, and a local-currency view. They were removed in December 2026:
 
-```
-local factor (country c, year y) = (CPI_c,2026 / CPI_c,y) × (FX_c,y / FX_c,2026)
-```
-
-FX is local currency per US dollar (World Bank `PA.NUS.FCRF`). CPI is the World Bank `FP.CPI.TOTL` series. Germany, France, Italy and Spain use pre-euro rates divided by their fixed euro conversion constants.
-
-Which country's factor is used:
-
-- **Hollywood and other English-language releases:** a weighted basket of the main overseas markets, with weights changed by era (before 2000, 2000–2011, 2012 onwards, with China's weight growing and Russia dropping out after 2022). The weights are approximate shares of overseas box office, not exact figures.
-- **Non-US studio films** (for example *Ne Zha 2*, *Dangal*, *Parasite*): their home country's factor.
-- **Fallback to US CPI:** before 1960 (no World Bank data), and for Iran and Argentina, where hyperinflation makes the local factor meaningless.
-- **2026:** local CPI is extrapolated from the last annual growth rate, and FX holds the 2025 rate.
-
-The domestic share comes from each film's domestic/worldwide split and is applied to every tranche. That's a simplification, because reissue splits differed.
+- **CPI, release year only** inflates reissue money from the original release year, so it overstates classics. It is what most published lists use, but it is the least accurate.
+- **CPI, by year earned** gave almost the same order as ticket prices, so it added a choice without adding insight. Ticket prices have risen faster than general inflation since the 1970s, and they reflect what audiences actually paid.
+- **Local currency terms** depended on an estimated basket of overseas markets and exchange rates. It was hard to explain and its rankings moved for reasons unrelated to the films.
 
 ## Budget measures
 
-- `b26`: production budget in 2026 dollars at release-year CPI.
+- `b26`: production budget in 2026 dollars, scaled by release-year ticket prices so it is on the same footing as the default gross.
+- **Budget cross-checks:** when Wikidata's or TMDB's budget is more than 20% away from the one used, the film card says so.
 - **Budget multiple** (ROI matrix): worldwide gross ÷ budget. Studios get roughly half of the gross as rentals, and marketing often equals the production budget, so about **2.5×** is a common rule of thumb for break-even. The profiles' **hit rate** uses that 2.5× threshold.
 
 ## Ratings
@@ -56,13 +45,26 @@ The domestic share comes from each film's domestic/worldwide split and is applie
 - **Audience:** IMDb weighted average and vote count, from `title.ratings.tsv.gz`.
 - The correlation shown on the Ratings chart is Pearson's *r* between score and log gross, over the films currently shown.
 
+## Opening weekends
+
+From The Numbers' list of the 100 biggest US & Canada opening weekends (88 of them are films in this set). The Openings chart plots opening against final domestic gross; the ratio is the film's "multiplier", and guide lines mark 2× to 5×. Under the ticket-price measure both axes are adjusted with the release-year ticket price; under tickets sold both are divided by it.
+
+## Genres
+
+IMDb's genre tags (up to three per film, from `title.basics`). A film counts fully in each of its genres, so genre totals add up to more than the overall total. TMDB's genres are shown on the film card as well.
+
+## Wikipedia interest
+
+Monthly English Wikipedia page views from January 2016 onwards, summed by year. Views measure curiosity, not box office: a film trending because of a sequel or an anniversary shows up as a spike.
+
 ## Home video
 
-US unit sales and revenue for 20 titles from Wikipedia's list of best-selling films in the United States, compiled from The Numbers' DVD and Blu-ray charts. No comparable figures exist for the streaming era. Studios don't publish per-title streaming revenue, which is why the chart stops in the late 2010s.
+US unit sales and revenue for 20 titles from Wikipedia's list of best-selling films in the United States, compiled from The Numbers' DVD and Blu-ray charts. Studios don't publish per-title streaming revenue. As the closest public measure, the site shows Nielsen's US streaming minutes for films in this set that made Nielsen's yearly top-10 movie lists. Minutes viewed aren't money, so the two charts are kept separate.
 
 ## Known limitations
 
-- Re-release splits and basket weights are estimates (see above).
+- Re-release splits are estimates (see above).
+- Average ticket prices are US figures. Applying them to international takings assumes overseas prices moved in step, which is only roughly true.
 - Older grosses (before about 1980) are reconstructions from rentals and trade press, and sources disagree.
 - Chinese grosses include online ticketing fees in some sources and not in others. The Numbers' figures are used throughout.
-- The dataset is the all-time worldwide top 200, plus 79 hand-picked classics, low-budget hits and national champions (274 films). It is not every film. Small-country rankings on the map reflect only films in this set.
+- The dataset is the all-time worldwide top 200, plus 84 hand-picked classics, low-budget hits and national champions (279 films). It is not every film. Small-country rankings on the map reflect only films in this set.

@@ -1,0 +1,12 @@
+{
+  "name": "film-charts-plotly-bundle",
+  "private": true,
+  "description": "Builds lib/plotly-custom.min.js with only the chart types the site uses",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --minify --format=iife --define:global=window --outfile=../../lib/plotly-custom.min.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "plotly.js": "4.2.0"
+  }
+}

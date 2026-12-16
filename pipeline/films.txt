@@ -250,6 +250,11 @@ Elite Squad: The Enemy Within|2010|63027681|100119|8000000|Other|José Padilha|B
 A Separation|2011|24426169|7099055|500000|Other|Asghar Farhadi|IRN
 The Secret in Their Eyes|2009|33965843|6391436|2000000|Other|Juan José Campanella|ARG
 Downfall|2004|92181574|5509040|13500000|Other|Oliver Hirschbiegel|DEU
+District 9|2009|210819611|115646235|30000000|Sony|Neill Blomkamp|ZAF
+Porky's|1981|105492483|105492483|4000000|20th Century|Bob Clark|CAN
+How to Make Millions Before Grandma Dies|2024|73600000|0|1200000|Asian studios|Pat Boonnitipat|THA
+Miracle in Cell No. 7|2019|17000000|0|0|Other|Mehmet Ada Öztekin|TUR
+The House of No Man|2023|19000000|0|0|Asian studios|Trấn Thành|VNM
 # more country films
 The Battle at Lake Changjin|2021|902548476|335000|200000000|Asian studios|Chen Kaige, Tsui Hark & Dante Lam|CHN
 Wolf Warrior 2|2017|870325439|2721100|30000000|Asian studios|Wu Jing|CHN
