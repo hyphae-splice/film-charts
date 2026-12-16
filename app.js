@@ -1,6 +1,6 @@
 {
 'use strict';
-const ASOF='15 December 2026';
+const ASOF='16 December 2026';
 const STUDIO={"Disney":"#2f6fde","Warner Bros.":"#1f9d55","Universal":"#d6338a","20th Century":"#f07c1b","Sony":"#8b5cf6","Paramount":"#d4a900","Lionsgate":"#0fa3a3","DreamWorks":"#7fb800","Asian studios":"#e5383b","Other":"#8f8a8a"};
 const DPAL=["#2f6fde","#e5383b","#1f9d55","#f07c1b","#8b5cf6","#d6338a","#0fa3a3","#d4a900","#7fb800","#5b4636"];
 const CN={USA:"United States",CHN:"China",GBR:"United Kingdom",NZL:"New Zealand",JPN:"Japan",IND:"India",KOR:"South Korea",HKG:"Hong Kong",FRA:"France",ITA:"Italy",ESP:"Spain",AUS:"Australia",SWE:"Sweden",MEX:"Mexico",RUS:"Russia",BRA:"Brazil",IRN:"Iran",ARG:"Argentina",DEU:"Germany"};
@@ -56,17 +56,6 @@ function legend(el){
   $(el).innerHTML=items.map(([n,c])=>`<span><i style="background:${c}"></i>${esc(n)}</span>`).join('');
 }
 
-// ---------- hero (fixed)
-function drawHero(){
-  const top=[...F].sort((a,b)=>b.ww-a.ww).slice(0,8).reverse();
-  const adj=top.map(f=>val(f,'cpiE'));
-  P('heroChart',[
-    {type:'bar',orientation:'h',y:top.map(f=>f.n),x:adj,marker:{color:'#ffcc4d55',line:{color:'#ffcc4d',width:1}},customdata:top.map(f=>f.i),hovertext:top.map((f,k)=>`${esc(f.n)}<br>2026 $ (year earned): ${money(adj[k])}`),hovertemplate:'%{hovertext}<extra></extra>'},
-    {type:'bar',orientation:'h',y:top.map(f=>f.n),x:top.map(f=>f.ww),marker:{color:'#ff4d5e'},customdata:top.map(f=>f.i),hovertext:top.map(f=>`${esc(f.n)}<br>Reported: ${money(f.ww)}`),hovertemplate:'%{hovertext}<extra></extra>'}
-  ],{...base(narrow()?380:430),barmode:'overlay',bargap:.28,font:{family:'Archivo',color:'#fbeee4',size:13},margin:{l:10,r:20,t:40,b:30},
-    title:{text:'Today’s top 8: reported (red) and in 2026 dollars by year earned (gold)',font:{size:13,color:'#f3dcd6'},x:.02,y:.97},
-    xaxis:{...linAx(Math.max(...adj),fmtM),gridcolor:'#ffffff22',color:'#f3dcd6'},yaxis:{automargin:true,color:'#fbeee4'}}).then(()=>bind('heroChart'));
-}
 
 // ---------- rankings
 function drawRank(){
@@ -369,7 +358,7 @@ addEventListener('hashchange',applyHash);
 function setCountry(c,quiet){S.country=c;drawAllButHero();chips();if(!quiet)setHash(c?'country-'+c.toLowerCase():'');if(c&&!quiet)toast(`Showing films from ${CN[c]} on every chart`)}
 function drawLinked(){drawRank();drawBudget();drawRatings();drawFr();drawProfiles();drawVideo();drawTable()}
 function drawAllButHero(){drawRank();drawMap();drawBudget();drawRatings();drawFr();drawProfiles();drawVideo();drawCompare();drawTable()}
-function drawAll(){drawHero();drawAllButHero()}
+function drawAll(){drawAllButHero()}
 function pressSeg(k,v){const s=document.querySelector(`.seg[data-ctl="${k}"]`);if(s)s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===String(v)))}
 
 fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
@@ -379,9 +368,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
   DIRS=Object.entries(byD).sort((a,b)=>b[1]-a[1]).slice(0,10).map(x=>x[0]);DIRS.forEach((n,i)=>dcol[n]=DPAL[i]);
   $('titles').innerHTML=[...F].sort((a,b)=>a.n.localeCompare(b.n)).map(f=>`<option value="${esc(f.n)}">`).join('');
   $('measure').value=S.m;
-  const top=[...F].sort((a,b)=>b.ww-a.ww),topE=[...F].sort((a,b)=>val(b,'cpiE')-val(a,'cpiE')),topA=[...F].sort((a,b)=>val(b,'adm')-val(a,'adm'));
-  $('kpis').innerHTML=[[money(top[0].ww),esc(top[0].t)+', the highest reported gross'],[money(val(topE[0],'cpiE')),esc(topE[0].t)+' in 2026 dollars, by year earned'],[tickets(val(topA[0],'adm')).replace(' tickets',''),'estimated US tickets for '+esc(topA[0].t)+', the most here'],[F.filter(f=>f.ww>=1e9).length,'films past $1 billion worldwide']].map(([a,b])=>`<div class="kpi"><strong>${a}</strong><span>${b}</span></div>`).join('');
-  $('asof').textContent=`Box office figures read ${ASOF}. ${F.length} films: the all-time worldwide top 100, plus classics, low-budget hits and the biggest films from 19 countries.`;
+  $('asof').textContent=`Box office figures read ${ASOF}. ${F.length} films: the all-time worldwide top 200, plus classics, low-budget hits and the biggest films from ${new Set(F.map(f=>f.c)).size} countries.`;
   $('loading').remove();
   drawAll();chips();applyHash();
 }).catch(e=>{const l=$('loading');if(l)l.textContent='The chart data could not load. Reload the page to try again.';console.error(e)});
@@ -418,6 +405,6 @@ $('cmpCards').addEventListener('keydown',e=>{const h=e.target.closest('h3[data-i
 const themeObs=new MutationObserver(()=>{if(F.length)drawAll()});themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(F.length)drawAll()});
 const chartRO=new ResizeObserver(es=>{for(const e of es){if(e.target.data&&e.target.offsetParent)Plotly.Plots.resize(e.target)}});
-document.querySelectorAll('.chart,#heroChart').forEach(c=>chartRO.observe(c));
+document.querySelectorAll('.chart').forEach(c=>chartRO.observe(c));
 let lastNarrow=narrow();addEventListener('resize',()=>{if(narrow()!==lastNarrow&&F.length){lastNarrow=narrow();drawAll()}});
 }

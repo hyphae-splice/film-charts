@@ -7,7 +7,7 @@
 <meta name="claude:search" content="An interactive website charting the most successful films ever made. Rank films by reported gross, four inflation methods or tickets sold, scrub a year slider to watch the top 10 change, filter by country on a world map, and explore budget against revenue in a flat ROI matrix or 3D. Also has franchise and studio or director profiles, ratings against gross, box office against home video, a four-film comparison, and links to IMDb, TMDB, Rotten Tomatoes and Wikipedia. Styled like a cinema marquee in velvet red and screen white.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f3ec,#140608);--ink:light-dark(#1d0b0e,#f6eee6);--mute:light-dark(#6b5458,#c2aeb0);
@@ -17,7 +17,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:130px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:.01em;margin:0}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;font-optical-sizing:auto;line-height:1.08;letter-spacing:-.015em;margin:0}
 h1{font-size:clamp(36px,5.4vw,62px)}
 h2{font-size:clamp(30px,4vw,46px)}
 h3{font-size:24px}
@@ -26,7 +26,7 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:20}
 nav{background:var(--band);color:var(--bandink);border-bottom:3px solid var(--gold)}
 nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;padding-block:6px;scrollbar-width:none}
-nav b{flex:none;font-family:Anton,sans-serif;font-weight:400;font-size:20px;margin-right:10px;white-space:nowrap}
+nav b{flex:none;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:20px;margin-right:10px;white-space:nowrap}
 nav a{flex:none;text-decoration:none;padding:9px 11px;border-radius:999px;font-weight:600;font-size:14px}
 nav a:hover,nav a:focus-visible{background:#ffffff1f}
 .bar{background:var(--card);border-bottom:1px solid var(--line)}
@@ -39,14 +39,6 @@ nav a:hover,nav a:focus-visible{background:#ffffff1f}
 .chip span[aria-hidden]{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line)}
 header{background:var(--band);color:var(--bandink);padding:36px 0 44px;position:relative;overflow:hidden}
 header:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12px 12px,#ffcc4d55 3px,transparent 4px) 0 0/24px 24px;mask:linear-gradient(#000 0 14px,transparent 14px calc(100% - 14px),#000 calc(100% - 14px));pointer-events:none}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
-.hero p{font-size:17px;max-width:60ch;color:#f3dcd6}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
-.kpi{border-top:2px solid var(--gold);padding-top:8px}
-.kpi strong{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:32px;line-height:1.1;color:#fff}
-.kpi span{font-size:14px;color:#f0cfc8}
-#heroChart{background:#00000026;border-radius:14px}
 section{padding:52px 0;border-bottom:1px solid var(--line)}
 .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
 .lede{color:var(--mute);max-width:72ch;margin:10px 0 18px}
@@ -151,19 +143,10 @@ footer li{margin-bottom:6px}
 </div></div>
 </div>
 
-<header><div class="wrap hero">
-<div>
-<h1>Endgame tops the box office. Adjust for inflation and Avatar, Titanic and Gone with the Wind pull ahead.</h1>
-<p>Avengers: Endgame and Avatar are the only films past $2.9 billion. Restate each dollar at the prices of the year it was earned and Avatar leads at about $4.5 billion, with Titanic and Gone with the Wind close behind. Count tickets instead and Gone with the Wind is out on its own.</p>
-<div class="kpis" id="kpis"></div>
-<p id="loading">Loading charts…</p>
-</div>
-<div id="heroChart" role="img" aria-label="Top eight films by reported gross and by inflation-adjusted gross"></div>
-</div></header>
-
 <section id="rankings"><div class="wrap">
 <div class="sh"><h2>The all-time rankings, year by year</h2><button class="link" data-share="rankings">Link to this view</button></div>
 <p class="lede">Drag the year, or press play, to see the chart as it stood at the end of each year, counting only money earned by then. Switch between ranked bars and a timeline of release dates. Click any film to highlight it on every chart.</p>
+<p id="loading" class="lede">Loading charts…</p>
 <div class="controls">
 <span class="seg" data-ctl="rview"><button aria-pressed="true" data-v="bars">Ranked bars</button><button aria-pressed="false" data-v="time">Timeline</button></span>
 <span id="barOpts" class="controls" style="margin:0">
@@ -271,7 +254,7 @@ footer li{margin-bottom:6px}
 <h2 style="font-size:32px">Sources and method</h2>
 <p id="asof"></p>
 <ul>
-<li><b>Grosses.</b> The all-time top 100 come from <a href="https://www.the-numbers.com/box-office-records/worldwide/all-movies/cumulative/all-time">The Numbers</a>. Demon Slayer: Infinity Castle comes from <a href="https://www.boxofficemojo.com/title/tt32820897/">Box Office Mojo</a>. Classics, low-budget hits and the extra films from other countries use commonly reported Box Office Mojo and The Numbers figures, and their cards are marked as approximate.</li>
+<li><b>Grosses.</b> The all-time top 200 come from <a href="https://www.the-numbers.com/box-office-records/worldwide/all-movies/cumulative/all-time">The Numbers</a>. Demon Slayer: Infinity Castle comes from <a href="https://www.boxofficemojo.com/title/tt32820897/">Box Office Mojo</a>. Classics, low-budget hits and the extra films from other countries use commonly reported Box Office Mojo and The Numbers figures, and their cards are marked as approximate.</li>
 <li><b>Budgets.</b> From <a href="https://www.the-numbers.com/movie/budgets/all">The Numbers budget list</a> and Wikidata, otherwise widely reported estimates. Marketing is not included.</li>
 <li><b>Year earned.</b> Lifetime grosses are split into the original run and major re-releases: 3D and anniversary reissues, the Star Wars Special Edition, and the Disney classics' reissues every seven years or so. Each part is then adjusted from its own year. The splits for the oldest films are estimates built from reported reissue grosses. Films with no major re-release count everything in their release year.</li>
 <li><b>Ticket prices.</b> Average US ticket prices by year from The Numbers and the National Association of Theatre Owners (via <a href="https://www.davemanuel.com/movie-ticket-prices-by-year.php">this compilation</a>), with missing years interpolated. 2025 and 2026 use $11.31.</li>

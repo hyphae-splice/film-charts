@@ -42,4 +42,4 @@ Then set `ASOF` at the top of `app.js` to the date the grosses were read, check 
 ## Sanity checks after a build
 
 - Avatar, Titanic and *Gone with the Wind* should lead the "Inflation, by year earned" view. *Gone with the Wind* should lead the "Tickets sold" view, at about 250M tickets.
-- `python3 -c "import json;print(len(json.load(open('data.json'))))"` should print the film count you expect (159 at the last build).
+- `python3 -c "import json;print(len(json.load(open('data.json'))))"` should print the film count you expect (274 at the last build).

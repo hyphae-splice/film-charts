@@ -1,8 +1,9 @@
-import json,csv,gzip,os
+import json,csv,gzip,os,re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 # ---------- base rows
 rows=[];sec='top'
 for l in open('films.txt').read().splitlines():
+  if l.startswith('# the numbers'): sec='top'
   if l.startswith('# classics'): sec='classic'
   if l.startswith('# country') or l.startswith('# more'): sec='country'
   if not l or l.startswith('#'): continue
@@ -35,19 +36,24 @@ with gzip.open('data2/ratings.tsv.gz','rt') as g:
 for r in rows:
   if r.get('imdb') in im: r['ir'],r['iv']=im[r['imdb']]
 # ---------- franchises
-FR=[('Marvel Cinematic Universe',['Avengers','Iron Man 3','Black Panther','Captain America','Captain Marvel','Guardians of the Galaxy','Doctor Strange','Deadpool & Wolverine','The Marvels','Spider-Man: No Way Home','Spider-Man: Far From Home','Spider-Man: Homecoming','Spider-Man: Brand New Day']),
-('Star Wars',['Star Wars','Rogue One']),('Avatar',['Avatar']),('Jurassic Park',['Jurassic']),('Fast & Furious',['Furious']),
-('Wizarding World',['Harry Potter']),('Middle-earth',['The Lord of the Rings','The Hobbit']),('Toy Story',['Toy Story']),('Frozen',['Frozen']),
-('Despicable Me',['Despicable Me','Minions']),('Spider-Man (Sony)',['Spider-Man']),('Batman & DC',['The Dark Knight','Batman v Superman','Aquaman','Joker']),
-('Pirates of the Caribbean',['Pirates of the Caribbean']),('Transformers',['Transformers']),('James Bond',['Skyfall','Spectre']),('Shrek',['Shrek']),
+FR=[('Marvel Cinematic Universe',['Avengers','Iron Man','Black Panther','Captain America','Captain Marvel','Guardians of the Galaxy','Doctor Strange','Thor','Ant-Man','Deadpool & Wolverine','The Marvels','Spider-Man: No Way Home','Spider-Man: Far From Home','Spider-Man: Homecoming','Spider-Man: Brand New Day']),
+('Star Wars',['Star Wars','Rogue One','The Empire Strikes Back','Return of the Jedi']),('Avatar',['Avatar']),('Jurassic Park',['Jurassic']),('Fast & Furious',['Furious','Fast Five','Fast X','F9']),
+('Wizarding World',['Harry Potter','Fantastic Beasts']),('Middle-earth',['The Lord of the Rings','The Hobbit']),('Toy Story',['Toy Story']),('Frozen',['Frozen']),
+('Despicable Me',['Despicable Me','Minions']),('Spider-Man (Sony)',['Spider-Man']),('DC',['The Dark Knight','The Batman','Batman v Superman','Superman','Man of Steel','Wonder Woman','Justice League','Suicide Squad','Aquaman','Joker']),
+('X-Men',['X-Men','Deadpool','Logan']),('Mission: Impossible',['Mission: Impossible']),('Indiana Jones',['Indiana Jones','Raiders of the Lost Ark']),
+('Pirates of the Caribbean',['Pirates of the Caribbean']),('Transformers',['Transformers']),('James Bond',['Skyfall','Spectre','No Time to Die','Casino Royale','Quantum of Solace','Goldfinger']),('Shrek',['Shrek']),
 ('Ice Age',['Ice Age']),('Super Mario',['Super Mario']),('The Lion King',['The Lion King']),('Zootopia',['Zootopia']),('Inside Out',['Inside Out']),
 ('Finding Nemo',['Finding']),('Incredibles',['Incredibles']),('Moana',['Moana']),('Ne Zha',['Ne Zha']),('Demon Slayer',['Demon Slayer']),
 ('The Wandering Earth',['The Wandering Earth']),('Detective Chinatown',['Detective Chinatown']),('Hunger Games',['Hunger Games']),('Jumanji',['Jumanji']),
-('Disney animation & remakes',['Snow White','Cinderella','One Hundred and One','Beauty and the Beast','Aladdin','The Little Mermaid','The Jungle Book','Alice in Wonderland','Lilo & Stitch']),
+('Twilight',['Twilight']),('Kung Fu Panda',['Kung Fu Panda']),('Madagascar',['Madagascar']),('How to Train Your Dragon',['How to Train Your Dragon']),
+('Planet of the Apes',['Planet of the Apes']),('Men in Black',['Men in Black']),('The Matrix',['The Matrix']),('Narnia',['Chronicles of Narnia']),
+('Monsters, Inc.',['Monsters University']),('The Hangover',['The Hangover']),('Top Gun',['Top Gun']),('Dune',['Dune']),('Wicked',['Wicked']),('Sing',['Sing']),
+('Ghostbusters',['Ghostbusters']),('Back to the Future',['Back to the Future']),('Terminator',['Terminator']),('Home Alone',['Home Alone']),('The Godfather',['The Godfather']),
+('Disney animation & remakes',['Snow White','Cinderella','One Hundred and One','Beauty and the Beast','Aladdin','The Little Mermaid','The Jungle Book','Alice in Wonderland','Lilo & Stitch','Bambi','Peter Pan','Lady and the Tramp','Maleficent']),
 ('Secret Life of Pets',['Secret Life of Pets']),('Taken',['Taken']),('Paddington',['Paddington'])]
 for r in rows:
   for name,keys in FR:
-    if any(r['t'].startswith(k) for k in keys): r['fr']=name;break
+    if any(re.search(r'(^|[\s:])'+re.escape(k)+r'($|[\s:,.\-–])',r['t']) for k in keys): r['fr']=name;break
   else: r['fr']='Standalone'
 # ---------- co-production countries
 CS={'GBR':['Harry Potter','Skyfall','Spectre','Bohemian Rhapsody','Paddington',"The King's Speech",'Slumdog'],'NZL':['The Lord of the Rings','The Hobbit'],'USA+GBR':['The Dark Knight','Oppenheimer','Barbie','The Odyssey'],'AUS':['Mad Max'],'HKG+CHN':['The Mermaid','Monster Hunt','Operation Red Sea']}
@@ -69,7 +75,15 @@ TR={'Avatar|2009':{'t':[[2010,33],[2021,57.7],[2022,76]]},'Titanic|1997':{'t':[[
 'The Sound of Music|1965':{'t':[[1973,20]]},'The Lion King|1994':{'t':[[2002,25],[2011,177]]},'Beauty and the Beast|1991':{'t':[[2002,31],[2012,63]]},
 'The Little Mermaid|1989':{'t':[[1997,27]]},'Toy Story|1995':{'t':[[2009,32]]},'Jurassic Park|1993':{'t':[[2013,116]]},
 'Star Wars: Episode I – The Phantom Menace|1999':{'t':[[2012,102.7]]},'Finding Nemo|2003':{'t':[[2012,70]]},
-"Harry Potter and the Philosopher's Stone|2001":{'t':[[2020,14]]},'Spirited Away|2001':{'t':[[2019,70]]}}
+"Harry Potter and the Philosopher's Stone|2001":{'t':[[2020,14]]},'Spirited Away|2001':{'t':[[2019,70]]},
+'Bambi|1942':{'fix':3,'t':[[1947,4],[1957,8],[1966,12],[1975,20],[1982,35],[1988,60]]},
+'Peter Pan|1953':{'fix':10,'t':[[1958,8],[1969,10],[1976,15],[1982,25],[1989,40]]},
+'Lady and the Tramp|1955':{'fix':10,'t':[[1962,8],[1971,12],[1980,20],[1986,40]]},
+'The Jungle Book|1967':{'fix':60,'t':[[1978,30],[1984,40],[1990,60]]},
+'The Ten Commandments|1956':{'fix':60,'t':[[1966,15],[1972,8],[1989,3]]},
+'Grease|1978':{'t':[[1998,40]]},'The Empire Strikes Back|1980':{'t':[[1981,26],[1982,20],[1997,124]]},
+'Raiders of the Lost Ark|1981':{'t':[[1982,22],[1983,11]]},'Return of the Jedi|1983':{'t':[[1985,11],[1997,90]]},
+'Ghostbusters|1984':{'t':[[1985,9.4]]},'Top Gun|1986':{'t':[[2013,6]]},'Terminator 2: Judgment Day|1991':{'t':[[2017,4]]}}
 for r in rows:
   k=r['t']+'|'+str(r['y']); spec=TR.get(k)
   if not spec: r['tr']=[[r['y'],r['ww']]]; continue

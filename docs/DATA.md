@@ -12,14 +12,17 @@ Money is in US dollars. `country` is an ISO-3 code for the main producing countr
 
 | Block | Films | Why included |
 |---|---|---|
-| (top) | 100 | The Numbers all-time worldwide chart, read 15 December 2026 |
-| `# classics` | 24 | Inflation-era giants (*Gone with the Wind*, *Snow White*, *Star Wars*…) and extreme ROI cases (*Blair Witch*, *Paranormal Activity*) and flops (*John Carter*, *The Marvels*) |
+| (top) | 100 | The Numbers all-time worldwide chart, ranks 1–100, read 15 December 2026 |
+| `# the numbers 101-200` | 95 | Ranks 101–200 of the same chart, read 16 December 2026 (the other five, all Chinese or Japanese, are in the country blocks) |
+| `# classics` | 38 | Inflation-era giants (*Gone with the Wind*, *Snow White*, *Bambi*, *The Ten Commandments*, *The Godfather*, the original *Star Wars* trilogy…), extreme ROI cases (*Blair Witch*, *Paranormal Activity*) and flops (*John Carter*, *The Marvels*) |
 | `# country champions` | 15 | The top film of countries otherwise missing from the map |
-| `# more country films` | 20 | Further Chinese, Japanese, Indian, Korean, French, British and Australian hits |
+| `# more country films` | 26 | Further Chinese, Japanese, Indian, Korean, French, British and Australian hits |
+
+274 films in all.
 
 ## Identifier and score files
 
-- `pipeline/ids_full.json`: keyed by `title|year`, holds the IMDb, TMDB and Rotten Tomatoes ids, the English Wikipedia URL, and the RT and Metacritic scores from Wikidata. Some matches were corrected by hand (see the git history).
+- `pipeline/ids_full.json`: keyed by `title|year` (new films: IMDb ids matched from IMDb's `title.basics` dump by title and year, then checked against Wikidata), holds the IMDb, TMDB and Rotten Tomatoes ids, the English Wikipedia URL, and the RT and Metacritic scores from Wikidata. Some matches were corrected by hand (see the git history).
 - `pipeline/t3.csv`: Wikidata results for the 2025–26 films added after the first build.
 - `pipeline/data2/cpi.json`, `fx.json`: World Bank CPI and exchange-rate series for 19 countries plus the euro area.
 - `pipeline/data2/ratings.tsv.gz`: IMDb ratings dump (not committed, because it's about 8 MB; `refresh_sources.py` downloads it).

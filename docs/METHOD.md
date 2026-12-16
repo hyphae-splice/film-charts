@@ -65,4 +65,4 @@ US unit sales and revenue for 20 titles from Wikipedia's list of best-selling fi
 - Re-release splits and basket weights are estimates (see above).
 - Older grosses (before about 1980) are reconstructions from rentals and trade press, and sources disagree.
 - Chinese grosses include online ticketing fees in some sources and not in others. The Numbers' figures are used throughout.
-- The dataset is the all-time top 100, plus 59 hand-picked classics, low-budget hits and national champions. It is not every film. Small-country rankings on the map reflect only films in this set.
+- The dataset is the all-time worldwide top 200, plus 79 hand-picked classics, low-budget hits and national champions (274 films). It is not every film. Small-country rankings on the map reflect only films in this set.
