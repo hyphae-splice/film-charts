@@ -1,6 +1,6 @@
 {
 'use strict';
-const ASOF='16 December 2026';
+const ASOF='22 December 2026';
 const SITE='https://hyphae-splice.github.io/film-charts/';
 const STUDIO={"Disney":"#2f6fde","Warner Bros.":"#1f9d55","Universal":"#d6338a","20th Century":"#f07c1b","Sony":"#8b5cf6","Paramount":"#d4a900","Lionsgate":"#0fa3a3","DreamWorks":"#7fb800","Asian studios":"#e5383b","Other":"#8f8a8a"};
 const DPAL=["#2f6fde","#e5383b","#1f9d55","#f07c1b","#8b5cf6","#d6338a","#0fa3a3","#d4a900","#7fb800","#5b4636"];

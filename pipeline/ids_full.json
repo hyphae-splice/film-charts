@@ -1622,7 +1622,7 @@
 "tmdb": "105",
 "rtid": "m/back_to_the_future",
 "wiki": "https://en.wikipedia.org/wiki/Back_to_the_Future",
-"rt": "92%",
+"rt": "93%",
 "mc": "88/100",
 "imdb": "tt0088763",
 "wdcost": [
@@ -2986,5 +2986,16 @@
 "rt": "89%",
 "mc": "62/100",
 "wdcost": null
+},
+"Avengers: Doomsday|2026": {
+"imdb": "tt21357150",
+"tmdb": "1003596",
+"rtid": "m/avengers_doomsday",
+"wiki": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
+"rt": "39%",
+"mc": "38/100",
+"wdcost": [
+500000000
+]
 }
 }

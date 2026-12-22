@@ -1,7 +1,7 @@
 # title|year|ww|dom|budget|studio|director|country(primary)|wdlabel
-Avengers: Endgame|2019|2942722184|898471864|400000000|Disney|Anthony & Joe Russo|USA
+Avengers: Endgame|2019|2942724663|898471864|400000000|Disney|Anthony & Joe Russo|USA
 Avatar|2009|2923706026|785221649|237000000|20th Century|James Cameron|USA
-Spider-Man: Brand New Day|2026|2539355953|967331941|225000000|Sony|Destin Daniel Cretton|USA
+Spider-Man: Brand New Day|2026|2540458670|968004171|225000000|Sony|Destin Daniel Cretton|USA
 Avatar: The Way of Water|2022|2322902023|688809501|400000000|20th Century|James Cameron|USA
 Titanic|1997|2223048786|674460013|200000000|20th Century|James Cameron|USA
 Star Wars: The Force Awakens|2015|2056046835|936662225|533200000|Disney|J. J. Abrams|USA
@@ -9,7 +9,7 @@ Avengers: Infinity War|2018|2048158241|678815482|300000000|Disney|Anthony & Joe 
 Ne Zha 2|2025|2003786333|23251218|80000000|Chinese studios|Jiaozi|CHN
 Spider-Man: No Way Home|2021|1921206586|814811535|200000000|Sony|Jon Watts|USA
 Zootopia 2|2025|1870309291|428130160|150000000|Disney|Jared Bush & Byron Howard|USA
-The Odyssey|2026|1811525035|628955035|250000000|Universal|Christopher Nolan|USA
+The Odyssey|2026|1812666310|629758310|250000000|Universal|Christopher Nolan|USA
 Inside Out 2|2024|1698863816|652980194|200000000|Disney|Kelsey Mann|USA
 Jurassic World|2015|1671063641|653406625|215000000|Universal|Colin Trevorrow|USA
 The Lion King|2019|1661454403|543638043|260000000|Disney|Jon Favreau|USA
@@ -66,6 +66,7 @@ Jurassic World Dominion|2022|1004004592|376851080|185000000|Universal|Colin Trev
 The Lion King|1994|988389726|423981226|45000000|Disney|Roger Allers & Rob Minkoff|USA
 Despicable Me 4|2024|986718942|361004205|100000000|Universal|Chris Renaud|USA
 Oppenheimer|2023|986191991|330078895|100000000|Universal|Christopher Nolan|USA
+Avengers: Doomsday|2026|977551677|365317242|400000000|Disney|Anthony & Joe Russo|USA
 Despicable Me 2|2013|975216835|368065385|76000000|Universal|Pierre Coffin & Chris Renaud|USA
 Harry Potter and the Philosopher's Stone|2001|966637830|321934230|125000000|Warner Bros.|Chris Columbus|GBR
 Jumanji: Welcome to the Jungle|2017|961632807|404508916|90000000|Sony|Jake Kasdan|USA
