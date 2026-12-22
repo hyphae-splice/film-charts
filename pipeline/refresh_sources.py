@@ -100,6 +100,18 @@ def tmdb():
 
 
 
+# a step that fails (a source down, a 502) keeps last week's data and the
+# other steps still run; three tries, a minute apart
 for step in ('wikidata', 'imdb', 'tmdb'):
-    if step in STEPS:
-        globals()[step]()
+    if step not in STEPS:
+        continue
+    for attempt in range(3):
+        try:
+            globals()[step]()
+            break
+        except Exception as e:
+            print(f'{step}: attempt {attempt + 1} failed: {e}')
+            if attempt < 2:
+                time.sleep(60)
+    else:
+        print(f'{step}: skipped, keeping earlier data')
