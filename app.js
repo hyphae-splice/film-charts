@@ -486,8 +486,8 @@ sm.addEventListener('click',e=>{const it=e.target.closest('[data-sm]');if(!it||!
   const sec=smBtn.dataset.share,n=viewHash(sec),url=SITE+'#'+n,title=smBtn.closest('.sh').querySelector('h2').textContent;
   setHash(n);
   if(it.dataset.sm==='link')copy(url,'Link copied. It opens this exact view.','Copy this link:');
-  if(it.dataset.sm==='embed')copy(`<iframe src="${SITE}?embed=${sec}" width="100%" height="760" style="border:0" title="Box Office Marquee: ${esc(title)}" loading="lazy"></iframe>`,'Embed code copied. Paste it into any page.','Copy this embed code:');
-  if(it.dataset.sm==='native')navigator.share({title:'Box Office Marquee: '+title,url}).catch(()=>{});
+  if(it.dataset.sm==='embed')copy(`<iframe src="${SITE}?embed=${sec}" width="100%" height="760" style="border:0" title="Marquee: ${esc(title)}" loading="lazy"></iframe>`,'Embed code copied. Paste it into any page.','Copy this embed code:');
+  if(it.dataset.sm==='native')navigator.share({title:'Marquee: '+title,url}).catch(()=>{});
   closeSM()});
 document.addEventListener('click',e=>{if(!sm.hidden&&!sm.contains(e.target))closeSM()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSM()});
