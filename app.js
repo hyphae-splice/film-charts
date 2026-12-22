@@ -19,7 +19,7 @@ const slug=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').repla
 const mult=v=>v.toFixed(v<10?1:0)+'×';
 
 let F=[],DIRS=[],dcol={};
-const S={m:'tix',color:'studio',country:null,sel:null,cmp:[],year:2026,rview:'bars',topn:10,bview:'flat',cam:'angle',z:'y',rmode:'gross',rx:'rt',fview:'fr',ptype:'st',pick:null,timer:null,gview:'total',tfilm:null};
+const S={m:'tix',color:'studio',country:null,sel:null,cmp:[],year:2026,rview:'time',topn:10,bview:'flat',cam:'angle',z:'y',rmode:'gross',rx:'rt',fview:'fr',ptype:'st',pick:null,timer:null,gview:'total',tfilm:null};
 try{const m=localStorage.getItem('fc-measure');if(m&&IDX[m])S.m=m}catch(e){}
 const EMBED=new URLSearchParams(location.search).get('embed');
 
@@ -120,7 +120,7 @@ function drawRank(){
        hovertext:rows.map(o=>`<b>${esc(o.f.n)}</b> (${o.f.y})<br>${esc(o.f.st)}<br>Total: ${fmtV(o.v)}`+(adm?'':`<br>Domestic ${fmtV(domPart(o.f,o.v))} (${Math.round(o.f.dom/o.f.ww*100)}%) · International ${fmtV(o.v-domPart(o.f,o.v))}`)),hovertemplate:'%{hovertext}<extra></extra>'}],
       {...base(narrow()?440:580),shapes,margin:{l:64,r:20,t:30,b:40},xaxis:{gridcolor:t.grid,range:[1935,2028],zeroline:false},yaxis:{...linAx(maxV),range:[0,maxV*1.12],gridcolor:t.grid},
        annotations:top.map(o=>({x:o.f.y+.5,y:o.v,text:esc(short(o.f.n,22)),showarrow:true,arrowhead:0,ax:0,ay:-R(o)-14,font:{size:12,color:t.ink},bgcolor:t.card,borderpad:2}))}).then(()=>bind('rankChart'));
-    dataTable('rankData','Timeline',['Film','Year','Domestic share','Total'],[...rows].sort((a,b)=>b.v-a.v).map(o=>[o.f.n,o.f.y,Math.round(o.f.dom/o.f.ww*100)+'%',fmtV(o.v)]));
+    dataTable('rankData','Years',['Film','Year','Domestic share','Total'],[...rows].sort((a,b)=>b.v-a.v).map(o=>[o.f.n,o.f.y,Math.round(o.f.dom/o.f.ww*100)+'%',fmtV(o.v)]));
   }
   legend('rankLegend',adm?'':`<span class="key"><i class="pie"></i>Solid: US &amp; Canada · pale: international</span>`);
   const notes={nom:'Reported dollars, as earned.',tix:'Each year’s takings scaled by how much the average US ticket has risen since, so a re-release counts at its own year’s prices.',adm:'Estimated US and Canada tickets: domestic takings divided by each year’s average ticket price. There is no international split for this measure.'};
@@ -286,27 +286,6 @@ function drawTickets(){
   dataTable('tixData','Tickets by country',['Film','US & Canada','France','Germany','South Korea'],rows.map(o=>[o.f.n,...Object.keys(TC).map(c=>o.a[c]?num(o.a[c]):'–')]));
 }
 
-// ---------- Wikipedia interest over time
-function drawInterest(){
-  const t=th(),hs=H();
-  const rows=D().filter(f=>f.pv&&f.pv.length);
-  {const all=D().length;$('pvCov').textContent=rows.length<all*.95?`Views are loaded for ${rows.length} of the ${all} films shown so far; the weekly refresh fills in the rest. `:''}
-  if(!rows.length){Plotly.purge('pvChart');$('pvChart').style.height='auto';$('pvChart').innerHTML='<p class="empty" style="margin:16px">Pageview data isn’t loaded yet.</p>';$('pvData').innerHTML='';return}
-  if(!$('pvChart').data)$('pvChart').innerHTML='';
-  const cur=new Date().getFullYear();
-  const full=f=>f.pv.filter(p=>p[0]<cur&&p[1]>=1000); // years under 1,000 views are pre-release stubs
-  const tot=f=>full(f).reduce((s,p)=>s+p[1],0);
-  const lastY=f=>{const p=full(f).at(-1);return p?p[1]:0};
-  const top=new Set([...rows].sort((a,b)=>lastY(b)-lastY(a)).slice(0,8).map(f=>f.i));
-  hs.forEach(i=>top.add(i));
-  const bg=rows.filter(f=>!top.has(f.i)),fg=rows.filter(f=>top.has(f.i));
-  const tr=bg.map(f=>({type:'scatter',mode:'lines',x:full(f).map(p=>p[0]),y:full(f).map(p=>p[1]),line:{color:t.grid,width:1},hoverinfo:'skip'}))
-    .concat(fg.map(f=>({type:'scatter',mode:'lines+markers',x:full(f).map(p=>p[0]),y:full(f).map(p=>p[1]),customdata:full(f).map(()=>f.i),line:{color:colorOf(f),width:hs.has(f.i)?4:2.5},marker:{size:5},name:f.n,hovertemplate:`<b>${esc(f.n)}</b><br>%{x}: %{y:,} views<extra></extra>`})));
-  const ann=fg.map(f=>{const p=full(f).at(-1);return p?{x:p[0],y:Math.log10(p[1]),text:esc(short(f.n,20)),showarrow:false,xanchor:'left',xshift:6,font:{size:11,color:colorOf(f)}}:null}).filter(Boolean).sort((a,b)=>a.y-b.y);
-  for(let k=1;k<ann.length;k++)if(ann[k].y-ann[k-1].y<.15)ann[k].y=ann[k-1].y+.15; // keep labels apart
-  P('pvChart',tr,{...base(narrow()?420:520),margin:{l:60,r:narrow()?20:150,t:16,b:40},xaxis:{gridcolor:t.grid,dtick:1,range:[2015.7,cur-.7]},yaxis:{type:'log',title:{text:'English Wikipedia views per year'},...logAx(3,8,true,num),range:[3,8],gridcolor:t.grid},annotations:narrow()?[]:ann}).then(()=>bind('pvChart'));
-  dataTable('pvData','Wikipedia views',['Film','Views since 2016',`Views in ${cur-1}`],[...rows].sort((a,b)=>tot(b)-tot(a)).map(f=>[f.n,num(tot(f)),num(lastY(f))]));
-}
 
 // ---------- franchises
 function drawFr(zoom){
@@ -440,7 +419,6 @@ function openFilm(f){
   const srcName=f.src==='tn'?'The Numbers, all-time worldwide chart':/boxofficemojo/.test(f.su||'')?'Box Office Mojo':'Wikipedia (approximate)';
   const bnote=[f.bwd&&`Wikidata ${money(f.bwd)}`,f.btm&&`TMDB ${money(f.btm)}`].filter(Boolean);
   const ad=f.ad?Object.entries(tixOf(f)).filter(([,v])=>v).map(([c,v])=>`${TC[c]} ${tickets(v)}`).join(' · '):'';
-  const pvTot=f.pv?f.pv.reduce((s,p)=>s+p[1],0):0;
   $('dlgBody').innerHTML=`
   <div class="cardtop">${f.po?`<img class="poster" src="${POSTER}w342${esc(f.po)}" alt="Poster for ${esc(f.t)}" loading="lazy">`:''}
   <dl class="facts">
@@ -453,7 +431,6 @@ function openFilm(f){
    ${f.op?`<div><dt>Opening weekend (US)</dt><dd>${money(f.op)} · ${mult(f.dom/f.op)} final</dd></div>`:''}
    ${f.rn||f.g?`<div><dt>Runtime · genres</dt><dd>${f.rn?f.rn+' min':''}${f.rn&&f.g?' · ':''}${esc((f.g||[]).join(', '))}</dd></div>`:''}
    ${f.hv?`<div><dt>US home video</dt><dd>${money(f.hv)} (${f.hvu}M units)</dd></div>`:''}
-   ${pvTot?`<div><dt>Wikipedia views since 2016</dt><dd>${num(pvTot)}</dd></div>`:''}
   </dl></div>
   ${ad?`<p class="note"><b>Tickets by country:</b> ${ad}.</p>`:''}
   ${f.sm?`<p class="note"><b>US streaming (Nielsen):</b> ${f.sm.map(s=>`${(s[1]/1e9).toFixed(1)} billion minutes in ${s[0]}`).join(' · ')}.</p>`:''}
@@ -488,18 +465,33 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-chip]');
   if(k==='country')setCountry(null);if(k==='sel'){S.sel=null;drawLinked();chips()}if(k==='cmp')$('compare').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 function setHash(n){if(EMBED)return;try{history.replaceState(null,'',n?'#'+n:location.pathname+location.search)}catch(e){}}
 let tt;function toast(m,ms=2600){const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),ms)}
-document.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>{
-  let n=b.dataset.share;
-  if(n==='compare'&&S.cmp.length)n='compare-'+S.cmp.map(i=>F[i].imdb).join('-');
-  if(n==='world'&&S.country)n='country-'+S.country.toLowerCase();
-  if(n==='profiles'&&S.pick)n=(S.ptype==='st'?'studio-':'director-')+slug(S.pick);
-  setHash(n);toast('This view now has its own link (#'+n+'). Copy it from the address bar or Share.');
-});
-// embed buttons: one chart alone, for blogs
-document.querySelectorAll('.sh').forEach(sh=>{const b=sh.querySelector('[data-share]');if(!b||b.dataset.share==='compare')return;const e=document.createElement('button');e.className='link';e.textContent='Embed';e.dataset.embed=b.dataset.share;b.after(e)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-embed]');if(!b)return;
-  const code=`<iframe src="${SITE}?embed=${b.dataset.embed}" width="100%" height="760" style="border:0" title="Box Office Marquee: ${esc(b.closest('.sh').querySelector('h2').textContent)}" loading="lazy"></iframe>`;
-  (navigator.clipboard?.writeText(code)||Promise.reject()).then(()=>toast('Embed code copied. Paste it into any page.'),()=>{prompt('Copy this embed code:',code)})});
+// one Share button per section: a small menu with link, embed code and the system share sheet
+const viewHash=n=>{
+  if(n==='compare'&&S.cmp.length)return'compare-'+S.cmp.map(i=>F[i].imdb).join('-');
+  if(n==='world'&&S.country)return'country-'+S.country.toLowerCase();
+  if(n==='profiles'&&S.pick)return(S.ptype==='st'?'studio-':'director-')+slug(S.pick);
+  return n};
+const copy=(txt,ok,label)=>(navigator.clipboard?.writeText(txt)||Promise.reject()).then(()=>toast(ok),()=>{prompt(label,txt)});
+const sm=$('shareMenu');let smBtn=null;
+const closeSM=()=>{if(sm.hidden)return;sm.hidden=true;if(smBtn){smBtn.setAttribute('aria-expanded','false');smBtn.focus()}smBtn=null};
+document.querySelectorAll('[data-share]').forEach(b=>b.onclick=e=>{
+  e.stopPropagation();if(smBtn===b){closeSM();return}
+  smBtn=b;b.setAttribute('aria-expanded','true');
+  sm.querySelector('[data-sm="embed"]').hidden=b.dataset.share==='compare';
+  sm.querySelector('[data-sm="native"]').hidden=!navigator.share;
+  sm.hidden=false;const r=b.getBoundingClientRect();
+  sm.style.top=(scrollY+r.bottom+6)+'px';sm.style.left=Math.max(8,Math.min(scrollX+r.right-sm.offsetWidth,scrollX+innerWidth-sm.offsetWidth-8))+'px';
+  sm.querySelector('button:not([hidden])').focus()});
+sm.addEventListener('click',e=>{const it=e.target.closest('[data-sm]');if(!it||!smBtn)return;
+  const sec=smBtn.dataset.share,n=viewHash(sec),url=SITE+'#'+n,title=smBtn.closest('.sh').querySelector('h2').textContent;
+  setHash(n);
+  if(it.dataset.sm==='link')copy(url,'Link copied. It opens this exact view.','Copy this link:');
+  if(it.dataset.sm==='embed')copy(`<iframe src="${SITE}?embed=${sec}" width="100%" height="760" style="border:0" title="Box Office Marquee: ${esc(title)}" loading="lazy"></iframe>`,'Embed code copied. Paste it into any page.','Copy this embed code:');
+  if(it.dataset.sm==='native')navigator.share({title:'Box Office Marquee: '+title,url}).catch(()=>{});
+  closeSM()});
+document.addEventListener('click',e=>{if(!sm.hidden&&!sm.contains(e.target))closeSM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSM()});
+addEventListener('resize',closeSM);
 function applyHash(){
   const h=decodeURIComponent(location.hash.slice(1));if(!h)return;
   let m;
@@ -538,8 +530,8 @@ $('storyX').onclick=endStory;
 
 // ---------- global
 function setCountry(c,quiet){S.country=c;drawAll();chips();if(!quiet)setHash(c?'country-'+c.toLowerCase():'');if(c&&!quiet)toast(`Showing films from ${CN[c]} on every chart`)}
-function drawLinked(){drawRank();drawBudget();drawRatings();drawFr();drawProfiles();drawVideo();drawOpen();drawTickets();drawInterest();drawTable()}
-function drawAll(){drawRank();drawMap();drawBudget();drawRatings();drawGenres();drawOpen();drawTickets();drawInterest();drawFr();drawProfiles();drawVideo();drawCompare();drawTable()}
+function drawLinked(){drawRank();drawBudget();drawRatings();drawFr();drawProfiles();drawVideo();drawOpen();drawTickets();drawTable()}
+function drawAll(){drawRank();drawMap();drawBudget();drawRatings();drawGenres();drawOpen();drawTickets();drawFr();drawProfiles();drawVideo();drawCompare();drawTable()}
 function pressSeg(k,v){const s=document.querySelector(`.seg[data-ctl="${k}"]`);if(s)s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===String(v)))}
 
 if(EMBED&&$(EMBED)){document.body.classList.add('embed');$(EMBED).classList.add('embedded')}
@@ -589,7 +581,7 @@ const goFind=()=>{const v=$('find').value;if(!v.trim())return;const f=findTitle(
 $('find').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();goFind()}if(e.key==='Escape')$('find').blur()});
 $('find').addEventListener('change',()=>{if(F.some(f=>f.n===$('find').value))goFind()});
 // keyboard shortcuts
-const SECS=['rankings','world','budget','ratings','genres','openings','tickets','interest','franchises','profiles','video','compare','films'];
+const SECS=['rankings','world','budget','ratings','genres','openings','tickets','franchises','profiles','video','compare','films'];
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='select'||tag==='textarea'||dlg.open||$('keys').open)return;

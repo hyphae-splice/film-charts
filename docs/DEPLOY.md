@@ -17,7 +17,7 @@ All asset paths are relative (`lib/…`, `topo/…`, `data.json`), so the site w
 
 `.github/workflows/refresh-data.yml` runs every Monday at 06:17 UTC. You can also start it by hand from the **Actions** tab ("Run workflow"). It:
 
-1. runs `pipeline/refresh_sources.py` (Wikidata scores and budgets, IMDb ratings and genres, TMDB posters, Wikipedia page views)
+1. runs `pipeline/refresh_sources.py` (Wikidata scores and budgets, IMDb ratings and genres, TMDB posters)
 2. runs `pipeline/build2.py` to rebuild `data.json`
 3. commits the result if anything changed, which redeploys Pages
 

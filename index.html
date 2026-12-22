@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Most successful films of all time</title>
-<meta name="description" content="Interactive charts of the 279 most successful films ever made: box office adjusted for ticket prices, tickets sold, a world map, budgets and returns, genres, opening weekends, ratings, franchises and streaming.">
+<meta name="description" content="Interactive charts of the 280 most successful films ever made: box office adjusted for ticket prices, tickets sold, a world map, budgets and returns, genres, opening weekends, ratings, franchises and streaming.">
 <meta property="og:title" content="Box Office Marquee: the most successful films of all time">
-<meta property="og:description" content="Rank 279 films by reported gross, ticket-price adjusted gross or tickets sold, and explore budgets, genres, ratings, franchises and more.">
+<meta property="og:description" content="Rank 280 films by reported gross, ticket-price adjusted gross or tickets sold, and explore budgets, genres, ratings, franchises and more.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hyphae-splice.github.io/film-charts/">
 <meta property="og:image" content="https://hyphae-splice.github.io/film-charts/docs/screenshot.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="An interactive website charting the 279 most successful films ever made. Rank films by ticket-price adjusted dollars, reported gross or tickets sold, scrub a year slider to watch the top 10 change, and see each film on the timeline as a pie of US and international takings. Filter by country on a world map, explore budget against revenue in a flat ROI matrix or 3D, genres by decade, opening weekends against final gross, tickets sold by country, Wikipedia interest, franchises, studio and director profiles, ratings, home video and streaming, and a four-film comparison. Includes film search, a guided tour, keyboard shortcuts, embeddable charts and TMDB posters. Styled like a cinema marquee in velvet red and gold.">
+<meta name="claude:search" content="An interactive website charting the 280 most successful films ever made. Rank films by ticket-price adjusted dollars, reported gross or tickets sold, scrub a year slider to watch the top 10 change, and see each film on the timeline as a pie of US and international takings. Filter by country on a world map, explore budget against revenue in a flat ROI matrix or 3D, genres by decade, opening weekends against final gross, tickets sold by country, franchises, studio and director profiles, ratings, home video and streaming, and a four-film comparison. Includes film search, a guided tour, keyboard shortcuts, embeddable charts and TMDB posters. Styled like a cinema marquee in velvet red and gold.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -61,6 +61,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,tr
 select,input[type=search],input[type=text]{font:16px Archivo,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .btn{font:600 14px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.link.share::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v13M7 8l5-5 5 5M5 14v6h14v-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v13M7 8l5-5 5 5M5 14v6h14v-6'/%3E%3C/svg%3E") center/contain no-repeat}
+#shareMenu{position:absolute;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #0003;padding:6px;display:flex;flex-direction:column;min-width:210px}#shareMenu[hidden]{display:none}#shareMenu button{font:600 14px Archivo,sans-serif;text-align:left;background:none;border:0;color:var(--ink);padding:10px 12px;border-radius:9px;cursor:pointer;min-height:40px}#shareMenu button:hover,#shareMenu button:focus-visible{background:var(--line)}
 .link{font:600 13px Archivo,sans-serif;background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;min-height:36px;padding:0 12px;cursor:pointer}
 .chart{background:var(--card);border:1px solid var(--line);border-radius:14px;width:100%;overflow:hidden}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font-size:14px}
@@ -155,7 +157,7 @@ body.embed .top,body.embed footer,body.embed section:not(.embedded),body.embed .
 <div class="top">
 <nav aria-label="Sections"><div class="wrap">
 <b>Box Office Marquee</b>
-<a href="#rankings">Rankings</a><a href="#world">By country</a><a href="#budget">Budget &amp; ROI</a><a href="#ratings">Ratings</a><a href="#genres">Genres</a><a href="#openings">Openings</a><a href="#tickets">Tickets</a><a href="#interest">Interest</a><a href="#franchises">Franchises</a><a href="#profiles">Studios &amp; directors</a><a href="#video">Video &amp; streaming</a><a href="#compare">Compare</a><a href="#films">All films</a><a href="#method">Method</a>
+<a href="#rankings">Rankings</a><a href="#world">By country</a><a href="#budget">Budget &amp; ROI</a><a href="#ratings">Ratings</a><a href="#genres">Genres</a><a href="#openings">Openings</a><a href="#tickets">Tickets</a><a href="#franchises">Franchises</a><a href="#profiles">Studios &amp; directors</a><a href="#video">Video &amp; streaming</a><a href="#compare">Compare</a><a href="#films">All films</a><a href="#method">Method</a>
 </div></nav>
 <div class="bar"><div class="wrap">
 <label><span class="lbl">Measure</span><select id="measure" aria-label="Measure used by every chart">
@@ -172,11 +174,11 @@ body.embed .top,body.embed footer,body.embed section:not(.embedded),body.embed .
 </div>
 
 <section id="rankings"><div class="wrap">
-<div class="sh"><h2>The all-time rankings, year by year</h2><button class="link" data-share="rankings">Link to this view</button></div>
-<p class="lede">Drag the year, or press play, to see the chart as it stood at the end of each year, counting only money earned by then. Each bar and each timeline dot splits a film’s takings between the US and Canada (solid) and the rest of the world (pale). Click any film to highlight it on every chart.</p>
+<div class="sh"><h2>The all-time rankings, year by year</h2><button class="link share" data-share="rankings" aria-haspopup="menu" aria-expanded="false">Share</button></div>
+<p class="lede">Drag the year, or press play, to see the chart as it stood at the end of each year, counting only money earned by then. Each timeline dot and each bar splits a film’s takings between the US and Canada (solid) and the rest of the world (pale). Click any film to highlight it on every chart.</p>
 <p id="loading" class="lede">Loading charts…</p>
 <div class="controls">
-<span class="seg" data-ctl="rview"><button aria-pressed="true" data-v="bars">Ranked bars</button><button aria-pressed="false" data-v="time">Timeline</button></span>
+<span class="seg" data-ctl="rview"><button aria-pressed="true" data-v="time">Years</button><button aria-pressed="false" data-v="bars">List</button></span>
 <span id="barOpts" class="controls" style="margin:0">
 <span><span class="lbl">Show</span><span class="seg" data-ctl="topn"><button aria-pressed="true" data-v="10">10</button><button aria-pressed="false" data-v="25">25</button><button aria-pressed="false" data-v="50">50</button></span></span>
 </span>
@@ -192,7 +194,7 @@ body.embed .top,body.embed footer,body.embed section:not(.embedded),body.embed .
 </div></section>
 
 <section id="world"><div class="wrap">
-<div class="sh"><h2>The biggest film from each country</h2><button class="link" data-share="world">Link to this view</button></div>
+<div class="sh"><h2>The biggest film from each country</h2><button class="link share" data-share="world" aria-haspopup="menu" aria-expanded="false">Share</button></div>
 <p class="lede">Shaded by the gross of each country's top film, by lead production country. Click a country, on the map or in the list, to filter every chart on the page to the films it helped make, co-productions included.</p>
 <div class="grid2">
 <div id="mapChart" class="chart"></div>
@@ -202,7 +204,7 @@ body.embed .top,body.embed footer,body.embed section:not(.embedded),body.embed .
 </div></section>
 
 <section id="budget"><div class="wrap">
-<div class="sh"><h2>Budget against revenue</h2><button class="link" data-share="budget">Link to this view</button></div>
+<div class="sh"><h2>Budget against revenue</h2><button class="link share" data-share="budget" aria-haspopup="menu" aria-expanded="false">Share</button></div>
 <p class="lede">The flat ROI matrix puts budget against gross on log scales, so distance above a diagonal is the multiple. Roughly 2.5× is a common break-even rule of thumb, since cinemas keep about half the ticket money and marketing is extra. Switch to 3D to add a third axis, and use the camera presets to turn it.</p>
 <div class="controls">
 <span class="seg" data-ctl="bview"><button aria-pressed="true" data-v="flat">ROI matrix</button><button aria-pressed="false" data-v="3d">3D</button></span>
@@ -218,7 +220,7 @@ body.embed .top,body.embed footer,body.embed section:not(.embedded),body.embed .
 </div></section>
 
 <section id="ratings"><div class="wrap">
-<div class="sh"><h2>Do good reviews sell tickets?</h2><button class="link" data-share="ratings">Link to this view</button></div>
+<div class="sh"><h2>Do good reviews sell tickets?</h2><button class="link share" data-share="ratings" aria-haspopup="menu" aria-expanded="false">Share</button></div>
 <p class="lede">Critics' scores against gross, or critics against audiences. Bubble size is the number of IMDb votes. The correlation is worked out on whatever is on screen, so try a country filter.</p>
 <div class="controls">
 <span class="seg" data-ctl="rmode"><button aria-pressed="true" data-v="gross">Rating vs gross</button><button aria-pressed="false" data-v="gap">Critics vs audience</button></span>
@@ -230,7 +232,7 @@ body.embed .top,body.embed footer,body.embed section:not(.embedded),body.embed .
 </div></section>
 
 <section id="genres"><div class="wrap">
-<div class="sh"><h2>Genres</h2><button class="link" data-share="genres">Link to this view</button></div>
+<div class="sh"><h2>Genres</h2><button class="link share" data-share="genres" aria-haspopup="menu" aria-expanded="false">Share</button></div>
 <p class="lede">Which kinds of film earn the most, and how the mix has changed. Genres come from IMDb, which gives each film up to three.</p>
 <div class="controls"><span class="seg" data-ctl="gview"><button aria-pressed="true" data-v="total">Totals</button><button aria-pressed="false" data-v="decade">Share by decade</button></span></div>
 <div id="genreChart" class="chart"></div>
@@ -239,7 +241,7 @@ body.embed .top,body.embed footer,body.embed section:not(.embedded),body.embed .
 </div></section>
 
 <section id="openings"><div class="wrap">
-<div class="sh"><h2>Opening weekend against final gross</h2><button class="link" data-share="openings">Link to this view</button></div>
+<div class="sh"><h2>Opening weekend against final gross</h2><button class="link share" data-share="openings" aria-haspopup="menu" aria-expanded="false">Share</button></div>
 <p class="lede">How far each film travelled after its first weekend in the US and Canada. The dotted lines mark finishing at 2, 3, 4 and 5 times the opening. Films well above the 3× line had long legs. Films near 2× opened big and faded fast.</p>
 <div id="openChart" class="chart"></div>
 <p class="note">Opening weekends come from The Numbers’ list of the 100 biggest, so only films in that list appear. Older films opened slowly in a few cities, so a first-weekend figure isn’t comparable for them.</p>
@@ -247,7 +249,7 @@ body.embed .top,body.embed footer,body.embed section:not(.embedded),body.embed .
 </div></section>
 
 <section id="tickets"><div class="wrap">
-<div class="sh"><h2>Tickets sold, country by country</h2><button class="link" data-share="tickets">Link to this view</button></div>
+<div class="sh"><h2>Tickets sold, country by country</h2><button class="link share" data-share="tickets" aria-haspopup="menu" aria-expanded="false">Share</button></div>
 <p class="lede">France, Germany and South Korea count admissions, not just takings. Added to the US and Canada estimate, they show how many people actually saw each film. Pick a film to map its audience.</p>
 <div class="tixgrid">
 <div><div id="tixChart" class="chart"></div></div>
@@ -257,16 +259,9 @@ body.embed .top,body.embed footer,body.embed section:not(.embedded),body.embed .
 <details class="data" id="tixData"></details>
 </div></section>
 
-<section id="interest"><div class="wrap">
-<div class="sh"><h2>Which films people still look up</h2><button class="link" data-share="interest">Link to this view</button></div>
-<p class="lede">English Wikipedia views per year since 2016, a rough measure of lasting interest. The eight films with the most views last year are named. Highlight a film anywhere on the page to add it.</p>
-<div id="pvChart" class="chart"></div>
-<p class="note"><span id="pvCov"></span>Views from people, not bots, across desktop and mobile, from the Wikimedia pageviews API. A film’s views jump when it is released, re-released or gets a sequel.</p>
-<details class="data" id="pvData"></details>
-</div></section>
 
 <section id="franchises"><div class="wrap">
-<div class="sh"><h2>Franchises</h2><button class="link" data-share="franchises">Link to this view</button></div>
+<div class="sh"><h2>Franchises</h2><button class="link share" data-share="franchises" aria-haspopup="menu" aria-expanded="false">Share</button></div>
 <p class="lede">Each block's area is its share of the total. Click a franchise to zoom in, then click a film for its card.</p>
 <div class="controls"><span class="seg" data-ctl="fview"><button aria-pressed="true" data-v="fr">Franchises only</button><button aria-pressed="false" data-v="all">Include standalone films</button></span></div>
 <div class="grid2">
@@ -277,7 +272,7 @@ body.embed .top,body.embed footer,body.embed section:not(.embedded),body.embed .
 </div></section>
 
 <section id="profiles"><div class="wrap">
-<div class="sh"><h2>Studios and directors</h2><button class="link" data-share="profiles">Link to this view</button></div>
+<div class="sh"><h2>Studios and directors</h2><button class="link share" data-share="profiles" aria-haspopup="menu" aria-expanded="false">Share</button></div>
 <p class="lede">Totals, hit rate and returns. A hit here means grossing at least 2.5× the budget. These are the most successful films ever, so hit rates run high: this shows who did best among the biggest films, not who makes hits most often.</p>
 <div class="controls">
 <span class="seg" data-ctl="ptype"><button aria-pressed="true" data-v="st">Studios</button><button aria-pressed="false" data-v="d">Directors</button></span>
@@ -291,7 +286,7 @@ body.embed .top,body.embed footer,body.embed section:not(.embedded),body.embed .
 </div></section>
 
 <section id="video"><div class="wrap">
-<div class="sh"><h2>Box office, home video and streaming</h2><button class="link" data-share="video">Link to this view</button></div>
+<div class="sh"><h2>Box office, home video and streaming</h2><button class="link share" data-share="video" aria-haspopup="menu" aria-expanded="false">Share</button></div>
 <p class="lede">For the 20 best-selling US home video titles, each line runs from what the film took in North American cinemas to what it earned on VHS, DVD and Blu-ray. A red end to the right means the shelf beat the cinema. Family classics led: Aladdin earned about $748 million on video, more than three times its domestic box office.</p>
 <div id="videoChart" class="chart"></div>
 <p class="note">Video revenue is an estimate of US sales across all formats, from Wikipedia's list of best-selling films in the United States (compiled from The Numbers and trade press). Box office is domestic, lifetime and nominal. <strong>Streaming era:</strong> Frozen (2014) is the newest film on the list. Since the mid-2010s, home revenue has moved to digital purchases, rentals and streaming licences, which studios do not publish film by film, so later hits have no comparable figure. Treat the chart as a record of the disc era, not of how films earn at home today.</p>
@@ -304,7 +299,7 @@ body.embed .top,body.embed footer,body.embed section:not(.embedded),body.embed .
 </div></section>
 
 <section id="compare"><div class="wrap">
-<div class="sh"><h2>Compare up to four films</h2><button class="link" data-share="compare">Link to this comparison</button></div>
+<div class="sh"><h2>Compare up to four films</h2><button class="link share" data-share="compare" aria-haspopup="menu" aria-expanded="false">Share</button></div>
 <p class="lede">Add films here or from any film's card. The best value in each row is marked in red.</p>
 <div class="controls">
 <input type="text" id="cmpIn" list="titles" placeholder="Type a film title" aria-label="Film to compare" style="flex:1;max-width:420px">
@@ -317,7 +312,7 @@ body.embed .top,body.embed footer,body.embed section:not(.embedded),body.embed .
 </div></section>
 
 <section id="films"><div class="wrap">
-<div class="sh"><h2 id="filmsH">All films</h2><button class="link" data-share="films">Link to this view</button></div>
+<div class="sh"><h2 id="filmsH">All films</h2><button class="link share" data-share="films" aria-haspopup="menu" aria-expanded="false">Share</button></div>
 <p class="lede">Search, sort by any column, and click a row for ratings and links. The value column follows the measure chosen at the top.</p>
 <div class="controls"><input type="search" id="q" placeholder="Search title, director, studio, franchise or country" aria-label="Search films" style="flex:1;max-width:460px"></div>
 <div class="tablebox scroll"><table class="stack" id="tbl"><thead><tr>
@@ -341,11 +336,11 @@ body.embed .top,body.embed footer,body.embed section:not(.embedded),body.embed .
 <li><b>Opening weekends.</b> <a href="https://www.the-numbers.com/box-office-records/domestic/all-movies/weekend/1st">The Numbers, biggest US and Canada opening weekends</a> (top 100).</li>
 <li><b>Admissions abroad.</b> Wikipedia’s all-time lists for <a href="https://en.wikipedia.org/wiki/List_of_highest-grossing_films_in_France">France</a>, <a href="https://en.wikipedia.org/wiki/List_of_highest-grossing_films_in_Germany">Germany</a> and <a href="https://en.wikipedia.org/wiki/List_of_highest-grossing_films_in_South_Korea">South Korea</a>, which draw on the CNC, FFA and Korean Film Council.</li>
 <li><b>Streaming.</b> Nielsen’s year-end most-streamed movie lists for 2023 to 2025, as reported by <a href="https://www.cartoonbrew.com/streaming/the-7-most-streamed-films-last-year-were-all-animated-237455.html">Cartoon Brew</a>, <a href="https://www.animationmagazine.net/2025/01/animation-dominated-2024-streaming-charts-with-bluey-moana-in-top-spots/">Animation Magazine</a> and <a href="https://www.aol.com/articles/adam-sandlers-happy-gilmore-2-213508358.html">AOL</a>.</li>
-<li><b>Interest.</b> Yearly English Wikipedia views from the <a href="https://wikitech.wikimedia.org/wiki/Analytics/AQS/Pageviews">Wikimedia pageviews API</a>, people only.</li>
-<li><b>Embedding.</b> Every section has an Embed button that copies an iframe showing that chart alone.</li>
+<li><b>Sharing and embedding.</b> Every section’s Share button copies a link to that exact view, or an iframe that shows the chart alone.</li>
 </ul>
 </div></footer>
 
+<div id="shareMenu" role="menu" hidden><button role="menuitem" data-sm="link">Copy link to this view</button><button role="menuitem" data-sm="embed">Copy embed code</button><button role="menuitem" data-sm="native">Share via…</button></div>
 <dialog id="dlg" aria-labelledby="dlgTitle"><div style="position:relative">
 <div class="dlg-head"><h3 id="dlgTitle"></h3><div id="dlgSub"></div><button class="x" id="dlgX" aria-label="Close">×</button></div>
 <div class="dlg-body" id="dlgBody"></div>

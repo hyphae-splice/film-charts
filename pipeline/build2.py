@@ -35,7 +35,6 @@ with gzip.open('data2/ratings.tsv.gz','rt') as g:
     if t in need: im[t]=(float(a),int(v))
 bs={x['tconst']:x for x in csv.DictReader(open('data2/basics_subset.tsv'),delimiter='\t')}
 tm=json.load(open('data2/tmdb.json')) if os.path.exists('data2/tmdb.json') else {}
-pv=json.load(open('data2/pageviews.json')) if os.path.exists('data2/pageviews.json') else {}
 for r in rows:
   if r['imdb'] in im: r['ir'],r['iv']=im[r['imdb']]
   b=bs.get(r['imdb'])
@@ -48,8 +47,6 @@ for r in rows:
     if not r.get('rn') and t.get('runtime'): r['rn']=t['runtime']
     if t.get('genres'): r['tg']=t['genres']
     if t.get('budget') and r['b'] and abs(t['budget']-r['b'])/r['b']>0.2: r['btm']=t['budget']
-  p=pv.get(r['imdb'])
-  if p: r['pv']=[[int(y),v] for y,v in sorted(p.items())]
 # opening weekends (domestic): The Numbers' 100 biggest, titles written as in films.txt
 for x in csv.DictReader(open('data2/openings.csv')):
   for r in rows:

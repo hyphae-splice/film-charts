@@ -2,12 +2,12 @@
 
 All scripts are in `pipeline/` and use only the Python 3 standard library. They change into their own directory, so you can run them from anywhere.
 
-## 1. Refresh scores, posters and interest (automated)
+## 1. Refresh scores and posters (automated)
 
 ```sh
 export TMDB_READ_TOKEN=...   # TMDB API read access token; optional, the TMDB step is skipped without it
 python3 pipeline/refresh_sources.py            # all steps
-python3 pipeline/refresh_sources.py pageviews  # or just some: wikidata, imdb, tmdb, pageviews
+python3 pipeline/refresh_sources.py tmdb       # or just some: wikidata, imdb, tmdb
 ```
 
 This updates:
@@ -15,9 +15,8 @@ This updates:
 - Rotten Tomatoes and Metacritic scores, ids, Wikipedia links and Wikidata budgets in `ids_full.json`
 - the IMDb ratings dump (`data2/ratings.tsv.gz`) and runtimes and genres (`data2/basics_subset.tsv`)
 - TMDB posters, genres and budgets (`data2/tmdb.json`)
-- Wikipedia page views (`data2/pageviews.json`)
 
-It needs access to `query.wikidata.org`, `datasets.imdbws.com`, `api.themoviedb.org` and `wikimedia.org`. The weekly GitHub Action runs this step for you (see DEPLOY.md). Never put the TMDB token in a file in the repo.
+It needs access to `query.wikidata.org`, `datasets.imdbws.com` and `api.themoviedb.org`. The weekly GitHub Action runs this step for you (see DEPLOY.md). Never put the TMDB token in a file in the repo.
 
 ## 2. Update grosses (manual)
 
@@ -44,7 +43,7 @@ Then set `ASOF` at the top of `app.js` to the date the grosses were read, check 
 ## Sanity checks after a build
 
 - *Gone with the Wind*, *Titanic* and *Avatar* should lead the default ticket-price view. *Gone with the Wind* should lead the "Tickets sold" view, at about 250M tickets.
-- `python3 -c "import json;print(len(json.load(open('data.json'))))"` should print the film count you expect (279 at the last build).
+- `python3 -c "import json;print(len(json.load(open('data.json'))))"` should print the film count you expect (280 at the last build).
 
 ## Rebuilding the Plotly bundle
 

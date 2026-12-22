@@ -1270,7 +1270,7 @@
 },
 "tt0170016": {
 "tmdb": "8871",
-"poster": "/8Cb5eOuidzi2l3oBA093WazikHR.jpg",
+"poster": "/1WZbbPApEivA421gCOluuzMMKCk.jpg",
 "budget": 123000000,
 "revenue": 345800000,
 "runtime": 105,
@@ -1514,7 +1514,7 @@
 },
 "tt1305806": {
 "tmdb": "25376",
-"poster": "/dkeAwfZzwL3WvToydE3CXiY80E0.jpg",
+"poster": "/n1HEAsJApBlnP6fkHjwFs7yT2vf.jpg",
 "budget": 2000000,
 "revenue": 33965843,
 "runtime": 130,
@@ -1812,7 +1812,9 @@
 "genres": [
 "Animation",
 "Action",
-"Fantasy"
+"Fantasy",
+"Drama",
+"Horror"
 ],
 "release": "2025-07-18"
 },
@@ -2576,7 +2578,7 @@
 },
 "tt13186482": {
 "tmdb": "762509",
-"poster": "/jbOSUAWMGzGL1L4EaUF8K6zYFo7.jpg",
+"poster": "/9bXHaLlsFYpJUutg4E6WXAjaxDi.jpg",
 "budget": 200000000,
 "revenue": 722631756,
 "runtime": 118,
@@ -3088,7 +3090,7 @@
 },
 "tt5095030": {
 "tmdb": "363088",
-"poster": "/4YDAODnSkxtPjvDDSJjm1JLIz0i.jpg",
+"poster": "/cFQEO687n1K6umXbInzocxcnAQz.jpg",
 "budget": 140000000,
 "revenue": 622674139,
 "runtime": 119,
@@ -3647,5 +3649,18 @@
 "Comedy"
 ],
 "release": "1986-09-26"
+},
+"tt21357150": {
+"tmdb": "1003596",
+"poster": "/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+"budget": 400000000,
+"revenue": 1000000000,
+"runtime": 152,
+"genres": [
+"Science Fiction",
+"Action",
+"Adventure"
+],
+"release": "2026-12-16"
 }
 }

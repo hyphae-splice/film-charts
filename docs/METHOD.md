@@ -53,10 +53,6 @@ From The Numbers' list of the 100 biggest US & Canada opening weekends (88 of th
 
 IMDb's genre tags (up to three per film, from `title.basics`). A film counts fully in each of its genres, so genre totals add up to more than the overall total. TMDB's genres are shown on the film card as well.
 
-## Wikipedia interest
-
-Monthly English Wikipedia page views from January 2016 onwards, summed by year. Views measure curiosity, not box office: a film trending because of a sequel or an anniversary shows up as a spike.
-
 ## Home video
 
 US unit sales and revenue for 20 titles from Wikipedia's list of best-selling films in the United States, compiled from The Numbers' DVD and Blu-ray charts. Studios don't publish per-title streaming revenue. As the closest public measure, the site shows Nielsen's US streaming minutes for films in this set that made Nielsen's yearly top-10 movie lists. Minutes viewed aren't money, so the two charts are kept separate.
@@ -67,4 +63,4 @@ US unit sales and revenue for 20 titles from Wikipedia's list of best-selling fi
 - Average ticket prices are US figures. Applying them to international takings assumes overseas prices moved in step, which is only roughly true.
 - Older grosses (before about 1980) are reconstructions from rentals and trade press, and sources disagree.
 - Chinese grosses include online ticketing fees in some sources and not in others. The Numbers' figures are used throughout.
-- The dataset is the all-time worldwide top 200, plus 84 hand-picked classics, low-budget hits and national champions (279 films). It is not every film. Small-country rankings on the map reflect only films in this set.
+- The dataset is the all-time worldwide top 200, plus hand-picked classics, low-budget hits and national champions (280 films). It is not every film. Small-country rankings on the map reflect only films in this set.

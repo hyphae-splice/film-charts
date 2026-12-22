@@ -5,26 +5,19 @@ Run:  python3 -I refresh_sources.py
 Needs network access to query.wikidata.org and datasets.imdbws.com. Optional steps:
 - TMDB (posters, genres, budgets): set TMDB_READ_TOKEN (the API read access token) in the environment.
   Needs api.themoviedb.org. Never commit the token; in GitHub it lives in an Actions secret.
-- Wikipedia pageviews: needs wikimedia.org.
 Each optional step is skipped, keeping the last saved file, if it can't run.
-Pass step names to run only some steps, e.g.  python3 -I refresh_sources.py pageviews
+Pass step names to run only some steps, e.g.  python3 -I refresh_sources.py tmdb
 """
 import json, csv, io, os, sys, gzip, time, urllib.request, urllib.parse, urllib.error, datetime
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 UA = {'User-Agent': 'FilmCharts/1.0 (https://github.com/hyphae-splice/film-charts)'}
-STEPS = set(sys.argv[1:]) or {'wikidata', 'imdb', 'tmdb', 'pageviews'}
+STEPS = set(sys.argv[1:]) or {'wikidata', 'imdb', 'tmdb'}
 
 
 def get(url, data=None, headers={}, timeout=120):
     r = urllib.request.Request(url, data=data, headers={**UA, **headers})
     return urllib.request.urlopen(r, timeout=timeout).read()
-
-
-def save_pv(pv):
-    with open('data2/pageviews.json.tmp', 'w') as f:
-        json.dump(pv, f, indent=0)
-    os.replace('data2/pageviews.json.tmp', 'data2/pageviews.json')
 
 
 ids = json.load(open('ids_full.json'))
@@ -107,52 +100,6 @@ def tmdb():
 
 
 
-def pageviews():
-    # 4. Wikipedia pageviews by year (optional)
-    try:
-        pv = json.load(open('data2/pageviews.json')) if os.path.exists('data2/pageviews.json') else {}
-        end = datetime.date.today().replace(day=1).strftime('%Y%m%d00')
-        fails = 0
-        # films with no views yet go first, and progress is saved as it goes,
-        # so a run cut short by rate limits still keeps what it fetched
-        order = sorted(ids.items(), key=lambda kv: kv[1].get('imdb') in pv)
-        for n, (k, v) in enumerate(order):
-            if n and n % 10 == 0:
-                save_pv(pv)
-            if not v.get('wiki'):
-                continue
-            art = urllib.parse.quote(v['wiki'].rsplit('/wiki/', 1)[1], safe='')
-            url = f'https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/{art}/monthly/2016010100/{end}'
-            items = None
-            for wait in (1, 5, 20, 60):
-                try:
-                    items = json.loads(get(url))['items']
-                    break
-                except urllib.error.HTTPError as e:
-                    if e.code == 404:
-                        break
-                    time.sleep(wait)
-                except Exception:
-                    time.sleep(wait)
-            if items is None:
-                fails += 1
-                if fails >= 8:
-                    print('pageviews: stopping early after repeated errors; keeping earlier data')
-                    break
-                continue
-            fails = 0
-            yr = {}
-            for it in items:
-                y = it['timestamp'][:4]
-                yr[y] = yr.get(y, 0) + it['views']
-            pv[v['imdb']] = yr
-            time.sleep(2)
-        save_pv(pv)
-        print('pageviews:', len(pv), 'films')
-    except Exception as e:
-        print('pageviews: skipped,', e)
-
-
-for step in ('wikidata', 'imdb', 'tmdb', 'pageviews'):
+for step in ('wikidata', 'imdb', 'tmdb'):
     if step in STEPS:
         globals()[step]()
