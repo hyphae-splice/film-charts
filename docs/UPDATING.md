@@ -36,6 +36,7 @@ Once a year, update the hard-coded values in `pipeline/build2.py`:
 
 ```sh
 python3 pipeline/build2.py      # writes data.json at the repo root
+python3 pipeline/previews.py    # writes f/<imdb>.html and f/img/<imdb>.png (needs Pillow 13: pip install pillow==13.0.0)
 ```
 
 Then set `ASOF` at the top of `app.js` to the date the grosses were read, check the site locally, and commit. GitHub Pages redeploys on every push to `main`.
@@ -45,9 +46,9 @@ Then set `ASOF` at the top of `app.js` to the date the grosses were read, check 
 - *Gone with the Wind*, *Titanic* and *Avatar* should lead the default ticket-price view. *Gone with the Wind* should lead the "Tickets sold" view, at about 250M tickets.
 - `python3 -c "import json;print(len(json.load(open('data.json'))))"` should print the film count you expect (280 at the last build).
 
-## Rebuilding the Plotly bundle
+## Rebuilding the Plotly bundles
 
-`lib/plotly-custom.min.js` holds only the chart types the site uses (about 2 MB instead of 4.8 MB). If you add a chart type, register it in `tools/plotly-bundle/entry.js`, then:
+The page loads `lib/plotly-light.min.js` first (bar, scatter, choropleth and treemap, about 1.5 MB). The first time someone picks 3D, it fetches `lib/plotly-custom.min.js` (the same plus scatter3d, about 2 MB) and redraws with it. If you add a chart type, register it in `tools/plotly-bundle/light.js` (and `entry.js`), then:
 
 ```sh
 cd tools/plotly-bundle

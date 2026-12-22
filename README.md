@@ -1,4 +1,4 @@
-# Film Charts: the most successful films of all time
+# Film Gains: the most successful films of all time
 
 Interactive charts of the 280 most successful films ever made, from *Snow White* (1937) to this year's releases. Rankings default to ticket-price adjusted dollars, and you can switch to reported gross or tickets sold and watch the order change. A year slider replays the top 10 as it stood at the end of each year, and the timeline draws every film as a small pie of its US and international takings. A world map shows the biggest film from 24 countries. Budget is plotted against revenue in a flat ROI matrix or in 3D. There are also genre trends, opening weekends against final grosses, tickets sold country by country, franchise totals, studio and director profiles, critic and audience ratings, box office against home video, and a side-by-side comparison of up to four films. Every view has a link you can share.
 
@@ -13,10 +13,8 @@ Interactive charts of the 280 most successful films ever made, from *Snow White*
 | **Rankings** | Opens on **Years**, where every film is a pie of its US & Canada (solid) and international (pale) takings, placed by release year. Switch to **List** for the top 10, 25 or 50 with the same split. Press **Play** or drag the year slider to watch the top 10 change from 1937 to today. |
 | **World map** | The biggest film from each country. Click a country to filter every chart on the page. |
 | **Budget & ROI** | Budget against worldwide gross on log scales, with break-even and 10× guides. Switch to **3D** to add a third axis (release year, Rotten Tomatoes or IMDb score, or international share) and use the camera presets (angle, top, side, front). |
-| **Ratings** | Critic (Rotten Tomatoes, Metacritic) and audience (IMDb) scores against gross, with the correlation shown. |
+| **Deep dives** | Three tabs: **Reviews and box office** (critic and audience scores against gross, with the correlation), **Opening weekends** (opening against final US gross, with 2×–5× guides) and **Tickets by country** (admissions in the US & Canada, France, Germany and South Korea, with a map of one film's audience). Links like `#openings` open the right tab. |
 | **Genres** | Total takings by genre, or each genre's share by decade (IMDb genre tags). |
-| **Openings** | Opening weekend against final US gross, with 2×–5× guide lines showing which films had long legs. |
-| **Tickets** | Tickets sold in the US & Canada, France, Germany and South Korea, plus a map of one film's audience. |
 | **Franchises** | A treemap of franchise totals. Click a film tile to open its card. |
 | **Profiles** | Studio and director totals, film count, median budget multiple, hit rate (share of films that earned at least 2.5× budget) and average scores. |
 | **Video & streaming** | Box office against US home video sales (DVD and Blu-ray era), plus Nielsen US streaming minutes for the films that made its yearly top lists. |
@@ -52,13 +50,27 @@ Every view has a URL, copied by its **Share** button. Examples:
 - `#studio-disney` and `#director-christopher-nolan` open a profile
 - `#story` starts the guided tour
 
+### Sharing a film
+
+The film card's **Share this film** button copies a link like `https://hyphae-splice.github.io/film-charts/f/tt0499549.html`. That page has the film's own preview card (title, ticket-price adjusted gross, rank and domestic/international split) for social sites and chat apps, and sends visitors straight on to the film's card.
+
+### Approximate grosses
+
+Films from The Numbers' all-time chart use its figures. Classics and some international films aren't on that chart, so their grosses come from Wikipedia and trade reports. They're marked **≈** in the table, in chart tooltips and on preview cards.
+
+### Speed and accessibility
+
+- Only the charts near the screen are drawn, and the 3D chart's code (about a quarter of the chart library) loads the first time someone picks 3D.
+- Studios and directors get a marker shape as well as a colour, so the charts don't depend on colour vision.
+- The page passes an axe-core WCAG 2 AA audit in light and dark mode. Every chart has a data table under it, and the tabs and menus work by keyboard.
+
 ### Embedding a chart
 
 Each section's **Share** button offers *Copy link to this view*, *Copy embed code* and, on phones, the system share sheet. The embed code is an `<iframe>` for `?embed=<section>`, which shows that one chart without the rest of the page. For example `https://hyphae-splice.github.io/film-charts/?embed=openings`.
 
 ## Running it locally
 
-There's no build step. The site is plain HTML, CSS and JavaScript, with a trimmed Plotly bundle in `lib/`.
+There's no build step. The site is plain HTML, CSS and JavaScript, with trimmed Plotly bundles in `lib/`.
 
 ```sh
 python3 -m http.server 8000
@@ -73,11 +85,12 @@ Open it through a server, not `file://`, because the page loads `data.json` and 
 index.html            page, styles and layout
 app.js                all chart and interaction code
 data.json             built dataset (280 films), generated by pipeline/build2.py
-lib/                  custom Plotly 4.2.0 bundle (bar, scatter, choropleth, treemap, scatter3d; MIT)
+lib/                  Plotly 4.2.0 bundles (MIT): plotly-light (loaded first) and plotly-custom (adds 3D, loaded on demand)
+f/                    one small page and preview image per film, for link previews (pipeline/previews.py)
 topo/world_110m.json  world map topology (sane-topojson)
 pipeline/             data sources and build scripts
 docs/                 method, data dictionary, update and deploy guides
-tools/plotly-bundle/  how lib/plotly-custom.min.js is built (esbuild)
+tools/plotly-bundle/  how the Plotly bundles are built (esbuild)
 ```
 
 ## Documentation

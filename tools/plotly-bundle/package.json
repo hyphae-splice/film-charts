@@ -1,9 +1,11 @@
 {
   "name": "film-charts-plotly-bundle",
   "private": true,
-  "description": "Builds lib/plotly-custom.min.js with only the chart types the site uses",
+  "description": "Builds lib/plotly-light.min.js (loaded first: bar, scatter, choropleth, treemap) and lib/plotly-custom.min.js (adds scatter3d, fetched when 3D is picked)",
   "scripts": {
-    "build": "esbuild entry.js --bundle --minify --format=iife --define:global=window --outfile=../../lib/plotly-custom.min.js"
+    "build": "npm run build:light && npm run build:full",
+    "build:light": "esbuild light.js --bundle --minify --format=iife --define:global=window --outfile=../../lib/plotly-light.min.js",
+    "build:full": "esbuild entry.js --bundle --minify --format=iife --define:global=window --outfile=../../lib/plotly-custom.min.js"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

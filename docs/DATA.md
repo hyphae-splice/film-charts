@@ -32,6 +32,10 @@ Money is in US dollars. `country` is an ISO-3 code for the main producing countr
 - `pipeline/data2/streaming.csv`: Nielsen US streaming minutes for films that made the yearly top 10s.
 - `pipeline/data2/ratings.tsv.gz`: IMDb ratings dump (not committed, because it's about 8 MB; `refresh_sources.py` downloads it).
 
+## Link previews
+
+`pipeline/previews.py` writes `f/<imdb>.html` (title, description and Open Graph tags, then a redirect to `#film-<imdb>`) and `f/img/<imdb>.png` (1200×630, drawn with Pillow using the bundled Anton and Archivo fonts in `pipeline/fonts/`, both under the SIL Open Font License). The weekly workflow regenerates them.
+
 ## `data.json` fields
 
 An array of film objects. Fields that would be null are left out.
