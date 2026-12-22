@@ -15,7 +15,7 @@ All asset paths are relative (`lib/…`, `topo/…`, `data.json`), so the site w
 
 ## Weekly data refresh
 
-`.github/workflows/refresh-data.yml` runs every Monday at 06:17 UTC. You can also start it by hand from the **Actions** tab ("Run workflow"). It:
+`.github/workflows/refresh-data.yml` runs every Monday at 06:17 UTC, and also whenever `pipeline/films.txt` changes on `main`, so a new film gets its poster and scores straight away. You can also start it by hand from the **Actions** tab ("Run workflow"). It:
 
 1. runs `pipeline/refresh_sources.py` (Wikidata scores and budgets, IMDb ratings and genres, TMDB posters)
 2. runs `pipeline/build2.py` to rebuild `data.json`
