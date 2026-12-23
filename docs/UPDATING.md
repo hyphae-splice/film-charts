@@ -44,7 +44,7 @@ Then set `ASOF` at the top of `app.js` to the date the grosses were read, check 
 ## Sanity checks after a build
 
 - *Gone with the Wind*, *Titanic* and *Avatar* should lead the default ticket-price view. *Gone with the Wind* should lead the "Tickets sold" view, at about 250M tickets.
-- `python3 -c "import json;print(len(json.load(open('data.json'))))"` should print the film count you expect (280 at the last build).
+- `python3 -c "import json;print(len(json.load(open('data.json'))))"` should print the film count you expect (325 at the last build).
 
 ## Rebuilding the Plotly bundles
 

@@ -129,5 +129,19 @@ for r in rows:
   r['b26']=round(r['b']*tix(2026)/tix(r['y']))
   if r.get('op'): r['opt']=round(r['op']/tix(r['y']))
 films=[{k:v for k,v in r.items() if v is not None} for r in rows]
+# biggest flops: estimated losses (low-high, nominal) from Wikipedia's list of biggest box-office bombs,
+# restated in 2026 dollars with the same ticket-price index. Kept apart from the main rankings.
+FLOPSRC='https://en.wikipedia.org/wiki/List_of_biggest_box-office_bombs'
+flops=[]
+for x in csv.DictReader(open('data2/flops.csv')):
+  y=int(x['year']);k=tix(2026)/tix(y)
+  flops.append({'t':x['title'],'y':y,'st':x['studio'],'d':x['director'],'imdb':x['imdb'],'tmdb':x['tmdb'],'po':x['poster'] or None,
+    'b':[int(x['budget_lo']),int(x['budget_hi'])],'ww':int(x['gross']),'loss':[int(x['loss_lo']),int(x['loss_hi'])],
+    'loss26':[round(int(x['loss_lo'])*k),round(int(x['loss_hi'])*k)],'note':x['note'] or None,'src':FLOPSRC})
+flops.sort(key=lambda f:-(f['loss26'][0]+f['loss26'][1]))
+fl={f['imdb'] for f in flops}
+for f in films:
+  if f.get('imdb') in fl: f['flop']=1
+json.dump([{k:v for k,v in f.items() if v is not None} for f in flops],open('../flops.json','w'),separators=(',',':'),ensure_ascii=False)
 json.dump(films,open('../data.json','w'),separators=(',',':'),ensure_ascii=False)
 print(len(films),'films;',sum('op' in f for f in films),'openings;',sum('ad' in f for f in films),'with admissions;',sum('g' in f for f in films),'genres;',sum('bwd' in f for f in films),'budget flags')

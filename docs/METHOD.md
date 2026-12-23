@@ -39,6 +39,10 @@ Earlier builds also had CPI by year earned, CPI by release year only, and a loca
 - **Budget cross-checks:** when Wikidata's or TMDB's budget is more than 20% away from the one used, the film card says so.
 - **Budget multiple** (ROI matrix): worldwide gross ÷ budget. Studios get roughly half of the gross as rentals, and marketing often equals the production budget, so about **2.5×** is a common rule of thumb for break-even. The profiles' **hit rate** uses that 2.5× threshold.
 
+## Biggest flops
+
+A film's loss is not published by the studio. Reporters estimate it from the production budget, marketing (often as much again), and the studio's share of ticket sales (roughly half in the US, less abroad, about a quarter in China), sometimes counting home video and TV income. Different outlets reach different numbers, so the site keeps the low and high estimate from Wikipedia's list and draws them as a range. The 2026 figures scale each end by the ticket-price index for the release year. Films that went largely to streaming during 2020–22 (*Mulan*, *Soul*, *Onward*, *Turning Red*) count cinema takings only, which overstates their loss.
+
 ## Ratings
 
 - **Critics:** Rotten Tomatoes Tomatometer and Metacritic Metascore, from Wikidata review-score statements (P444). These are snapshots and can lag the live sites.
@@ -63,4 +67,4 @@ US unit sales and revenue for 20 titles from Wikipedia's list of best-selling fi
 - Average ticket prices are US figures. Applying them to international takings assumes overseas prices moved in step, which is only roughly true.
 - Older grosses (before about 1980) are reconstructions from rentals and trade press, and sources disagree.
 - Chinese grosses include online ticketing fees in some sources and not in others. The Numbers' figures are used throughout.
-- The dataset is the all-time worldwide top 200, plus hand-picked classics, low-budget hits and national champions (280 films). It is not every film. Small-country rankings on the map reflect only films in this set.
+- The dataset is the all-time worldwide top 250, plus hand-picked classics, low-budget hits and national champions (325 films). It is not every film. Small-country rankings on the map reflect only films in this set.

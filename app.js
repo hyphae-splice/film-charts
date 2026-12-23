@@ -18,8 +18,8 @@ const num=v=>v>=1e9?(v/1e9).toFixed(1)+'B':v>=1e6?(v/1e6).toFixed(v>=1e8?0:1)+'M
 const slug=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const mult=v=>v.toFixed(v<10?1:0)+'×';
 
-let F=[],DIRS=[],dcol={};
-const S={m:'tix',color:'studio',country:null,sel:null,cmp:[],year:2026,rview:'time',topn:10,bview:'flat',cam:'angle',z:'y',rmode:'gross',rx:'rt',fview:'fr',ptype:'st',pick:null,timer:null,gview:'total',tfilm:null};
+let F=[],FL=[],DIRS=[],dcol={};
+const S={m:'tix',color:'studio',country:null,sel:null,cmp:[],year:2026,rview:'time',topn:10,bview:'flat',cam:'angle',z:'y',rmode:'gross',rx:'rt',fview:'fr',ptype:'st',pick:null,timer:null,gview:'total',fln:20,tfilm:null};
 try{const m=localStorage.getItem('fc-measure');if(m&&IDX[m])S.m=m}catch(e){}
 const EMBED=new URLSearchParams(location.search).get('embed');
 
@@ -369,6 +369,42 @@ function drawProfiles(){
 }
 
 // ---------- video dumbbell + streaming
+// ---------- biggest flops: estimated losses, kept apart from the success rankings
+function drawFlops(){
+  if(!FL.length)return;
+  const t=th(),nom=S.m==='nom',L=f=>nom?f.loss:f.loss26;
+  const rows=FL.slice(0,S.fln).slice().sort((a,b)=>(L(a)[0]+L(a)[1])-(L(b)[0]+L(b)[1]));
+  const lab=rows.map(f=>`${narrow()?short(f.t,20):f.t} (${f.y})`);
+  const rng=v=>v[0]===v[1]?money(v[0]):`${money(v[0]).replace(/[MB]$/,'')}–${money(v[1])}`;
+  const fcol=f=>STUDIO[f.st]||STUDIO.Other,fsym=f=>symName(f.st);
+  const lx=[],ly=[];rows.forEach((f,k)=>{lx.push(L(f)[0],L(f)[1],null);ly.push(lab[k],lab[k],null)});
+  const hovF=f=>`<b>${esc(f.t)}</b> (${f.y}) · ${esc(f.st)}<br>Estimated loss: ${rng(f.loss)} at the time${nom?'':`, ${rng(f.loss26)} in 2026 ticket prices`}<br>Budget ${rng(f.b)} · worldwide gross ${money(f.ww)}${f.note?'<br><i>'+esc(f.note)+'</i>':''}`;
+  P('flopChart',[
+    {type:'scatter',mode:'lines',x:lx,y:ly,line:{color:t.mute,width:3},opacity:.45,hoverinfo:'skip',showlegend:false},
+    {type:'scatter',mode:'markers',x:rows.map(f=>L(f)[0]),y:lab,customdata:rows.map(f=>FL.indexOf(f)),marker:{size:12,color:rows.map(fcol),symbol:rows.map(fsym),line:{color:t.card,width:1}},hovertext:rows.map(hovF),hovertemplate:'%{hovertext}<extra></extra>',showlegend:false},
+    {type:'scatter',mode:'markers+text',x:rows.map(f=>L(f)[1]),y:lab,customdata:rows.map(f=>FL.indexOf(f)),text:rows.map(f=>rng(L(f))),textposition:'middle right',textfont:{size:narrow()?10:11,color:t.ink},
+      marker:{size:12,color:rows.map(fcol),symbol:rows.map(fsym),line:{color:t.card,width:1}},hovertext:rows.map(hovF),hovertemplate:'%{hovertext}<extra></extra>',showlegend:false}],
+    {...base(rows.length*30+80),margin:{l:10,r:20,t:10,b:50},
+     xaxis:{...linAx(Math.max(...rows.map(f=>L(f)[1])),fmtM),range:[0,Math.max(...rows.map(f=>L(f)[1]))*(narrow()?1.6:1.25)],...(narrow()?{tickvals:[0,1e8,2e8,3e8,4e8],ticktext:['$0','$100M','$200M','$300M','$400M'],tickangle:0}:{}),gridcolor:t.grid,zeroline:false,title:{text:narrow()?(nom?'Loss, $ at the time':'Loss, 2026 $'):(nom?'Estimated loss, dollars at the time':'Estimated loss, 2026 dollars by ticket prices')}},
+     yaxis:{automargin:true,type:'category',tickfont:{size:12}}}).then(()=>{const el=$('flopChart');el.removeAllListeners?.('plotly_click');el.on('plotly_click',e=>{const p=e.points[0];if(p&&FL[p.customdata])openFlop(FL[p.customdata])})});
+  legend('flopLegend');
+  $('flopNote').textContent=(S.m==='adm'?'Losses are money, so they are shown in 2026 dollars while the tickets measure is selected. ':'')+`Ranked by the middle of each estimate in 2026 ticket prices. A dot at each end marks the low and high estimate; one dot means a single published figure. The four Disney titles from 2020–22 went largely to Disney+, so their "losses" count cinema takings only.`;
+  dataTable('flopData','Biggest flops',['Film','Year','Studio','Budget','Worldwide gross','Estimated loss (at the time)','In 2026 ticket prices','Note'],FL.slice(0,S.fln).map(f=>[f.t,f.y,f.st,rng(f.b),money(f.ww),rng(f.loss),rng(f.loss26),f.note||'']));
+}
+function openFlop(f){
+  const m=F.find(x=>x.imdb===f.imdb);if(m){S.sel=m.i;openFilm(m);drawLinked();return}
+  const rng=v=>v[0]===v[1]?money(v[0]):`${money(v[0])} to ${money(v[1])}`;
+  $('dlgTitle').textContent=f.t;$('dlgSub').textContent=`${f.y} · directed by ${f.d} · ${f.st}`;
+  $('dlgBody').innerHTML=`<div class="cardtop">${f.po?`<img class="poster" src="https://image.tmdb.org/t/p/w342${esc(f.po)}" alt="Poster for ${esc(f.t)}" loading="lazy">`:''}<dl class="facts">
+    <div><dt>Estimated loss</dt><dd>${rng(f.loss)}</dd></div><div><dt>In 2026 ticket prices</dt><dd>${rng(f.loss26)}</dd></div>
+    <div><dt>Budget</dt><dd>${rng(f.b)}</dd></div><div><dt>Worldwide gross</dt><dd>${money(f.ww)}</dd></div>
+    <div><dt>Flop rank</dt><dd>#${FL.indexOf(f)+1} of ${FL.length}</dd></div></dl></div>
+    ${f.note?`<p class="note">${esc(f.note)}</p>`:''}
+    <p class="note">Losses are reporters’ estimates from budget, marketing and the studio’s share of ticket sales, not studio figures. Source: <a href="${esc(f.src)}" target="_blank" rel="noopener">Wikipedia’s list of biggest box-office bombs</a>, which cites each estimate. Not in the main rankings, which cover the most successful films.</p>
+    <div class="links"><a href="https://www.imdb.com/title/${encodeURIComponent(f.imdb)}/" target="_blank" rel="noopener">IMDb</a><a href="https://www.themoviedb.org/movie/${encodeURIComponent(f.tmdb)}" target="_blank" rel="noopener">TMDB</a><a class="alt" href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(f.t+' '+f.y+' film')}" target="_blank" rel="noopener">Wikipedia</a></div>`;
+  delete $('dlgBody').dataset.i;
+  if(!dlg.open)dlg.showModal();
+}
 function drawVideo(){
   const t=th(),hs=H();
   const rows=D().filter(f=>f.hv).sort((a,b)=>a.hv/a.dom-b.hv/b.dom);
@@ -457,6 +493,7 @@ function openFilm(f){
    ${f.rn||f.g?`<div><dt>Runtime · genres</dt><dd>${f.rn?f.rn+' min':''}${f.rn&&f.g?' · ':''}${esc((f.g||[]).join(', '))}</dd></div>`:''}
    ${f.hv?`<div><dt>US home video</dt><dd>${money(f.hv)} (${f.hvu}M units)</dd></div>`:''}
   </dl></div>
+  ${f.flop&&FL.length?(()=>{const x=FL.find(q=>q.imdb===f.imdb);return x?`<p class="note"><b>Also one of the biggest flops:</b> estimated loss ${x.loss[0]===x.loss[1]?money(x.loss[0]):money(x.loss[0])+' to '+money(x.loss[1])}, #${FL.indexOf(x)+1} on the <a href="#flops">flops list</a>.</p>`:''})():''}
   ${ad?`<p class="note"><b>Tickets by country:</b> ${ad}.</p>`:''}
   ${f.sm?`<p class="note"><b>US streaming (Nielsen):</b> ${f.sm.map(s=>`${(s[1]/1e9).toFixed(1)} billion minutes in ${s[0]}`).join(' · ')}.</p>`:''}
   ${bnote.length?`<p class="note"><b>Budget estimates differ:</b> ${money(f.b)} used here; ${bnote.join(', ')}.</p>`:''}
@@ -469,6 +506,7 @@ function openFilm(f){
   if(!dlg.open)dlg.showModal();
   if(f.imdb)setHash('film-'+f.imdb);
 }
+$('dlgBody').addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')){dlg.close();return}});
 $('dlgBody').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const f=F[+$('dlgBody').dataset.i];
   if(b.dataset.act==='share'){const url=SITE+'f/'+f.imdb+'.html';  // this page carries the film's own link preview
     if(navigator.share&&narrow())navigator.share({title:f.n+' · Film Gains',url}).catch(()=>{});else copy(url,'Link copied. It shows a preview card for '+f.n+' when shared.','Copy this link:');return}
@@ -567,7 +605,7 @@ $('storyX').onclick=endStory;
 // ---------- global
 function setCountry(c,quiet){S.country=c;drawAll();chips();if(!quiet)setHash(c?'country-'+c.toLowerCase():'');if(c&&!quiet)toast(`Showing films from ${CN[c]} on every chart`)}
 function drawLinked(){drawRank();drawBudget();drawRatings();drawFr();drawProfiles();drawVideo();drawOpen();drawTickets();drawTable()}
-function drawAll(){drawRank();drawMap();drawBudget();drawRatings();drawGenres();drawOpen();drawTickets();drawFr();drawProfiles();drawVideo();drawCompare();drawTable()}
+function drawAll(){drawRank();drawMap();drawBudget();drawFlops();drawRatings();drawGenres();drawOpen();drawTickets();drawFr();drawProfiles();drawVideo();drawCompare();drawTable()}
 function pressSeg(k,v){const s=document.querySelector(`.seg[data-ctl="${k}"]`);if(s)s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===String(v)))}
 
 if(EMBED&&$(EMBED)){document.body.classList.add('embed');$(EMBED).classList.add('embedded');if(DEEP.includes(EMBED)){showDeep(EMBED);$('deep').classList.add('embedded')}}
@@ -578,16 +616,17 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
   DIRS=Object.entries(byD).sort((a,b)=>b[1]-a[1]).slice(0,10).map(x=>x[0]);DIRS.forEach((n,i)=>dcol[n]=DPAL[i]);
   $('titles').innerHTML=[...F].sort((a,b)=>a.n.localeCompare(b.n)).map(f=>`<option value="${esc(f.n)}">`).join('');
   $('measure').value=S.m;
-  $('asof').textContent=`Box office figures read ${ASOF}. ${F.length} films: the all-time worldwide top 200, plus classics, low-budget hits and the biggest films from ${new Set(F.map(f=>f.c)).size} countries.`;
+  $('asof').textContent=`Box office figures read ${ASOF}. ${F.length} films: the all-time worldwide top 250, plus classics, low-budget hits and the biggest films from ${new Set(F.map(f=>f.c)).size} countries.`;
   $('loading').remove();
   drawAll();chips();applyHash();
+  fetch('flops.json').then(r=>r.ok?r.json():[]).then(d=>{FL=d;drawFlops()}).catch(()=>{});
 }).catch(e=>{const l=$('loading');if(l)l.textContent='The chart data could not load. Reload the page to try again.';console.error(e)});
 
 // ---------- controls
 document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   const k=s.dataset.ctl;pressSeg(k,b.dataset.v);
   const v=k==='topn'?+b.dataset.v:b.dataset.v;
-  ({color:()=>{S.color=v;drawAll()},rview:()=>{S.rview=v;drawRank()},topn:()=>{S.topn=v;drawRank()},
+  ({color:()=>{S.color=v;drawAll()},rview:()=>{S.rview=v;drawRank()},topn:()=>{S.topn=v;drawRank()},fln:()=>{S.fln=+v;drawFlops()},
     bview:()=>{S.bview=v;drawBudget()},cam:()=>{S.cam=v;drawBudget()},rmode:()=>{S.rmode=v;drawRatings()},fview:()=>{S.fview=v;drawFr()},
     ptype:()=>{S.ptype=v;S.pick=null;drawProfiles()},gview:()=>{S.gview=v;drawGenres()}})[k]();
 }));
@@ -617,7 +656,7 @@ const goFind=()=>{const v=$('find').value;if(!v.trim())return;const f=findTitle(
 $('find').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();goFind()}if(e.key==='Escape')$('find').blur()});
 $('find').addEventListener('change',()=>{if(F.some(f=>f.n===$('find').value))goFind()});
 // keyboard shortcuts
-const SECS=['rankings','world','budget','deep','genres','franchises','profiles','video','compare','films'];
+const SECS=['rankings','world','budget','flops','deep','genres','franchises','profiles','video','compare','films'];
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='select'||tag==='textarea'||dlg.open||$('keys').open)return;

@@ -3,7 +3,7 @@
 "imdb": "tt4154796",
 "tmdb": "299534",
 "rtid": "m/avengers_endgame",
-"wiki": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
+"wiki": "https://en.wikipedia.org/wiki/Avengers_Endgame:_Encore",
 "rt": "94%",
 "mc": "78/100",
 "wdcost": [
@@ -2996,6 +2996,482 @@
 "mc": "38/100",
 "wdcost": [
 500000000
+]
+},
+"I Am Legend|2007": {
+"imdb": "tt0480249",
+"tmdb": "6479",
+"rtid": "m/i_am_legend",
+"wiki": "https://en.wikipedia.org/wiki/I_Am_Legend_(film)",
+"rt": "68%",
+"mc": "65/100",
+"wdcost": null
+},
+"Iron Man|2008": {
+"imdb": "tt0371746",
+"tmdb": "1726",
+"rtid": "m/iron_man",
+"wiki": "https://en.wikipedia.org/wiki/Iron_Man_(2008_film)",
+"rt": "94%",
+"mc": "79/100",
+"wdcost": [
+140000000
+]
+},
+"Ready Player One|2018": {
+"imdb": "tt1677720",
+"tmdb": "333339",
+"rtid": "m/ready_player_one",
+"wiki": "https://en.wikipedia.org/wiki/Ready_Player_One_(film)",
+"rt": "72%",
+"mc": "64/100",
+"wdcost": [
+175000000
+]
+},
+"Tangled|2010": {
+"imdb": "tt0398286",
+"tmdb": "38757",
+"rtid": "m/tangled",
+"wiki": "https://en.wikipedia.org/wiki/Tangled",
+"rt": "89%",
+"mc": "71/100",
+"wdcost": [
+260000000
+]
+},
+"Full River Red|2023": {
+"imdb": "tt21148018",
+"tmdb": "1066298",
+"rtid": "m/full_river_red",
+"wiki": "https://en.wikipedia.org/wiki/Full_River_Red",
+"wdcost": null
+},
+"Mamma Mia!|2008": {
+"imdb": "tt0795421",
+"tmdb": "11631",
+"rtid": "m/mamma_mia",
+"wiki": "https://en.wikipedia.org/wiki/Mamma_Mia!_(film)",
+"rt": "55%",
+"mc": "51/100",
+"wdcost": null
+},
+"Night at the Museum|2006": {
+"imdb": "tt0477347",
+"tmdb": "1593",
+"rtid": "m/night_at_the_museum",
+"wiki": "https://en.wikipedia.org/wiki/Night_at_the_Museum",
+"rt": "42%",
+"mc": "48/100",
+"wdcost": [
+110000000
+]
+},
+"The Croods|2013": {
+"imdb": "tt0481499",
+"tmdb": "49519",
+"rtid": "m/the-croods",
+"wiki": "https://en.wikipedia.org/wiki/The_Croods",
+"rt": "71%",
+"mc": "55/100",
+"wdcost": [
+135000000
+]
+},
+"Godzilla x Kong: The New Empire|2024": {
+"imdb": "tt14539740",
+"tmdb": "823464",
+"rtid": "m/godzilla_x_kong_the_new_empire",
+"wiki": "https://en.wikipedia.org/wiki/Godzilla_x_Kong:_The_New_Empire",
+"rt": "54%",
+"mc": "47/100",
+"wdcost": [
+150000000
+]
+},
+"Kong: Skull Island|2017": {
+"imdb": "tt3731562",
+"tmdb": "293167",
+"rtid": "m/kong_skull_island",
+"wiki": "https://en.wikipedia.org/wiki/Kong:_Skull_Island",
+"rt": "75%",
+"mc": "62/100",
+"wdcost": [
+300000000
+]
+},
+"Fifty Shades of Grey|2015": {
+"imdb": "tt2322441",
+"tmdb": "216015",
+"rtid": "m/fifty_shades_of_grey",
+"wiki": "https://en.wikipedia.org/wiki/Fifty_Shades_of_Grey_(film)",
+"rt": "25%",
+"mc": "46/100",
+"wdcost": null
+},
+"The Little Mermaid|2023": {
+"imdb": "tt5971474",
+"tmdb": "447277",
+"rtid": "m/the_little_mermaid_2023",
+"wiki": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(2023_film)",
+"rt": "67%",
+"mc": "59/100",
+"wdcost": [
+250000000
+]
+},
+"Mission: Impossible \u2013 Dead Reckoning Part One|2023": {
+"imdb": "tt9603212",
+"tmdb": "575264",
+"rtid": "m/mission_impossible_dead_reckoning_part_one",
+"wiki": "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Dead_Reckoning_Part_One",
+"rt": "96%",
+"mc": "81/100",
+"wdcost": [
+290000000
+]
+},
+"The Smurfs|2011": {
+"imdb": "tt0472181",
+"tmdb": "41513",
+"rtid": "m/the_smurfs",
+"wiki": "https://en.wikipedia.org/wiki/The_Smurfs_(film)",
+"rt": "21%",
+"mc": "30/100",
+"wdcost": [
+110000000
+]
+},
+"Monsters, Inc.|2001": {
+"imdb": "tt0198781",
+"tmdb": "585",
+"rtid": "m/monsters_inc",
+"wiki": "https://en.wikipedia.org/wiki/Monsters,_Inc.",
+"rt": "96%",
+"mc": "79/100",
+"wdcost": [
+115000000
+]
+},
+"Cars 2|2011": {
+"imdb": "tt1216475",
+"tmdb": "49013",
+"rtid": "m/cars_2",
+"wiki": "https://en.wikipedia.org/wiki/Cars_2",
+"rt": "40%",
+"mc": "57/100",
+"wdcost": [
+200000000
+]
+},
+"King Kong|2005": {
+"imdb": "tt0360717",
+"tmdb": "254",
+"rtid": "m/king_kong",
+"wiki": "https://en.wikipedia.org/wiki/King_Kong_(2005_film)",
+"rt": "84%",
+"mc": "81/100",
+"wdcost": [
+207000000
+]
+},
+"Madagascar|2005": {
+"imdb": "tt0351283",
+"tmdb": "953",
+"rtid": "m/madagascar",
+"wiki": "https://en.wikipedia.org/wiki/Madagascar_(2005_film)",
+"rt": "56%",
+"mc": "57/100",
+"wdcost": [
+75000000
+]
+},
+"Ted|2012": {
+"imdb": "tt1637725",
+"tmdb": "72105",
+"rtid": "m/ted_2012",
+"wiki": "https://en.wikipedia.org/wiki/Ted_(film)",
+"rt": "69%",
+"mc": "62/100",
+"wdcost": null
+},
+"The Day After Tomorrow|2004": {
+"imdb": "tt0319262",
+"tmdb": "435",
+"rtid": "m/day_after_tomorrow",
+"wiki": "https://en.wikipedia.org/wiki/The_Day_After_Tomorrow",
+"rt": "45%",
+"mc": "47/100",
+"wdcost": null
+},
+"Puss in Boots|2011": {
+"imdb": "tt0448694",
+"tmdb": "417859",
+"rtid": "m/1209933-puss_in_boots",
+"wiki": "https://en.wikipedia.org/wiki/Puss_in_Boots_(2011_film)",
+"rt": "85%",
+"mc": "65/100",
+"wdcost": [
+130000000
+]
+},
+"Brave|2012": {
+"imdb": "tt1217209",
+"tmdb": "62177",
+"rtid": "m/brave",
+"wiki": "https://en.wikipedia.org/wiki/Brave_(2012_film)",
+"rt": "78%",
+"mc": "69/100",
+"wdcost": [
+185000000
+]
+},
+"Armageddon|1998": {
+"imdb": "tt0120591",
+"tmdb": "95",
+"rtid": "m/armageddon",
+"wiki": "https://en.wikipedia.org/wiki/Armageddon_(1998_film)",
+"rt": "43%",
+"mc": "42/100",
+"wdcost": [
+140000000
+]
+},
+"Mission: Impossible 2|2000": {
+"imdb": "tt0120755",
+"tmdb": "955",
+"rtid": "m/mission_impossible_2",
+"wiki": "https://en.wikipedia.org/wiki/Mission:_Impossible_2",
+"rt": "56%",
+"mc": "59/100",
+"wdcost": [
+125000000
+]
+},
+"Kung Fu Panda 4|2024": {
+"imdb": "tt21692408",
+"tmdb": "1011985",
+"rtid": "m/kung_fu_panda_4",
+"wiki": "https://en.wikipedia.org/wiki/Kung_Fu_Panda_4",
+"rt": "71%",
+"mc": "54/100",
+"wdcost": [
+85000000
+]
+},
+"American Sniper|2014": {
+"imdb": "tt2179136",
+"tmdb": "190859",
+"rtid": "m/american_sniper",
+"wiki": "https://en.wikipedia.org/wiki/American_Sniper",
+"rt": "71%",
+"mc": "73/100",
+"wdcost": [
+58800000
+]
+},
+"Despicable Me|2010": {
+"imdb": "tt1323594",
+"tmdb": "20352",
+"rtid": "m/despicable_me",
+"wiki": "https://en.wikipedia.org/wiki/Despicable_Me_(film)",
+"rt": "80%",
+"mc": "72/100",
+"wdcost": [
+69000000
+]
+},
+"Detective Chinatown 2|2018": {
+"imdb": "tt7752454",
+"tmdb": "505513",
+"rtid": "m/detective_chinatown_2",
+"wiki": "https://en.wikipedia.org/wiki/Detective_Chinatown_2",
+"rt": "54%",
+"wdcost": null
+},
+"X-Men: Apocalypse|2016": {
+"imdb": "tt3385516",
+"tmdb": "246655",
+"rtid": "m/x_men_apocalypse",
+"wiki": "https://en.wikipedia.org/wiki/X-Men:_Apocalypse",
+"rt": "47%",
+"mc": "52/100",
+"wdcost": [
+178000000
+]
+},
+"Cinderella|2015": {
+"imdb": "tt1661199",
+"tmdb": "150689",
+"rtid": "m/cinderella_2015",
+"wiki": "https://en.wikipedia.org/wiki/Cinderella_(2015_American_film)",
+"rt": "84%",
+"mc": "67/100",
+"wdcost": [
+95000000
+]
+},
+"Sherlock Holmes: A Game of Shadows|2011": {
+"imdb": "tt1515091",
+"tmdb": "58574",
+"rtid": "m/sherlock_holmes_a_game_of_shadows",
+"wiki": "https://en.wikipedia.org/wiki/Sherlock_Holmes:_A_Game_of_Shadows",
+"rt": "59%",
+"mc": "48/100",
+"wdcost": [
+125000000
+]
+},
+"The Revenant|2015": {
+"imdb": "tt1663202",
+"tmdb": "281957",
+"rtid": "m/the_revenant_2015",
+"wiki": "https://en.wikipedia.org/wiki/The_Revenant_(2015_film)",
+"rt": "78%",
+"mc": "76/100",
+"wdcost": [
+135000000
+]
+},
+"WALL-E|2008": {
+"imdb": "tt0910970",
+"tmdb": "10681",
+"rtid": "m/wall_e",
+"wiki": "https://en.wikipedia.org/wiki/WALL-E",
+"rt": "95%",
+"mc": "95/100",
+"wdcost": [
+180000000
+]
+},
+"World War Z|2013": {
+"imdb": "tt0816711",
+"tmdb": "72190",
+"rtid": "m/world-war-z",
+"wiki": "https://en.wikipedia.org/wiki/World_War_Z_(film)",
+"rt": "67%",
+"mc": "63/100",
+"wdcost": [
+190000000
+]
+},
+"Ralph Breaks the Internet|2018": {
+"imdb": "tt5848272",
+"tmdb": "404368",
+"rtid": "m/ralph_breaks_the_internet",
+"wiki": "https://en.wikipedia.org/wiki/Ralph_Breaks_the_Internet",
+"rt": "88%",
+"mc": "71/100",
+"wdcost": [
+175000000
+]
+},
+"The Meg|2018": {
+"imdb": "tt4779682",
+"tmdb": "345940",
+"rtid": "m/the_meg",
+"wiki": "https://en.wikipedia.org/wiki/The_Meg",
+"rt": "47%",
+"mc": "46/100",
+"wdcost": [
+130000000
+]
+},
+"Godzilla|2014": {
+"imdb": "tt0831387",
+"tmdb": "124905",
+"rtid": "m/godzilla_2014",
+"wiki": "https://en.wikipedia.org/wiki/Godzilla_(2014_film)",
+"rt": "76%",
+"mc": "62/100",
+"wdcost": null
+},
+"Dunkirk|2017": {
+"imdb": "tt5013056",
+"tmdb": "374720",
+"rtid": "m/dunkirk_2017",
+"wiki": "https://en.wikipedia.org/wiki/Dunkirk_(2017_film)",
+"rt": "92%",
+"mc": "94/100",
+"wdcost": [
+100000000
+]
+},
+"The Boss Baby|2017": {
+"imdb": "tt3874544",
+"tmdb": "295693",
+"rtid": "m/the_boss_baby",
+"wiki": "https://en.wikipedia.org/wiki/The_Boss_Baby",
+"rt": "53%",
+"mc": "50/100",
+"wdcost": [
+125000000
+]
+},
+"Hotel Transylvania 3: Summer Vacation|2018": {
+"imdb": "tt5220122",
+"tmdb": "400155",
+"rtid": "m/hotel_transylvania_3_summer_vacation",
+"wiki": "https://en.wikipedia.org/wiki/Hotel_Transylvania_3:_Summer_Vacation",
+"rt": "62%",
+"mc": "54/100",
+"wdcost": [
+65000000
+]
+},
+"The Simpsons Movie|2007": {
+"imdb": "tt0462538",
+"tmdb": "35",
+"rtid": "m/simpsons_movie",
+"wiki": "https://en.wikipedia.org/wiki/The_Simpsons_Movie",
+"rt": "87%",
+"mc": "80/100",
+"wdcost": [
+75000000
+]
+},
+"How to Train Your Dragon: The Hidden World|2019": {
+"imdb": "tt2386490",
+"tmdb": "166428",
+"rtid": "m/how_to_train_your_dragon_the_hidden_world",
+"wiki": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon:_The_Hidden_World",
+"rt": "90%",
+"mc": "71/100",
+"wdcost": [
+129000000
+]
+},
+"The Fantastic Four: First Steps|2025": {
+"imdb": "tt10676052",
+"tmdb": "617126",
+"rtid": "m/the_fantastic_four_first_steps",
+"wiki": "https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps",
+"rt": "86%",
+"mc": "65/100",
+"wdcost": [
+200000000
+]
+},
+"Kung Fu Panda 3|2016": {
+"imdb": "tt2267968",
+"tmdb": "140300",
+"rtid": "m/kung_fu_panda_3",
+"wiki": "https://en.wikipedia.org/wiki/Kung_Fu_Panda_3",
+"rt": "87%",
+"mc": "66/100",
+"wdcost": [
+145000000
+]
+},
+"Ant-Man|2015": {
+"imdb": "tt0478970",
+"tmdb": "102899",
+"rtid": "m/antman",
+"wiki": "https://en.wikipedia.org/wiki/Ant-Man_(film)",
+"rt": "83%",
+"mc": "64/100",
+"wdcost": [
+130000000
 ]
 }
 }

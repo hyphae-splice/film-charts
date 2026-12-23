@@ -14,11 +14,12 @@ Money is in US dollars. `country` is an ISO-3 code for the main producing countr
 |---|---|---|
 | (top) | 100 | The Numbers all-time worldwide chart, ranks 1–100, read 15 December 2026 |
 | `# the numbers 101-200` | 95 | Ranks 101–200 of the same chart, read 16 December 2026 (the other five, all Chinese or Japanese, are in the country blocks) |
+| `# the numbers 201-250` | 45 | Ranks 201–250 of the same chart, read 23 December 2026 (the other five were already in other blocks) |
 | `# classics` | 38 | Inflation-era giants (*Gone with the Wind*, *Snow White*, *Bambi*, *The Ten Commandments*, *The Godfather*, the original *Star Wars* trilogy…), extreme ROI cases (*Blair Witch*, *Paranormal Activity*) and flops (*John Carter*, *The Marvels*) |
 | `# country champions` | 20 | The top film of countries otherwise missing from the map |
 | `# more country films` | 26 | Further Chinese, Japanese, Indian, Korean, French, British and Australian hits |
 
-280 films in all.
+325 films in all.
 
 ## Identifier and score files
 
@@ -31,6 +32,10 @@ Money is in US dollars. `country` is an ISO-3 code for the main producing countr
 - `pipeline/data2/admissions.csv`: reported admissions in South Korea, France and Germany, each row with its source URL.
 - `pipeline/data2/streaming.csv`: Nielsen US streaming minutes for films that made the yearly top 10s.
 - `pipeline/data2/ratings.tsv.gz`: IMDb ratings dump (not committed, because it's about 8 MB; `refresh_sources.py` downloads it).
+
+## Biggest flops
+
+`pipeline/data2/flops.csv` holds the 40 films with the largest estimated losses, from [Wikipedia's list of biggest box-office bombs](https://en.wikipedia.org/wiki/List_of_biggest_box-office_bombs) (read 23 December 2026), which cites a trade outlet for each estimate. Columns: title, year, budget low/high, worldwide gross, loss low/high (all nominal USD), studio group, director, IMDb and TMDB ids, TMDB poster path, and a note. The 40 were picked by the middle of each loss estimate restated in 2026 ticket prices. `build2.py` writes them to `flops.json` (fields `t`, `y`, `st`, `d`, `imdb`, `tmdb`, `po`, `b` [low, high], `ww`, `loss` [low, high], `loss26` [low, high], `note`, `src`). Films also in the main set get `flop: 1` in `data.json`.
 
 ## Link previews
 

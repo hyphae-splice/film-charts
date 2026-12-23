@@ -3654,7 +3654,7 @@
 "tmdb": "1003596",
 "poster": "/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
 "budget": 400000000,
-"revenue": 1000000000,
+"revenue": 1100000000,
 "runtime": 152,
 "genres": [
 "Science Fiction",
@@ -3662,5 +3662,607 @@
 "Adventure"
 ],
 "release": "2026-12-16"
+},
+"tt0480249": {
+"tmdb": "6479",
+"poster": "/fhbiz5BsGUVEZmzPP72SoPlbMz0.jpg",
+"budget": 150000000,
+"revenue": 585410052,
+"runtime": 101,
+"genres": [
+"Drama",
+"Science Fiction",
+"Thriller"
+],
+"release": "2007-12-12"
+},
+"tt0371746": {
+"tmdb": "1726",
+"poster": "/78lPtwv72eTNqFW9COBYI0dWDJa.jpg",
+"budget": 140000000,
+"revenue": 585174222,
+"runtime": 126,
+"genres": [
+"Action",
+"Science Fiction",
+"Adventure"
+],
+"release": "2008-04-30"
+},
+"tt1677720": {
+"tmdb": "333339",
+"poster": "/pU1ULUq8D3iRxl1fdX2lZIzdHuI.jpg",
+"budget": 175000000,
+"revenue": 607274134,
+"runtime": 140,
+"genres": [
+"Adventure",
+"Action",
+"Science Fiction"
+],
+"release": "2018-03-28"
+},
+"tt0398286": {
+"tmdb": "38757",
+"poster": "/ym7Kst6a4uodryxqbGOxmewF235.jpg",
+"budget": 260000000,
+"revenue": 592461732,
+"runtime": 100,
+"genres": [
+"Animation",
+"Family",
+"Adventure"
+],
+"release": "2010-11-24"
+},
+"tt21148018": {
+"tmdb": "1066298",
+"poster": "/kOoxkXTYTi4OipM5G97gK9jnYIk.jpg",
+"budget": null,
+"revenue": 673556758,
+"runtime": 157,
+"genres": [
+"Mystery",
+"Comedy",
+"Thriller",
+"History"
+],
+"release": "2023-01-22"
+},
+"tt0795421": {
+"tmdb": "11631",
+"poster": "/xYLiCWmAMHJubx5jNZ7HuXKjAbV.jpg",
+"budget": 52000000,
+"revenue": 609841637,
+"runtime": 108,
+"genres": [
+"Comedy",
+"Romance"
+],
+"release": "2008-07-03"
+},
+"tt0477347": {
+"tmdb": "1593",
+"poster": "/pDsAAYf6Zn0yiAGJ6lYGs6hoZ4E.jpg",
+"budget": 110000000,
+"revenue": 574480841,
+"runtime": 108,
+"genres": [
+"Fantasy",
+"Family",
+"Comedy"
+],
+"release": "2006-12-20"
+},
+"tt0481499": {
+"tmdb": "49519",
+"poster": "/27zvjVOtOi5ped1HSlJKNsKXkFH.jpg",
+"budget": 135000000,
+"revenue": 587204668,
+"runtime": 99,
+"genres": [
+"Animation",
+"Adventure",
+"Family",
+"Comedy"
+],
+"release": "2013-03-15"
+},
+"tt14539740": {
+"tmdb": "823464",
+"poster": "/z1p34vh7dEOnLDmyCrlUVLuoDzd.jpg",
+"budget": 150000000,
+"revenue": 571750016,
+"runtime": 115,
+"genres": [
+"Action",
+"Adventure",
+"Science Fiction"
+],
+"release": "2024-03-27"
+},
+"tt3731562": {
+"tmdb": "293167",
+"poster": "/r2517Vz9EhDhj88qwbDVj8DCRZN.jpg",
+"budget": 185000000,
+"revenue": 566652812,
+"runtime": 118,
+"genres": [
+"Action",
+"Adventure",
+"Fantasy"
+],
+"release": "2017-03-08"
+},
+"tt2322441": {
+"tmdb": "216015",
+"poster": "/63kGofUkt1Mx0SIL4XI4Z5AoSgt.jpg",
+"budget": 40000000,
+"revenue": 569651467,
+"runtime": 125,
+"genres": [
+"Drama",
+"Romance",
+"Thriller"
+],
+"release": "2015-02-11"
+},
+"tt5971474": {
+"tmdb": "447277",
+"poster": "/ym1dxyOk4jFcSl4Q2zmRrA5BEEN.jpg",
+"budget": 297000000,
+"revenue": 569626289,
+"runtime": 135,
+"genres": [
+"Adventure",
+"Family",
+"Fantasy",
+"Romance"
+],
+"release": "2023-05-18"
+},
+"tt9603212": {
+"tmdb": "575264",
+"poster": "/NNxYkU70HPurnNCSiCjYAmacwm.jpg",
+"budget": 220000000,
+"revenue": 571125435,
+"runtime": 164,
+"genres": [
+"Action",
+"Adventure",
+"Thriller"
+],
+"release": "2023-07-08"
+},
+"tt0472181": {
+"tmdb": "41513",
+"poster": "/vRhnslP2gW0QDym7BsMeSuioUfK.jpg",
+"budget": 110000000,
+"revenue": 563749323,
+"runtime": 103,
+"genres": [
+"Animation",
+"Family",
+"Adventure",
+"Comedy",
+"Fantasy"
+],
+"release": "2011-07-29"
+},
+"tt0198781": {
+"tmdb": "585",
+"poster": "/wFSpyMsp7H0ttERbxY7Trlv8xry.jpg",
+"budget": 130000000,
+"revenue": 650000000,
+"runtime": 92,
+"genres": [
+"Animation",
+"Comedy",
+"Family",
+"Fantasy"
+],
+"release": "2001-11-01"
+},
+"tt1216475": {
+"tmdb": "49013",
+"poster": "/okIz1HyxeVOMzYwwHUjH2pHi74I.jpg",
+"budget": 200000000,
+"revenue": 559852396,
+"runtime": 106,
+"genres": [
+"Animation",
+"Family",
+"Adventure",
+"Comedy"
+],
+"release": "2011-06-11"
+},
+"tt0360717": {
+"tmdb": "254",
+"poster": "/6a2HY6UmD7XiDD3NokgaBAXEsD2.jpg",
+"budget": 207000000,
+"revenue": 562363449,
+"runtime": 188,
+"genres": [
+"Adventure",
+"Drama",
+"Action"
+],
+"release": "2005-12-12"
+},
+"tt0351283": {
+"tmdb": "953",
+"poster": "/zMpJY5CJKUufG9OTw0In4eAFqPX.jpg",
+"budget": 75000000,
+"revenue": 542064525,
+"runtime": 86,
+"genres": [
+"Adventure",
+"Animation",
+"Comedy",
+"Family"
+],
+"release": "2005-05-25"
+},
+"tt1637725": {
+"tmdb": "72105",
+"poster": "/1QVZXQQHCEIj8lyUhdBYd2qOYtq.jpg",
+"budget": 50000000,
+"revenue": 549368315,
+"runtime": 107,
+"genres": [
+"Comedy",
+"Fantasy"
+],
+"release": "2012-06-29"
+},
+"tt0319262": {
+"tmdb": "435",
+"poster": "/Wr4HeYQRvwVCxzOV5TmGE7UkXq.jpg",
+"budget": 125000000,
+"revenue": 552639571,
+"runtime": 124,
+"genres": [
+"Science Fiction",
+"Thriller",
+"Adventure"
+],
+"release": "2004-05-26"
+},
+"tt0448694": {
+"tmdb": "417859",
+"poster": "/7a5Jzjr9TmffGy76y1SZhn3sCiz.jpg",
+"budget": 130000000,
+"revenue": 554987477,
+"runtime": 90,
+"genres": [
+"Action",
+"Adventure",
+"Animation",
+"Comedy",
+"Family"
+],
+"release": "2011-10-27"
+},
+"tt1217209": {
+"tmdb": "62177",
+"poster": "/1XAuDtMWpL0sYSFK0R6EZate2Ux.jpg",
+"budget": 185000000,
+"revenue": 538983207,
+"runtime": 93,
+"genres": [
+"Adventure",
+"Animation",
+"Family",
+"Fantasy"
+],
+"release": "2012-06-21"
+},
+"tt0120591": {
+"tmdb": "95",
+"poster": "/eTM3qtGhDU8cvjpoa6KEt5E2auU.jpg",
+"budget": 140000000,
+"revenue": 553799566,
+"runtime": 151,
+"genres": [
+"Action",
+"Science Fiction",
+"Adventure"
+],
+"release": "1998-07-01"
+},
+"tt0120755": {
+"tmdb": "955",
+"poster": "/hfnrual76gPeNFduhD4xzHWpfTw.jpg",
+"budget": 125000000,
+"revenue": 546388108,
+"runtime": 123,
+"genres": [
+"Adventure",
+"Action",
+"Thriller"
+],
+"release": "2000-05-24"
+},
+"tt21692408": {
+"tmdb": "1011985",
+"poster": "/kDp1vUBnMpe8ak4rjgl3cLELqjU.jpg",
+"budget": 80000000,
+"revenue": 548040835,
+"runtime": 94,
+"genres": [
+"Animation",
+"Comedy",
+"Adventure",
+"Action",
+"Family"
+],
+"release": "2024-03-02"
+},
+"tt2179136": {
+"tmdb": "190859",
+"poster": "/i1U46OwMc6vlm7OoSUKfqUH615e.jpg",
+"budget": 58800000,
+"revenue": 542300000,
+"runtime": 133,
+"genres": [
+"War",
+"Action"
+],
+"release": "2014-12-25"
+},
+"tt1323594": {
+"tmdb": "20352",
+"poster": "/b1BT309QWjtFUlJPLmXmrcHOWEL.jpg",
+"budget": 69000000,
+"revenue": 543284256,
+"runtime": 95,
+"genres": [
+"Animation",
+"Comedy",
+"Crime",
+"Science Fiction",
+"Family"
+],
+"release": "2010-07-08"
+},
+"tt7752454": {
+"tmdb": "505513",
+"poster": "/p88dG7zfvne14Fn2UHFa2lqijyE.jpg",
+"budget": 63000000,
+"revenue": 544185156,
+"runtime": 121,
+"genres": [
+"Comedy",
+"Mystery"
+],
+"release": "2018-02-16"
+},
+"tt3385516": {
+"tmdb": "246655",
+"poster": "/ikA8UhYdTGpqbatFa93nIf6noSr.jpg",
+"budget": 178000000,
+"revenue": 543934787,
+"runtime": 144,
+"genres": [
+"Science Fiction",
+"Fantasy",
+"Action"
+],
+"release": "2016-05-18"
+},
+"tt1661199": {
+"tmdb": "150689",
+"poster": "/j91LJmcWo16CArFOoapsz84bwxb.jpg",
+"budget": 95000000,
+"revenue": 543514353,
+"runtime": 105,
+"genres": [
+"Romance",
+"Fantasy",
+"Family",
+"Drama"
+],
+"release": "2015-03-06"
+},
+"tt1515091": {
+"tmdb": "58574",
+"poster": "/y1MYZkwhZK6L0Jy4YMuPktzDOfn.jpg",
+"budget": 125000000,
+"revenue": 334615000,
+"runtime": 129,
+"genres": [
+"Action",
+"Adventure",
+"Mystery"
+],
+"release": "2011-11-22"
+},
+"tt1663202": {
+"tmdb": "281957",
+"poster": "/ji3ecJphATlVgWNY0B0RVXZizdf.jpg",
+"budget": 135000000,
+"revenue": 532950503,
+"runtime": 157,
+"genres": [
+"Western",
+"Drama",
+"Adventure"
+],
+"release": "2015-12-25"
+},
+"tt0910970": {
+"tmdb": "10681",
+"poster": "/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg",
+"budget": 180000000,
+"revenue": 521311860,
+"runtime": 98,
+"genres": [
+"Animation",
+"Family",
+"Science Fiction"
+],
+"release": "2008-06-26"
+},
+"tt0816711": {
+"tmdb": "72190",
+"poster": "/aCnVdvExw6UWSeQfr0tUH3jr4qG.jpg",
+"budget": 200000000,
+"revenue": 531865000,
+"runtime": 116,
+"genres": [
+"Action",
+"Horror",
+"Science Fiction"
+],
+"release": "2013-06-19"
+},
+"tt5848272": {
+"tmdb": "404368",
+"poster": "/iVCrhBcpDaHGvv7CLYbK6PuXZo1.jpg",
+"budget": 175000000,
+"revenue": 529323962,
+"runtime": 112,
+"genres": [
+"Animation",
+"Comedy",
+"Adventure",
+"Science Fiction",
+"Family"
+],
+"release": "2018-11-20"
+},
+"tt4779682": {
+"tmdb": "345940",
+"poster": "/eyWICPcxOuTcDDDbTMOZawoOn8d.jpg",
+"budget": 150000000,
+"revenue": 530517320,
+"runtime": 113,
+"genres": [
+"Action",
+"Science Fiction",
+"Horror"
+],
+"release": "2018-08-08"
+},
+"tt0831387": {
+"tmdb": "124905",
+"poster": "/tphkjmQq8WebuVwNXelmjLUXuPJ.jpg",
+"budget": 160000000,
+"revenue": 524978362,
+"runtime": 123,
+"genres": [
+"Action",
+"Drama",
+"Science Fiction"
+],
+"release": "2014-05-14"
+},
+"tt5013056": {
+"tmdb": "374720",
+"poster": "/b4Oe15CGLL61Ped0RAS9JpqdmCt.jpg",
+"budget": 150000000,
+"revenue": 549136737,
+"runtime": 107,
+"genres": [
+"War",
+"Action",
+"History"
+],
+"release": "2017-07-19"
+},
+"tt3874544": {
+"tmdb": "295693",
+"poster": "/9MsQJKe4cUAGxc7R2NGaFQLqOPc.jpg",
+"budget": 125000000,
+"revenue": 527965936,
+"runtime": 97,
+"genres": [
+"Animation",
+"Comedy",
+"Family"
+],
+"release": "2017-03-23"
+},
+"tt5220122": {
+"tmdb": "400155",
+"poster": "/lzE5BwGQea1nek7TPXUuC5AZ6rq.jpg",
+"budget": 80000000,
+"revenue": 528600000,
+"runtime": 97,
+"genres": [
+"Animation",
+"Comedy",
+"Family",
+"Fantasy"
+],
+"release": "2018-06-28"
+},
+"tt0462538": {
+"tmdb": "35",
+"poster": "/gzb6P78zeFTnv9eoFYnaJ2YrZ5q.jpg",
+"budget": 75000000,
+"revenue": 527068851,
+"runtime": 87,
+"genres": [
+"Animation",
+"Comedy",
+"Family"
+],
+"release": "2007-07-25"
+},
+"tt2386490": {
+"tmdb": "166428",
+"poster": "/xvx4Yhf0DVH8G4LzNISpMfFBDy2.jpg",
+"budget": 129000000,
+"revenue": 539987993,
+"runtime": 104,
+"genres": [
+"Animation",
+"Family",
+"Adventure"
+],
+"release": "2019-01-03"
+},
+"tt10676052": {
+"tmdb": "617126",
+"poster": "/nf5qaSEvyYSNeFH0YhSs5EsBLX9.jpg",
+"budget": 297600000,
+"revenue": 521858728,
+"runtime": 115,
+"genres": [
+"Science Fiction",
+"Adventure",
+"Action"
+],
+"release": "2025-07-23"
+},
+"tt2267968": {
+"tmdb": "140300",
+"poster": "/oajNi4Su39WAByHI6EONu8G8HYn.jpg",
+"budget": 145000000,
+"revenue": 521170825,
+"runtime": 95,
+"genres": [
+"Animation",
+"Action",
+"Adventure",
+"Comedy",
+"Family"
+],
+"release": "2016-01-23"
+},
+"tt0478970": {
+"tmdb": "102899",
+"poster": "/rQRnQfUl3kfp78nCWq8Ks04vnq1.jpg",
+"budget": 130000000,
+"revenue": 519311965,
+"runtime": 117,
+"genres": [
+"Science Fiction",
+"Adventure",
+"Action"
+],
+"release": "2015-07-14"
 }
 }

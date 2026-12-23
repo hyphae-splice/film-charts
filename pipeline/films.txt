@@ -196,6 +196,52 @@ Quantum of Solace|2008|591692078|169368427|230000000|Sony|Marc Forster|GBR
 Mission: Impossible – The Final Reckoning|2025|591353074|197413515|400000000|Paramount|Christopher McQuarrie|USA
 Men in Black|1997|587790539|250690539|90000000|Sony|Barry Sonnenfeld|USA
 The Hangover Part II|2011|586764305|254464305|80000000|Warner Bros.|Todd Phillips|USA
+# the numbers 201-250 (all-time worldwide chart, ranks 201-250, read 23 December 2026; five already in other blocks)
+I Am Legend|2007|585532684|256393010|150000000|Warner Bros.|Francis Lawrence|USA
+Iron Man|2008|584877827|318604126|186000000|Disney|Jon Favreau|USA
+Ready Player One|2018|583490172|137690172|175000000|Warner Bros.|Steven Spielberg|USA
+Tangled|2010|581940081|200821936|260000000|Disney|Nathan Greno & Byron Howard|USA
+Full River Red|2023|581641120|0|0|Asian studios|Zhang Yimou|CHN
+Mamma Mia!|2008|581335584|144540088|52000000|Universal|Phyllida Lloyd|GBR
+Night at the Museum|2006|579446407|250863268|110000000|20th Century|Shawn Levy|USA
+The Croods|2013|573068425|187168425|135000000|DreamWorks|Kirk DeMicco & Chris Sanders|USA
+Godzilla x Kong: The New Empire|2024|572505338|196805338|135000000|Warner Bros.|Adam Wingard|USA
+Kong: Skull Island|2017|570852812|168052812|185000000|Warner Bros.|Jordan Vogt-Roberts|USA
+Fifty Shades of Grey|2015|570794950|166167230|40000000|Universal|Sam Taylor-Johnson|USA
+The Little Mermaid|2023|569626289|298172056|250000000|Disney|Rob Marshall|USA
+Mission: Impossible – Dead Reckoning Part One|2023|565696302|172640980|291000000|Paramount|Christopher McQuarrie|USA
+The Smurfs|2011|563749323|142614158|110000000|Sony|Raja Gosnell|USA
+Monsters, Inc.|2001|560483536|290149425|115000000|Disney|Pete Docter|USA
+Cars 2|2011|560155383|191450875|200000000|Disney|John Lasseter|USA
+King Kong|2005|556906378|218080025|207000000|Universal|Peter Jackson|NZL
+Madagascar|2005|556559566|193595521|75000000|DreamWorks|Eric Darnell & Tom McGrath|USA
+Ted|2012|556016627|218665740|50000000|Universal|Seth MacFarlane|USA
+The Day After Tomorrow|2004|555840117|186740799|125000000|20th Century|Roland Emmerich|USA
+Puss in Boots|2011|554987477|149260504|130000000|DreamWorks|Chris Miller|USA
+Brave|2012|554606532|237282182|185000000|Disney|Mark Andrews & Brenda Chapman|USA
+Armageddon|1998|554600000|201578182|140000000|Disney|Michael Bay|USA
+Mission: Impossible 2|2000|549588516|215409889|125000000|Paramount|John Woo|USA
+Kung Fu Panda 4|2024|548046737|193590620|85000000|DreamWorks|Mike Mitchell|USA
+American Sniper|2014|547626372|350126372|58800000|Warner Bros.|Clint Eastwood|USA
+Despicable Me|2010|544707293|252756705|69000000|Universal|Pierre Coffin & Chris Renaud|USA
+Detective Chinatown 2|2018|544083984|1983984|0|Asian studios|Chen Sicheng|CHN
+X-Men: Apocalypse|2016|542537546|155442489|178000000|20th Century|Bryan Singer|USA
+Cinderella|2015|542351353|201151353|95000000|Disney|Kenneth Branagh|USA
+Sherlock Holmes: A Game of Shadows|2011|535663443|186848418|125000000|Warner Bros.|Guy Ritchie|USA
+The Revenant|2015|532938302|183637894|135000000|20th Century|Alejandro G. Iñárritu|USA
+WALL-E|2008|532508025|223808164|180000000|Disney|Andrew Stanton|USA
+World War Z|2013|531861650|202706711|190000000|Paramount|Marc Forster|USA
+Ralph Breaks the Internet|2018|529290830|201091711|175000000|Disney|Rich Moore & Phil Johnston|USA
+The Meg|2018|529243742|145443742|178000000|Warner Bros.|Jon Turteltaub|USA
+Godzilla|2014|529076069|200676069|160000000|Warner Bros.|Gareth Edwards|USA
+Dunkirk|2017|528068280|190068280|150000000|Warner Bros.|Christopher Nolan|GBR
+The Boss Baby|2017|527909949|175003033|125000000|DreamWorks|Tom McGrath|USA
+Hotel Transylvania 3: Summer Vacation|2018|527361714|167500092|80000000|Sony|Genndy Tartakovsky|USA
+The Simpsons Movie|2007|527071022|183135014|75000000|20th Century|David Silverman|USA
+How to Train Your Dragon: The Hidden World|2019|520979901|160799505|129000000|DreamWorks|Dean DeBlois|USA
+The Fantastic Four: First Steps|2025|520636922|274286610|200000000|Disney|Matt Shakman|USA
+Kung Fu Panda 3|2016|520189225|143528619|145000000|DreamWorks|Jennifer Yuh Nelson & Alessandro Carloni|USA
+Ant-Man|2015|518858449|180202163|130000000|Disney|Peyton Reed|USA
 # classics & home-video titles
 Gone with the Wind|1939|402382193|200852579|3900000|Other|Victor Fleming|USA
 Snow White and the Seven Dwarfs|1937|418000000|184925486|1490000|Disney|David Hand|USA

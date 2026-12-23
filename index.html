@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Most successful films of all time</title>
-<meta name="description" content="Interactive charts of the 280 most successful films ever made: box office adjusted for ticket prices, tickets sold, a world map, budgets and returns, genres, opening weekends, ratings, franchises and streaming.">
+<meta name="description" content="Interactive charts of the 325 most successful films ever made: box office adjusted for ticket prices, tickets sold, a world map, budgets and returns, genres, opening weekends, ratings, franchises and streaming.">
 <meta property="og:title" content="Film Gains: the most successful films of all time">
-<meta property="og:description" content="Rank 280 films by reported gross, ticket-price adjusted gross or tickets sold, and explore budgets, genres, ratings, franchises and more.">
+<meta property="og:description" content="Rank 325 films by reported gross, ticket-price adjusted gross or tickets sold, and explore budgets, genres, ratings, franchises and more.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hyphae-splice.github.io/film-charts/">
 <meta property="og:image" content="https://hyphae-splice.github.io/film-charts/docs/screenshot.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="An interactive website charting the 280 most successful films ever made. Rank films by ticket-price adjusted dollars, reported gross or tickets sold, scrub a year slider to watch the top 10 change, and see each film on the timeline as a pie of US and international takings. Filter by country on a world map, explore budget against revenue in a flat ROI matrix or 3D, genres by decade, opening weekends against final gross, tickets sold by country, franchises, studio and director profiles, ratings, home video and streaming, and a four-film comparison. Includes film search, a guided tour, keyboard shortcuts, embeddable charts and TMDB posters. Styled like a cinema marquee in velvet red and gold.">
+<meta name="claude:search" content="An interactive website charting the 325 most successful films ever made. Rank films by ticket-price adjusted dollars, reported gross or tickets sold, scrub a year slider to watch the top 10 change, and see each film on the timeline as a pie of US and international takings. Filter by country on a world map, explore budget against revenue in a flat ROI matrix or 3D, genres by decade, opening weekends against final gross, tickets sold by country, franchises, studio and director profiles, ratings, home video and streaming, and a four-film comparison. Includes film search, a guided tour, keyboard shortcuts, embeddable charts and TMDB posters. Styled like a cinema marquee in velvet red and gold.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -161,7 +161,7 @@ body.embed .top,body.embed footer,body.embed section:not(.embedded),body.embed .
 <header class="top">
 <nav aria-label="Sections"><div class="wrap">
 <b>Film Gains</b>
-<a href="#rankings">Rankings</a><a href="#world">By country</a><a href="#budget">Budget &amp; ROI</a><a href="#deep">Deep dives</a><a href="#genres">Genres</a><a href="#franchises">Franchises</a><a href="#profiles">Studios &amp; directors</a><a href="#video">Video &amp; streaming</a><a href="#compare">Compare</a><a href="#films">All films</a><a href="#method">Method</a>
+<a href="#rankings">Rankings</a><a href="#world">By country</a><a href="#budget">Budget &amp; ROI</a><a href="#flops">Flops</a><a href="#deep">Deep dives</a><a href="#genres">Genres</a><a href="#franchises">Franchises</a><a href="#profiles">Studios &amp; directors</a><a href="#video">Video &amp; streaming</a><a href="#compare">Compare</a><a href="#films">All films</a><a href="#method">Method</a>
 </div></nav>
 <div class="bar"><div class="wrap">
 <label><span class="lbl">Measure</span><select id="measure" aria-label="Measure used by every chart">
@@ -223,6 +223,17 @@ body.embed .top,body.embed footer,body.embed section:not(.embedded),body.embed .
 <div class="legend" id="budgetLegend"></div>
 <p class="note" id="budgetNote"></p>
 <details class="data" id="budgetData"></details>
+</div></section>
+
+<section id="flops"><div class="wrap">
+<div class="sh"><h2>The biggest flops</h2><button class="link share" data-share="flops" aria-haspopup="menu" aria-expanded="false">Share</button></div>
+<p class="lede">The films that lost the most money. Studios don’t publish losses, so these are reporters’ estimates from budget, marketing and the studio’s share of ticket sales, often given as a range. They sit apart from the rankings above, which only cover the most successful films.</p>
+<div class="controls"><span class="seg" data-ctl="fln"><button aria-pressed="true" data-v="20">Top 20</button><button aria-pressed="false" data-v="40">Top 40</button></span></div>
+<div id="flopChart" class="chart"></div>
+<div class="legend" id="flopLegend"></div>
+<p class="note" id="flopNote"></p>
+<p class="note">Source: <a href="https://en.wikipedia.org/wiki/List_of_biggest_box-office_bombs">Wikipedia’s list of biggest box-office bombs</a>, which cites an outlet (usually Deadline, Variety or The Hollywood Reporter) for every estimate. Click a film for its card.</p>
+<details class="data" id="flopData"></details>
 </div></section>
 
 <section id="deep"><div class="wrap">
