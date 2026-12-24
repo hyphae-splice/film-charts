@@ -264,7 +264,7 @@ Paranormal Activity|2009|194183034|107918810|15000|Paramount|Oren Peli|USA
 John Carter|2012|284100000|73058679|263700000|Disney|Andrew Stanton|USA
 The Marvels|2023|206136825|84500223|307300000|Disney|Nia DaCosta|USA
 Bambi|1942|267997843|102247150|1700000|Disney|David Hand|USA
-Peter Pan|1953|87404651|87404651|4000000|Disney|Hamilton Luske, Clyde Geronimi & Wilfred Jackson|USA
+Peter Pan|1953|145000000|87404651|4000000|Disney|Hamilton Luske, Clyde Geronimi & Wilfred Jackson|USA
 Lady and the Tramp|1955|187000000|93602326|4000000|Disney|Clyde Geronimi, Wilfred Jackson & Hamilton Luske|USA
 The Ten Commandments|1956|142100000|89000000|13270000|Paramount|Cecil B. DeMille|USA
 Ben-Hur|1959|146900000|74422622|15200000|Other|William Wyler|USA

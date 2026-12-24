@@ -520,7 +520,7 @@ function openFilm(f){
   ${f.sm?`<p class="note"><b>US streaming (Nielsen):</b> ${f.sm.map(s=>`${(s[1]/1e9).toFixed(1)} billion minutes in ${s[0]}`).join(' · ')}.</p>`:''}
   ${bnote.length?`<p class="note"><b>Budget estimates differ:</b> ${money(f.b)} used here; ${bnote.join(', ')}.</p>`:''}
   ${f.bn?`<p class="note"><b>Budget:</b> ${esc(f.bn)}.</p>`:''}
-  ${f.tr.length>1?`<p class="note"><b>Earned by year:</b> ${f.tr.map(t=>t[0]+' '+money(t[1])).join(' · ')}. ${f.trm?`US and Canada from The Numbers’ daily and weekly figures${f.trm===2?' and reported re-release totals':''}; the international part is estimated.`:'Estimated.'}</p>`:''}
+  ${f.tr.length>1?`<p class="note"><b>Earned by year:</b> ${f.tr.map(t=>t[0]+' '+money(t[1])).join(' · ')}. ${f.trm?`US and Canada from The Numbers’ daily and weekly figures${f.trm===2?' and reported re-release totals':''}; the international part ${f.tro?'follows the yearly split of European admissions (LUMIERE)':'is estimated'}.`:'Estimated.'}</p>`:''}
   <p class="note">${f.wn?esc(f.wn)+'. ':''}Grosses: ${f.su?`<a href="${esc(f.su)}" target="_blank" rel="noopener">${esc(srcName)}</a>`:esc(srcName)}.</p>
   <div class="scores">${sc(f.rt,'Rotten Tomatoes critics',true)}${sc(f.mc,'Metacritic',false)}${sc(f.ir!=null?f.ir.toFixed(1):null,'IMDb users'+(f.iv?', '+(f.iv/1e3).toFixed(0)+'K votes':''),false,10)}</div>
   <div class="links">${L.map((l,i)=>`<a ${i>1?'class="alt"':''} href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('')}</div>

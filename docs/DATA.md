@@ -29,6 +29,7 @@ Money is in US dollars. `country` is an ISO-3 code for the main producing countr
 - `pipeline/data2/grosses.csv`: for the 84 films outside The Numbers' chart, the gross used, the low and high of the credible figures, the source and a note. It overrides `films.txt`.
 - `pipeline/data2/budgets.csv`: reviewed budgets, with the range and the reason. It overrides `films.txt`.
 - `pipeline/data2/earned.csv`: US and Canada takings by calendar year.
+- `pipeline/data2/overseas.csv`: share of each film's European admissions by calendar year, worked out from the [LUMIERE database](https://lumiere.obs.coe.int/) (© European Audiovisual Observatory). Only the shares are kept, not its admissions tables. `markets` is the number of countries counted.
 - `pipeline/data2/match_warnings.json`: films whose title and year also fit a more popular IMDb entry (empty when all is well).
 - `pipeline/data2/basics_subset.tsv`: runtime, genres, type, title and year for the films' IMDb ids, cut from IMDb's `title.basics` dump.
 - `pipeline/data2/tmdb.json`: per IMDb id, TMDB's poster path, budget, revenue, runtime, genres and release date.
@@ -65,6 +66,7 @@ An array of film objects. Fields that would be null are left out.
 | `tr` | array | Tranches: `[year, nominal, ticket-price adjusted, US tickets]` (see METHOD.md) |
 | `trk` | 1 | Present when tranches include an estimated re-release split |
 | `trm` | 1 or 2 | The US and Canada part comes from The Numbers' figures by year (2: with gaps filled from reported re-release totals) |
+| `tro` | 1 | Present when the international split by year follows European admissions |
 | `wr`, `wn` | array, string | Range `[low, high]` of published worldwide grosses, and a note on it |
 | `br`, `bn` | array, string | Range `[low, high]` of published budgets, and why this one is used |
 | `imdb`, `tmdb`, `rtid` | string | External ids |

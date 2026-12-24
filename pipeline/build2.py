@@ -128,15 +128,20 @@ HOW={}  # 1: The Numbers' daily and weekly figures; 2: those plus reported re-re
 for x in csv.DictReader(open('data2/earned.csv',encoding='utf-8')):
   HOW[x['title']+'|'+x['year']]=1 if x['source'].startswith('The Numbers, daily') else 2 if x['source'].startswith('The Numbers') else 0
   EARNED.setdefault(x['title']+'|'+x['year'],{})[int(x['earned'])]=int(x['domestic'])
+# Share of European cinema tickets sold in each year (European Audiovisual Observatory, LUMIERE)
+OVER={}
+for x in csv.DictReader(open('data2/overseas.csv',encoding='utf-8')): OVER.setdefault(x['title']+'|'+x['year'],{})[int(x['earned'])]=float(x['share'])
 def split(r):
   '''[[year, worldwide, domestic], ...] for one film.
   Domestic: The Numbers' figures by year where it has them, otherwise in proportion to worldwide.
-  International: re-releases in TR keep their own figure. The rest has no public yearly record, so it
-  follows the domestic split of the original run (the release year and the year after).'''
-  k=r['t']+'|'+str(r['y']);spec=TR.get(k,{});E=EARNED.get(k)
+  International: re-releases in TR keep their own figure. The rest follows
+  the yearly split of European admissions where LUMIERE has it, and otherwise the domestic split of the
+  original run (the release year and the year after).'''
+  k=r['t']+'|'+str(r['y']);spec=TR.get(k,{});E=EARNED.get(k);O=OVER.get(k)
   t={y:a*1e6 for y,a in spec.get('t',[])}
   if 'fix' in spec:
     orig=spec['fix']*1e6;sc=(r['ww']-orig)/sum(t.values());t={y:a*sc for y,a in t.items()}
+  if O and not E: E={r['y']:r['dom']-sum(a*r['dom']/r['ww'] for a in t.values())}
   if not E:
     share=r['dom']/r['ww'];t[r['y']]=r['ww']-sum(t.values())
     return [[y,a,a*share] for y,a in sorted(t.items())]
@@ -147,6 +152,7 @@ def split(r):
   intl={y:max(0,a-dom.get(y,0)) for y,a in t.items()}
   rest=r['ww']-r['dom']-sum(intl.values())
   run={y:dom[y] for y in dom if y<=r['y']+1 and y not in t}
+  if O: run={y:s for y,s in O.items() if y not in t}
   if sum(run.values())<=0: run={r['y']:1}  # opened in the US later than elsewhere
   for y,d in run.items(): intl[y]=intl.get(y,0)+rest*d/sum(run.values())
   return [[y,dom.get(y,0)+intl.get(y,0),dom.get(y,0)] for y in sorted({*dom,*intl})]
@@ -157,6 +163,7 @@ for r in rows:
   if k in TR: r['trk']=1
   if k in EARNED: r['trm']=HOW[k]
   if r.get('trm')==0: del r['trm']
+  if k in OVER: r['tro']=1
 # ---------- ticket prices (average US price by year)
 TIX={1933:.23,1937:.23,1940:.24,1943:.27,1946:.33,1948:.36,1954:.45,1958:.68,1963:.85,1967:1.20,1971:1.65,1974:1.87,1975:2.05,1976:2.13,1977:2.23,1978:2.34,1979:2.51,1980:2.69,1981:2.78,1982:2.94,1983:3.15,1984:3.36,1985:3.55,1986:3.71,1987:3.91,1988:4.11,1989:3.97,1990:4.23,1991:4.21,1992:4.15,1993:4.14,1994:4.18,1995:4.35,1996:4.42,1997:4.59,1998:4.69,1999:5.08,2000:5.39,2001:5.66,2002:5.81,2003:6.03,2004:6.21,2005:6.41,2006:6.55,2007:6.88,2008:7.18,2009:7.50,2010:7.89,2011:7.93,2012:7.96,2013:8.13,2014:8.17,2015:8.43,2016:8.65,2017:8.97,2018:9.11,2019:9.16,2020:9.18,2021:10.17,2022:10.53,2023:10.94,2024:11.31,2025:11.31,2026:11.31}
 ks=sorted(TIX)
