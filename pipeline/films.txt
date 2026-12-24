@@ -15,15 +15,15 @@ Jurassic World|2015|1671063641|653406625|215000000|Universal|Colin Trevorrow|USA
 The Lion King|2019|1661454403|543638043|260000000|Disney|Jon Favreau|USA
 The Avengers|2012|1515100211|623357910|225000000|Disney|Joss Whedon|USA
 Furious 7|2015|1510065395|353007020|190000000|Universal|James Wan|USA
-Avatar: Fire and Ash|2025|1490386712|404340010|250000000|20th Century|James Cameron|USA
+Avatar: Fire and Ash|2025|1490386712|404340010|400000000|20th Century|James Cameron|USA
 Top Gun: Maverick|2022|1452163362|718732821|170000000|Paramount|Joseph Kosinski|USA
 Frozen II|2019|1451653316|477373578|150000000|Disney|Chris Buck & Jennifer Lee|USA
 Barbie|2023|1447685476|636785476|145000000|Warner Bros.|Greta Gerwig|USA
 Avengers: Age of Ultron|2015|1395316979|459005868|365000000|Disney|Joss Whedon|USA
 The Super Mario Bros. Movie|2023|1367410038|574934330|100000000|Universal|Aaron Horvath & Michael Jelenic|USA
-Deadpool & Wolverine|2024|1338073645|636745858|200000000|Disney|Shawn Levy|USA
+Deadpool & Wolverine|2024|1338073645|636745858|446100000|Disney|Shawn Levy|USA
 Black Panther|2018|1334157082|700059566|200000000|Disney|Ryan Coogler|USA
-Star Wars: The Last Jedi|2017|1322581071|620181382|262000000|Disney|Rian Johnson|USA
+Star Wars: The Last Jedi|2017|1322581071|620181382|343200000|Disney|Rian Johnson|USA
 Jurassic World: Fallen Kingdom|2018|1312314775|417719760|170000000|Universal|J. A. Bayona|USA
 Harry Potter and the Deathly Hallows – Part 2|2011|1311849335|382525468|125000000|Warner Bros.|David Yates|GBR
 Frozen|2013|1269253418|400953009|150000000|Disney|Chris Buck & Jennifer Lee|USA
@@ -33,7 +33,7 @@ Iron Man 3|2013|1214630956|408992272|200000000|Disney|Shane Black|USA
 The Fate of the Furious|2017|1197690321|225764765|250000000|Universal|F. Gary Gray|USA
 Minions|2015|1157271759|336045770|74000000|Universal|Pierre Coffin & Kyle Balda|USA
 Captain America: Civil War|2016|1151899586|408084349|250000000|Disney|Anthony & Joe Russo|USA
-Toy Story 5|2026|1149682008|480294461|200000000|Disney|Andrew Stanton|USA
+Toy Story 5|2026|1149682008|480294461|250000000|Disney|Andrew Stanton|USA
 Aquaman|2018|1148861807|335061807|160000000|Warner Bros.|James Wan|USA
 Spider-Man: Far From Home|2019|1137144726|391362492|160000000|Sony|Jon Watts|USA
 Captain Marvel|2019|1129576094|426829839|175000000|Disney|Anna Boden & Ryan Fleck|USA
@@ -44,12 +44,12 @@ Transformers: Age of Extinction|2014|1104054072|245439076|210000000|Paramount|Mi
 The Dark Knight Rises|2012|1082228107|448139099|230000000|Warner Bros.|Christopher Nolan|USA
 Joker|2019|1078751311|335451311|55000000|Warner Bros.|Todd Phillips|USA
 Toy Story 4|2019|1071177215|434038008|200000000|Disney|Josh Cooley|USA
-Star Wars: The Rise of Skywalker|2019|1069951814|515202542|275000000|Disney|J. J. Abrams|USA
+Star Wars: The Rise of Skywalker|2019|1069951814|515202542|490200000|Disney|J. J. Abrams|USA
 Toy Story 3|2010|1068879522|415004880|200000000|Disney|Lee Unkrich|USA
 Pirates of the Caribbean: Dead Man's Chest|2006|1064479311|423315812|225000000|Disney|Gore Verbinski|USA
 Moana 2|2024|1059242164|460405297|150000000|Disney|David G. Derrick Jr.|USA
 Jurassic Park|1993|1058454230|415404543|63000000|Universal|Steven Spielberg|USA
-Rogue One: A Star Wars Story|2016|1055083596|533539991|280200000|Disney|Gareth Edwards|USA
+Rogue One: A Star Wars Story|2016|1055083596|533539991|232400000|Disney|Gareth Edwards|USA
 Star Wars: Episode I – The Phantom Menace|1999|1046513456|487574671|115000000|20th Century|George Lucas|USA
 Pirates of the Caribbean: On Stranger Tides|2011|1045713802|241071802|379000000|Disney|Rob Marshall|USA
 Aladdin|2019|1042126107|355559216|183000000|Disney|Guy Ritchie|USA
@@ -62,18 +62,18 @@ Zootopia|2016|1018474875|341268248|150000000|Disney|Byron Howard & Rich Moore|US
 The Hobbit: An Unexpected Journey|2012|1014938545|303003568|200000000|Warner Bros.|Peter Jackson|NZL
 The Super Mario Galaxy Movie|2026|1013300835|429814610|110000000|Universal|Aaron Horvath & Michael Jelenic|USA
 The Dark Knight|2008|1010082145|536625724|185000000|Warner Bros.|Christopher Nolan|USA
-Jurassic World Dominion|2022|1004004592|376851080|185000000|Universal|Colin Trevorrow|USA
+Jurassic World Dominion|2022|1004004592|376851080|548600000|Universal|Colin Trevorrow|USA
 The Lion King|1994|988389726|423981226|45000000|Disney|Roger Allers & Rob Minkoff|USA
 Despicable Me 4|2024|986718942|361004205|100000000|Universal|Chris Renaud|USA
 Oppenheimer|2023|986191991|330078895|100000000|Universal|Christopher Nolan|USA
-Avengers: Doomsday|2026|977551677|365317242|400000000|Disney|Anthony & Joe Russo|USA
+Avengers: Doomsday|2026|1171440792|456140792|400000000|Disney|Anthony & Joe Russo|USA
 Despicable Me 2|2013|975216835|368065385|76000000|Universal|Pierre Coffin & Chris Renaud|USA
 Harry Potter and the Philosopher's Stone|2001|966637830|321934230|125000000|Warner Bros.|Chris Columbus|GBR
 Jumanji: Welcome to the Jungle|2017|961632807|404508916|90000000|Sony|Jake Kasdan|USA
 A Minecraft Movie|2025|960387780|424087780|150000000|Warner Bros.|Jared Hess|USA
 Pirates of the Caribbean: At World's End|2007|959681215|309420425|300000000|Disney|Gore Verbinski|USA
 The Hobbit: The Desolation of Smaug|2013|959358436|258241522|250000000|Warner Bros.|Peter Jackson|NZL
-Doctor Strange in the Multiverse of Madness|2022|955775804|411331607|200000000|Disney|Sam Raimi|USA
+Doctor Strange in the Multiverse of Madness|2022|955775804|411331607|350600000|Disney|Sam Raimi|USA
 The Jungle Book|2016|950697998|364001123|175000000|Disney|Jon Favreau|USA
 Harry Potter and the Deathly Hallows – Part 1|2010|943476160|297414693|125000000|Warner Bros.|David Yates|GBR
 Minions: The Rise of Gru|2022|941962518|370549695|85000000|Universal|Kyle Balda|USA
@@ -106,11 +106,11 @@ Wonder Woman|2017|822963408|412563408|150000000|Warner Bros.|Patty Jenkins|USA
 Independence Day|1996|817400878|306169255|75000000|20th Century|Roland Emmerich|USA
 Fantastic Beasts and Where to Find Them|2016|816037575|234037575|180000000|Warner Bros.|David Yates|GBR
 Shrek the Third|2007|807330936|322719944|160000000|DreamWorks|Chris Miller|USA
-E.T. the Extra-Terrestrial|1982|797307407|439454989|10500000|Universal|Steven Spielberg|USA
+E.T. the Extra-Terrestrial|1982|797654162|439801744|10500000|Universal|Steven Spielberg|USA
 Spider-Man 2|2004|797001599|375828527|200000000|Sony|Sam Raimi|USA
-Coco|2017|796397165|210460015|175000000|Disney|Lee Unkrich|USA
+Coco|2017|796135836|210460015|175000000|Disney|Lee Unkrich|USA
 Pirates of the Caribbean: Dead Men Tell No Tales|2017|794861794|172558876|230000000|Disney|Joachim Rønning & Espen Sandberg|USA
-Jumanji: The Next Level|2019|792472668|316831246|125000000|Sony|Jake Kasdan|USA
+Jumanji: The Next Level|2019|803283383|316831246|125000000|Sony|Jake Kasdan|USA
 Fast & Furious 6|2013|789300444|238679850|160000000|Universal|Justin Lin|USA
 Indiana Jones and the Kingdom of the Crystal Skull|2008|786635413|317101119|185000000|Paramount|Steven Spielberg|USA
 Mission: Impossible – Fallout|2018|786626183|220159104|178000000|Paramount|Christopher McQuarrie|USA
@@ -119,7 +119,7 @@ Harry Potter and the Prisoner of Azkaban|2004|784234714|250853809|130000000|Warn
 Deadpool|2016|781947691|363070709|58000000|20th Century|Tim Miller|USA
 Star Wars|1977|775398007|460998007|11000000|20th Century|George Lucas|USA
 The Batman|2022|772512903|369612903|185000000|Warner Bros.|Matt Reeves|USA
-Guardians of the Galaxy|2014|770882395|333714112|170000000|Disney|James Gunn|USA
+Guardians of the Galaxy|2014|770882395|333714112|195900000|Disney|James Gunn|USA
 The Da Vinci Code|2006|767820459|217536138|125000000|Sony|Ron Howard|USA
 The Hunger Games: Mockingjay – Part 1|2014|766575131|337135885|125000000|Lionsgate|Francis Lawrence|USA
 Thor: Love and Thunder|2022|760928081|343256830|250000000|Disney|Taika Waititi|USA
@@ -129,19 +129,19 @@ The Amazing Spider-Man|2012|758576824|262717220|220000000|Sony|Marc Webb|USA
 Maleficent|2014|758536735|241407328|180000000|Disney|Robert Stromberg|USA
 2012|2009|757677748|166112167|200000000|Sony|Roland Emmerich|USA
 Shrek Forever After|2010|756244673|238736787|165000000|DreamWorks|Mike Mitchell|USA
-Wicked|2024|755543504|473231120|150000000|Universal|Jon M. Chu|USA
+Wicked|2024|758729195|474983975|150000000|Universal|Jon M. Chu|USA
 Suicide Squad|2016|749200054|325100054|175000000|Warner Bros.|David Ayer|USA
 X-Men: Days of Future Past|2014|747862775|233921534|200000000|20th Century|Bryan Singer|USA
 Madagascar 3: Europe's Most Wanted|2012|746921271|216391482|145000000|DreamWorks|Eric Darnell, Tom McGrath & Conrad Vernon|USA
 Monsters University|2013|743455810|268488329|200000000|Disney|Dan Scanlon|USA
 The Matrix Reloaded|2003|738576929|281553689|150000000|Warner Bros.|The Wachowskis|USA
 Up|2009|731463377|293004164|175000000|Disney|Pete Docter|USA
-Mufasa: The Lion King|2024|722618595|254567693|200000000|Disney|Barry Jenkins|USA
+Mufasa: The Lion King|2024|722631756|254567693|200000000|Disney|Barry Jenkins|USA
 The Chronicles of Narnia: The Lion, the Witch and the Wardrobe|2005|720539572|291710957|180000000|Disney|Andrew Adamson|USA
 F9|2021|719360068|173005945|200000000|Universal|Justin Lin|USA
 Dune: Part Two|2024|715206195|282709065|190000000|Warner Bros.|Denis Villeneuve|USA
 Captain America: The Winter Soldier|2014|714401889|259746958|170000000|Disney|Anthony & Joe Russo|USA
-Fast X|2023|714375114|146126015|340000000|Universal|Louis Leterrier|USA
+Fast X|2023|714375114|146126015|378800000|Universal|Louis Leterrier|USA
 Dawn of the Planet of the Apes|2014|710644566|208545589|170000000|20th Century|Matt Reeves|USA
 The Amazing Spider-Man 2|2014|709672746|203530343|200000000|Sony|Marc Webb|USA
 Transformers|2007|708272592|319246193|151000000|Paramount|Michael Bay|USA
@@ -153,7 +153,7 @@ Mission: Impossible – Rogue Nation|2015|688858992|195042377|150000000|Paramoun
 The Twilight Saga: New Moon|2009|688147362|297214449|50000000|Lionsgate|Chris Weitz|USA
 Gravity|2013|684657731|274092705|110000000|Warner Bros.|Alfonso Cuarón|USA
 Moana|2016|684357500|248757044|150000000|Disney|Ron Clements & John Musker|USA
-The Twilight Saga: Breaking Dawn – Part 1|2011|682171944|281287133|127500000|Lionsgate|Bill Condon|USA
+The Twilight Saga: Breaking Dawn – Part 1|2011|682400983|281791883|127500000|Lionsgate|Bill Condon|USA
 Forrest Gump|1994|679835137|330151138|55000000|Paramount|Robert Zemeckis|USA
 The Hunger Games|2012|677923379|408010692|80000000|Lionsgate|Gary Ross|USA
 Doctor Strange|2016|676343174|232641920|165000000|Disney|Scott Derrickson|USA
@@ -168,9 +168,9 @@ Men in Black 3|2012|654213485|179020854|215000000|Sony|Barry Sonnenfeld|USA
 The Martian|2015|653609107|228433663|108000000|20th Century|Ridley Scott|USA
 Ice Age: The Meltdown|2006|651899282|195330621|80000000|20th Century|Carlos Saldanha|USA
 Big Hero 6|2014|646584368|222527828|165000000|Disney|Don Hall & Chris Williams|USA
-The Hunger Games: Mockingjay – Part 2|2015|646125287|281723902|160000000|Lionsgate|Francis Lawrence|USA
+The Hunger Games: Mockingjay – Part 2|2015|650534509|281723902|160000000|Lionsgate|Francis Lawrence|USA
 Thor: The Dark World|2013|644602516|206362140|170000000|Disney|Alan Taylor|USA
-Interstellar|2014|641353366|203225563|165000000|Paramount|Christopher Nolan|USA
+Interstellar|2014|642481084|204479973|165000000|Paramount|Christopher Nolan|USA
 How to Train Your Dragon|2025|635795623|262958100|150000000|Universal|Dean DeBlois|USA
 Wonka|2023|634681815|218581815|125000000|Warner Bros.|Paul King|USA
 Kung Fu Panda|2008|632203486|215727546|130000000|DreamWorks|Mark Osborne & John Stevenson|USA
@@ -198,10 +198,10 @@ Men in Black|1997|587790539|250690539|90000000|Sony|Barry Sonnenfeld|USA
 The Hangover Part II|2011|586764305|254464305|80000000|Warner Bros.|Todd Phillips|USA
 # the numbers 201-250 (all-time worldwide chart, ranks 201-250, read 23 December 2026; five already in other blocks)
 I Am Legend|2007|585532684|256393010|150000000|Warner Bros.|Francis Lawrence|USA
-Iron Man|2008|584877827|318604126|186000000|Disney|Jon Favreau|USA
+Iron Man|2008|584877827|318604126|150000000|Disney|Jon Favreau|USA
 Ready Player One|2018|583490172|137690172|175000000|Warner Bros.|Steven Spielberg|USA
 Tangled|2010|581940081|200821936|260000000|Disney|Nathan Greno & Byron Howard|USA
-Full River Red|2023|581641120|0|0|Asian studios|Zhang Yimou|CHN
+Full River Red|2023|581641120|0|72700000|Asian studios|Zhang Yimou|CHN
 Mamma Mia!|2008|581335584|144540088|52000000|Universal|Phyllida Lloyd|GBR
 Night at the Museum|2006|579446407|250863268|110000000|20th Century|Shawn Levy|USA
 The Croods|2013|573068425|187168425|135000000|DreamWorks|Kirk DeMicco & Chris Sanders|USA
@@ -209,7 +209,7 @@ Godzilla x Kong: The New Empire|2024|572505338|196805338|135000000|Warner Bros.|
 Kong: Skull Island|2017|570852812|168052812|185000000|Warner Bros.|Jordan Vogt-Roberts|USA
 Fifty Shades of Grey|2015|570794950|166167230|40000000|Universal|Sam Taylor-Johnson|USA
 The Little Mermaid|2023|569626289|298172056|250000000|Disney|Rob Marshall|USA
-Mission: Impossible – Dead Reckoning Part One|2023|565696302|172640980|291000000|Paramount|Christopher McQuarrie|USA
+Mission: Impossible – Dead Reckoning Part One|2023|565696302|172640980|220000000|Paramount|Christopher McQuarrie|USA
 The Smurfs|2011|563749323|142614158|110000000|Sony|Raja Gosnell|USA
 Monsters, Inc.|2001|560483536|290149425|115000000|Disney|Pete Docter|USA
 Cars 2|2011|560155383|191450875|200000000|Disney|John Lasseter|USA
@@ -224,11 +224,11 @@ Mission: Impossible 2|2000|549588516|215409889|125000000|Paramount|John Woo|USA
 Kung Fu Panda 4|2024|548046737|193590620|85000000|DreamWorks|Mike Mitchell|USA
 American Sniper|2014|547626372|350126372|58800000|Warner Bros.|Clint Eastwood|USA
 Despicable Me|2010|544707293|252756705|69000000|Universal|Pierre Coffin & Chris Renaud|USA
-Detective Chinatown 2|2018|544083984|1983984|0|Asian studios|Chen Sicheng|CHN
+Detective Chinatown 2|2018|544083984|1983984|63000000|Asian studios|Chen Sicheng|CHN
 X-Men: Apocalypse|2016|542537546|155442489|178000000|20th Century|Bryan Singer|USA
 Cinderella|2015|542351353|201151353|95000000|Disney|Kenneth Branagh|USA
 Sherlock Holmes: A Game of Shadows|2011|535663443|186848418|125000000|Warner Bros.|Guy Ritchie|USA
-The Revenant|2015|532938302|183637894|135000000|20th Century|Alejandro G. Iñárritu|USA
+The Revenant|2015|533357197|184056789|135000000|20th Century|Alejandro G. Iñárritu|USA
 WALL-E|2008|532508025|223808164|180000000|Disney|Andrew Stanton|USA
 World War Z|2013|531861650|202706711|190000000|Paramount|Marc Forster|USA
 Ralph Breaks the Internet|2018|529290830|201091711|175000000|Disney|Rich Moore & Phil Johnston|USA
@@ -239,69 +239,69 @@ The Boss Baby|2017|527909949|175003033|125000000|DreamWorks|Tom McGrath|USA
 Hotel Transylvania 3: Summer Vacation|2018|527361714|167500092|80000000|Sony|Genndy Tartakovsky|USA
 The Simpsons Movie|2007|527071022|183135014|75000000|20th Century|David Silverman|USA
 How to Train Your Dragon: The Hidden World|2019|520979901|160799505|129000000|DreamWorks|Dean DeBlois|USA
-The Fantastic Four: First Steps|2025|520636922|274286610|200000000|Disney|Matt Shakman|USA
+The Fantastic Four: First Steps|2025|520636922|274286610|297600000|Disney|Matt Shakman|USA
 Kung Fu Panda 3|2016|520189225|143528619|145000000|DreamWorks|Jennifer Yuh Nelson & Alessandro Carloni|USA
 Ant-Man|2015|518858449|180202163|130000000|Disney|Peyton Reed|USA
 # classics & home-video titles
-Gone with the Wind|1939|402382193|200852579|3900000|Other|Victor Fleming|USA
+Gone with the Wind|1939|390516513|198680470|3900000|Other|Victor Fleming|USA
 Snow White and the Seven Dwarfs|1937|418000000|184925486|1490000|Disney|David Hand|USA
-Cinderella|1950|263591415|93141149|2900000|Disney|Clyde Geronimi, Hamilton Luske & Wilfred Jackson|USA
-One Hundred and One Dalmatians|1961|215880014|144880014|4000000|Disney|Clyde Geronimi, Hamilton Luske & Wolfgang Reitherman|USA
-The Sound of Music|1965|286214286|158671368|8200000|20th Century|Robert Wise|USA
-The Exorcist|1973|441306145|232906145|12000000|Warner Bros.|William Friedkin|USA
-Jaws|1975|476512065|265859065|9000000|Universal|Steven Spielberg|USA
+Cinderella|1950|271732564|93141149|2200000|Disney|Clyde Geronimi, Hamilton Luske & Wilfred Jackson|USA
+One Hundred and One Dalmatians|1961|303000000|144880014|4000000|Disney|Clyde Geronimi, Hamilton Luske & Wolfgang Reitherman|USA
+The Sound of Music|1965|287814441|164815523|8200000|20th Century|Robert Wise|USA
+The Exorcist|1973|428887784|231020723|12000000|Warner Bros.|William Friedkin|USA
+Jaws|1975|497900923|287216780|9000000|Universal|Steven Spielberg|USA
 Rocky|1976|225000000|117235147|1000000|Other|John G. Avildsen|USA
 The Little Mermaid|1989|235000000|111543479|40000000|Disney|Ron Clements & John Musker|USA
-Beauty and the Beast|1991|440127641|218967620|25000000|Disney|Gary Trousdale & Kirk Wise|USA
+Beauty and the Beast|1991|438656843|206333165|25000000|Disney|Gary Trousdale & Kirk Wise|USA
 Aladdin|1992|504050219|217350219|28000000|Disney|Ron Clements & John Musker|USA
-Toy Story|1995|394436586|191796233|30000000|Disney|John Lasseter|USA
+Toy Story|1995|375455048|199244616|30000000|Disney|John Lasseter|USA
 The Blair Witch Project|1999|248639099|140539099|60000|Lionsgate|Daniel Myrick & Eduardo Sánchez|USA
-How the Grinch Stole Christmas|2000|345842198|260044825|123000000|Universal|Ron Howard|USA
-Shrek|2001|487853320|267665011|60000000|DreamWorks|Andrew Adamson & Vicky Jenson|USA
-My Big Fat Greek Wedding|2002|368744044|241438208|5000000|Other|Joel Zwick|USA
-Cars|2006|461983149|244082982|120000000|Disney|John Lasseter|USA
-Paranormal Activity|2009|193355800|107918810|15000|Paramount|Oren Peli|USA
-John Carter|2012|282778100|73058679|263700000|Disney|Andrew Stanton|USA
-The Marvels|2023|206136825|84500223|270000000|Disney|Nia DaCosta|USA
+How the Grinch Stole Christmas|2000|350585872|265489295|123000000|Universal|Ron Howard|USA
+Shrek|2001|494327743|270169960|60000000|DreamWorks|Andrew Adamson & Vicky Jenson|USA
+My Big Fat Greek Wedding|2002|374890034|241438208|5000000|Other|Joel Zwick|USA
+Cars|2006|485536275|255159210|120000000|Disney|John Lasseter|USA
+Paranormal Activity|2009|194183034|107918810|15000|Paramount|Oren Peli|USA
+John Carter|2012|284100000|73058679|263700000|Disney|Andrew Stanton|USA
+The Marvels|2023|206136825|84500223|307300000|Disney|Nia DaCosta|USA
 Bambi|1942|267997843|102247150|1700000|Disney|David Hand|USA
-Peter Pan|1953|145000000|87404651|4000000|Disney|Hamilton Luske, Clyde Geronimi & Wilfred Jackson|USA
+Peter Pan|1953|87404651|87404651|4000000|Disney|Hamilton Luske, Clyde Geronimi & Wilfred Jackson|USA
 Lady and the Tramp|1955|187000000|93602326|4000000|Disney|Clyde Geronimi, Wilfred Jackson & Hamilton Luske|USA
-The Ten Commandments|1956|90066230|65500000|13270000|Paramount|Cecil B. DeMille|USA
+The Ten Commandments|1956|142100000|89000000|13270000|Paramount|Cecil B. DeMille|USA
 Ben-Hur|1959|146900000|74422622|15200000|Other|William Wyler|USA
 Goldfinger|1964|124900000|51081062|3000000|Other|Guy Hamilton|GBR
 The Jungle Book|1967|378000000|141843612|4000000|Disney|Wolfgang Reitherman|USA
-The Godfather|1972|250341816|136381073|6500000|Paramount|Francis Ford Coppola|USA
-Grease|1978|396271103|190071103|6000000|Paramount|Randal Kleiser|USA
-The Empire Strikes Back|1980|550016086|292753960|23000000|20th Century|Irvin Kershner|USA
+The Godfather|1972|270007394|136479994|6500000|Paramount|Francis Ford Coppola|USA
+Grease|1978|394278547|188620000|6000000|Paramount|Randal Kleiser|USA
+The Empire Strikes Back|1980|550016086|292753960|30500000|20th Century|Irvin Kershner|USA
 Raiders of the Lost Ark|1981|389925971|248159971|20000000|Paramount|Steven Spielberg|USA
-Return of the Jedi|1983|482466382|309306177|32500000|20th Century|Richard Marquand|USA
-Ghostbusters|1984|295212467|242212467|30000000|Sony|Ivan Reitman|USA
-Back to the Future|1985|381109762|210609762|19000000|Universal|Robert Zemeckis|USA
-Top Gun|1986|357288178|179800601|15000000|Paramount|Tony Scott|USA
-Ghost|1990|505702588|217631306|22000000|Paramount|Jerry Zucker|USA
-Home Alone|1990|476684675|285761243|18000000|20th Century|Chris Columbus|USA
-Terminator 2: Judgment Day|1991|520881154|205881154|100000000|Sony|James Cameron|USA
+Return of the Jedi|1983|482365284|316465003|32500000|20th Century|Richard Marquand|USA
+Ghostbusters|1984|295582480|242604185|30000000|Sony|Ivan Reitman|USA
+Back to the Future|1985|398511663|225267287|19000000|Universal|Robert Zemeckis|USA
+Top Gun|1986|363992074|186998815|15000000|Paramount|Tony Scott|USA
+Ghost|1990|517599988|217631306|22000000|Paramount|Jerry Zucker|USA
+Home Alone|1990|476678838|285761243|18000000|20th Century|Chris Columbus|USA
+Terminator 2: Judgment Day|1991|517777225|205896431|100000000|Sony|James Cameron|USA
 # country champions
-Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle|2025|723194830|134512116|20000000|Asian studios|Haruo Sotozaki|JPN
+Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle|2025|793500000|134512116|20000000|Asian studios|Haruo Sotozaki|JPN
 Dangal|2016|303000000|12391761|10000000|Asian studios|Nitesh Tiwari|IND
 Parasite|2019|262676743|53369749|11400000|Asian studios|Bong Joon-ho|KOR
 The Mermaid|2016|553810228|3232685|60000000|Chinese studios|Stephen Chow|HKG
-Lucy|2014|463360063|126663600|40000000|Universal|Luc Besson|FRA
-Life Is Beautiful|1997|230098753|57563264|20000000|Other|Roberto Benigni|ITA
+Lucy|2014|457507776|126573960|40000000|Universal|Luc Besson|FRA
+Life Is Beautiful|1997|229322441|57598247|20000000|Other|Roberto Benigni|ITA
 The Impossible|2012|198087212|19019882|45000000|Other|J. A. Bayona|ESP
-Mad Max: Fury Road|2015|380437726|154058340|150000000|Warner Bros.|George Miller|AUS
-The Girl with the Dragon Tattoo|2009|104617430|10095170|13000000|Other|Niels Arden Oplev|SWE
+Mad Max: Fury Road|2015|380463726|154363726|150000000|Warner Bros.|George Miller|AUS
+The Girl with the Dragon Tattoo|2009|109421911|12749992|13000000|Other|Niels Arden Oplev|SWE
 Instructions Not Included|2013|99067206|44467206|5000000|Lionsgate|Eugenio Derbez|MEX
 Stalingrad|2013|68129518|1039000|30000000|Other|Fedor Bondarchuk|RUS
-Elite Squad: The Enemy Within|2010|63027681|100119|8000000|Other|José Padilha|BRA
-A Separation|2011|24426169|7099055|500000|Other|Asghar Farhadi|IRN
+Elite Squad: The Enemy Within|2010|63027681|100119|9100000|Other|José Padilha|BRA
+A Separation|2011|24426169|7098492|800000|Other|Asghar Farhadi|IRN
 The Secret in Their Eyes|2009|33965843|6391436|2000000|Other|Juan José Campanella|ARG
-Downfall|2004|92181574|5509040|13500000|Other|Oliver Hirschbiegel|DEU
-District 9|2009|210819611|115646235|30000000|Sony|Neill Blomkamp|ZAF
-Porky's|1981|105492483|105492483|4000000|20th Century|Bob Clark|CAN
-How to Make Millions Before Grandma Dies|2024|73600000|0|1200000|Asian studios|Pat Boonnitipat|THA
+Downfall|2004|93631744|5501940|16800000|Other|Oliver Hirschbiegel|DEU
+District 9|2009|212453431|115646235|30000000|Sony|Neill Blomkamp|ZAF
+Porky's|1981|160000000|105492483|4000000|20th Century|Bob Clark|CAN
+How to Make Millions Before Grandma Dies|2024|73800000|0|1200000|Asian studios|Pat Boonnitipat|THA
 Miracle in Cell No. 7|2019|17000000|0|0|Other|Mehmet Ada Öztekin|TUR
-The House of No Man|2023|19000000|0|0|Asian studios|Trấn Thành|VNM
+The House of No Man|2023|20600000|1000000|1300000|Asian studios|Trấn Thành|VNM
 # more country films
 The Battle at Lake Changjin|2021|902548476|335000|200000000|Asian studios|Chen Kaige, Tsui Hark & Dante Lam|CHN
 Wolf Warrior 2|2017|870325439|2721100|30000000|Asian studios|Wu Jing|CHN
@@ -309,23 +309,23 @@ Hi, Mom|2021|822009764|0|59000000|Asian studios|Jia Ling|CHN
 Ne Zha|2019|742718495|3695533|23000000|Asian studios|Jiaozi|CHN
 The Wandering Earth|2019|699856699|5875487|48000000|Asian studios|Frant Gwo|CHN
 Detective Chinatown 3|2021|686257563|0|117000000|Asian studios|Chen Sicheng|CHN
-The Wandering Earth 2|2023|604000000|1200000|85000000|Asian studios|Frant Gwo|CHN
+The Wandering Earth 2|2023|615000000|1200000|85000000|Asian studios|Frant Gwo|CHN
 Operation Red Sea|2018|579220560|1543547|70000000|Asian studios|Dante Lam|CHN
 Monster Hunt|2015|385284821|32766|56000000|Asian studios|Raman Hui|HKG
-Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train|2020|507100000|49505008|15750000|Asian studios|Haruo Sotozaki|JPN
+Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train|2020|512700000|49505008|15750000|Asian studios|Haruo Sotozaki|JPN
 Spirited Away|2001|395802070|15205725|19000000|Asian studios|Hayao Miyazaki|JPN
-Baahubali 2: The Conclusion|2017|255000000|20186659|30000000|Asian studios|S. S. Rajamouli|IND
+Baahubali 2: The Conclusion|2017|263502914|18985794|30000000|Asian studios|S. S. Rajamouli|IND
 Train to Busan|2016|98479179|2129768|8500000|Asian studios|Yeon Sang-ho|KOR
-The Intouchables|2011|426588510|10198820|11500000|Other|Olivier Nakache & Éric Toledano|FRA
-Taken 2|2012|376141306|139854287|45000000|20th Century|Olivier Megaton|FRA
-The Fifth Element|1997|263920180|63820180|90000000|Other|Luc Besson|FRA
-The King's Speech|2010|414211549|138797449|15000000|Other|Tom Hooper|GBR
-Slumdog Millionaire|2008|377910544|141319928|15000000|Other|Danny Boyle|GBR
-Paddington|2014|282762400|76271832|55000000|Other|Paul King|GBR
-Crocodile Dundee|1986|328203506|174803506|8800000|Paramount|Peter Faiman|AUS
-Your Name|2016|358000000|5017246|3400000|Asian studios|Makoto Shinkai|JPN
-Amélie|2001|174200000|33225499|10000000|Other|Jean-Pierre Jeunet|FRA
-Welcome to the Sticks|2008|245100000|0|11000000|Other|Dany Boon|FRA
-RRR|2022|160000000|14600000|72000000|Asian studios|S. S. Rajamouli|IND
+The Intouchables|2011|426588510|10198820|13200000|Other|Olivier Nakache & Éric Toledano|FRA
+Taken 2|2012|377807404|139854287|45000000|20th Century|Olivier Megaton|FRA
+The Fifth Element|1997|263892271|63570862|90000000|Other|Luc Besson|FRA
+The King's Speech|2010|430061213|138797449|15000000|Other|Tom Hooper|GBR
+Slumdog Millionaire|2008|383825427|141330703|15000000|Other|Danny Boyle|GBR
+Paddington|2014|326100000|76271832|55000000|Other|Paul King|GBR
+Crocodile Dundee|1986|328203181|174803506|5900000|Paramount|Peter Faiman|AUS
+Your Name|2016|408300000|5017246|4400000|Asian studios|Makoto Shinkai|JPN
+Amélie|2001|174375841|33381742|10000000|Other|Jean-Pierre Jeunet|FRA
+Welcome to the Sticks|2008|247474497|1477650|16200000|Other|Dany Boon|FRA
+RRR|2022|166600000|14600000|72000000|Asian studios|S. S. Rajamouli|IND
 Pushpa 2: The Rule|2024|200000000|15000000|60000000|Asian studios|Sukumar|IND
-The Admiral: Roaring Currents|2014|138300000|2589000|15000000|Asian studios|Kim Han-min|KOR
+The Admiral: Roaring Currents|2014|133450917|2830989|14100000|Asian studios|Kim Han-min|KOR

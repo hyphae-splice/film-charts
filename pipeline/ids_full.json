@@ -3,7 +3,7 @@
 "imdb": "tt4154796",
 "tmdb": "299534",
 "rtid": "m/avengers_endgame",
-"wiki": "https://en.wikipedia.org/wiki/Avengers_Endgame:_Encore",
+"wiki": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
 "rt": "94%",
 "mc": "78/100",
 "wdcost": [
@@ -97,13 +97,15 @@
 ]
 },
 "The Odyssey|2026": {
-"imdb": "tt41605854",
-"tmdb": "1698863",
-"rtid": "m/the_odyssey_2026_2",
-"wiki": null,
-"rt": null,
-"mc": null,
-"wdcost": null
+"imdb": "tt33764258",
+"tmdb": "1368337",
+"rtid": "m/the_odyssey_2026",
+"wiki": "https://en.wikipedia.org/wiki/The_Odyssey_(2026_film)",
+"rt": "94%",
+"mc": "88/100",
+"wdcost": [
+250000000
+]
 },
 "Inside Out 2|2024": {
 "imdb": "tt22022452",

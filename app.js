@@ -1,6 +1,6 @@
 {
 'use strict';
-const ASOF='22 December 2026';
+const ASOF='24 December 2026';
 const SITE='https://hyphae-splice.github.io/film-charts/';
 // Studio colours, one step per mode. Both sets pass the palette validator's hard checks
 // (lightness band, chroma, normal-vision separation) on the light (#fffdf9) and dark (#22090d) cards;
@@ -90,9 +90,10 @@ const lw=(f,hs)=>hs.has(f.i)?3:1;
 const lcol=(f,hs)=>hs.has(f.i)?'#ffcc4d':th().card;
 const short=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
 const D=()=>S.country?F.filter(f=>f.cs.includes(S.country)):F;
-// grosses not from The Numbers' chart (classics, many non-US films) are approximate
-const isEst=f=>f.src==='est';
-const estH=f=>isEst(f)?' <i>≈ approximate gross</i>':'';
+// approximate: no figure from The Numbers, or published totals more than 5% apart (wr holds the range)
+const isEst=f=>f.src==='est'||!!f.wr;
+const span=v=>`${money(v[0])} to ${money(v[1])}`;
+const estH=f=>isEst(f)?` <i>≈ approximate gross${f.wr?', '+span(f.wr):''}</i>`:'';
 const hov=f=>`<b>${esc(f.n)}</b>${estH(f)}<br>${esc(f.d)} · ${esc(f.st)}<br>${MSHORT[S.m]}: ${fmtV(val(f))}`;
 const rgba=(hex,a)=>{const n=parseInt(hex.slice(1),16);return`rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 function bind(id){const el=$(id);if(!el)return;el.removeAllListeners?.('plotly_click');el.on('plotly_click',e=>{const p=e.points[0];if(!p)return;const i=p.customdata;if(typeof i==='number'&&F[i]){S.sel=i;openFilm(F[i]);drawLinked()}})}
@@ -481,7 +482,7 @@ function drawTable(){
   const rows=D().filter(f=>!q||(f.t+' '+f.d+' '+f.st+' '+f.fr+' '+(f.g||[]).join(' ')+' '+f.cs.map(c=>CN[c]||c).join(' ')).toLowerCase().includes(q)).map(f=>({f,val:val(f)}))
     .sort((a,b)=>{const x=sortK==='val'?a.val:a.f[sortK]??-1,y=sortK==='val'?b.val:b.f[sortK]??-1;return(x>y?1:x<y?-1:0)*sortDir});
   $('filmsH').textContent=(S.country?`${CN[S.country]}: `:'All ')+rows.length+' films';
-  document.querySelector('#tbl tbody').innerHTML=rows.map(({f,val})=>`<tr data-i="${f.i}" tabindex="0" class="${hs.has(f.i)?'on':''}"><td><span class="dot" style="background:${STUDIO[f.st]}"></span>${esc(f.n)}${isEst(f)?' <abbr class="est" title="Approximate gross, not from The Numbers’ chart">≈</abbr>':''}</td><td class="n">${f.y}</td><td>${esc(f.d)}</td><td>${esc(f.st)}</td><td class="gen">${esc((f.g||[]).join(', '))}</td><td class="n">${f.rn?f.rn+'′':'–'}</td><td class="n">${money(f.ww)}</td><td class="n vc">${fmtV(val).replace(' tickets','')}</td><td class="n">${f.b?money(f.b):'–'}</td><td class="n">${f.b?mult(f.roi):'–'}</td><td class="n">${f.rt!=null?f.rt+'%':'–'}</td><td class="n">${f.ir!=null?f.ir.toFixed(1):'–'}</td></tr>`).join('');
+  document.querySelector('#tbl tbody').innerHTML=rows.map(({f,val})=>`<tr data-i="${f.i}" tabindex="0" class="${hs.has(f.i)?'on':''}"><td><span class="dot" style="background:${STUDIO[f.st]}"></span>${esc(f.n)}${isEst(f)?` <abbr class="est" title="${f.wr?`Sources range from ${span(f.wr)}`:'Approximate gross'}">≈</abbr>`:''}</td><td class="n">${f.y}</td><td>${esc(f.d)}</td><td>${esc(f.st)}</td><td class="gen">${esc((f.g||[]).join(', '))}</td><td class="n">${f.rn?f.rn+'′':'–'}</td><td class="n">${money(f.ww)}</td><td class="n vc">${fmtV(val).replace(' tickets','')}</td><td class="n">${f.b?money(f.b):'–'}</td><td class="n">${f.b?mult(f.roi):'–'}</td><td class="n">${f.rt!=null?f.rt+'%':'–'}</td><td class="n">${f.ir!=null?f.ir.toFixed(1):'–'}</td></tr>`).join('');
   document.querySelectorAll('#tbl th').forEach(h=>{if(h.dataset.k===sortK)h.setAttribute('aria-sort',sortDir<0?'descending':'ascending');else h.removeAttribute('aria-sort')});
 }
 
@@ -498,17 +499,17 @@ function openFilm(f){
     f.imdb&&['Box Office Mojo','https://www.boxofficemojo.com/title/'+encodeURIComponent(f.imdb)+'/']].filter(Boolean);
   const sc=(v,n,pct,max=100)=>`<div class="score"><b>${v!=null?v+(pct?'%':''):'–'}</b><span>${n}</span><div class="meter"><i style="width:${v!=null?v/max*100:0}%"></i></div></div>`;
   const inC=S.cmp.includes(f.i);
-  const srcName=f.src==='tn'?'The Numbers, all-time worldwide chart':/boxofficemojo/.test(f.su||'')?'Box Office Mojo':'Wikipedia (approximate)';
+  const srcName=f.src==='tn'?'The Numbers, all-time worldwide chart':f.src==='tnf'?'The Numbers':f.src==='wp'?'Wikipedia, in line with other databases':'Wikipedia (approximate)';
   const bnote=[f.bwd&&`Wikidata ${money(f.bwd)}`,f.btm&&`TMDB ${money(f.btm)}`].filter(Boolean);
   const ad=f.ad?Object.entries(tixOf(f)).filter(([,v])=>v).map(([c,v])=>`${TC[c]} ${tickets(v)}`).join(' · '):'';
   $('dlgBody').innerHTML=`
   <div class="cardtop">${f.po?`<img class="poster" src="${POSTER}w342${esc(f.po)}" alt="Poster for ${esc(f.t)}" loading="lazy">`:''}
   <dl class="facts">
-   <div><dt>Reported worldwide</dt><dd>${money(f.ww)}</dd></div>
+   <div><dt>Reported worldwide</dt><dd>${money(f.ww)}${f.wr?`<small> (${span(f.wr)})</small>`:''}</dd></div>
    <div><dt>2026 $, by ticket prices</dt><dd>${money(val(f,'tix'))}</dd></div>
    <div><dt>Tickets sold, US &amp; Canada</dt><dd>${tickets(val(f,'adm'))}</dd></div>
    <div><dt>Domestic · international</dt><dd>${money(f.dom)} · ${money(f.ww-f.dom)}</dd></div>
-   <div><dt>Budget · multiple</dt><dd>${f.b?money(f.b)+' · '+mult(f.roi):'Not known'}</dd></div>
+   <div><dt>Budget · multiple</dt><dd>${f.b?money(f.b)+' · '+mult(f.roi)+(f.br?`<small> (${span(f.br)} · ${mult(f.ww/f.br[1])} to ${mult(f.ww/f.br[0])})</small>`:''):'Not known'}</dd></div>
    <div><dt>Rank by reported gross</dt><dd>#${rank} of ${F.length}</dd></div>
    ${f.op?`<div><dt>Opening weekend (US)</dt><dd>${money(f.op)} · ${mult(f.dom/f.op)} final</dd></div>`:''}
    ${f.rn||f.g?`<div><dt>Runtime · genres</dt><dd>${f.rn?f.rn+' min':''}${f.rn&&f.g?' · ':''}${esc((f.g||[]).join(', '))}</dd></div>`:''}
@@ -518,8 +519,9 @@ function openFilm(f){
   ${ad?`<p class="note"><b>Tickets by country:</b> ${ad}.</p>`:''}
   ${f.sm?`<p class="note"><b>US streaming (Nielsen):</b> ${f.sm.map(s=>`${(s[1]/1e9).toFixed(1)} billion minutes in ${s[0]}`).join(' · ')}.</p>`:''}
   ${bnote.length?`<p class="note"><b>Budget estimates differ:</b> ${money(f.b)} used here; ${bnote.join(', ')}.</p>`:''}
-  ${f.trk?`<p class="note">Earned by year (estimated): ${f.tr.map(t=>t[0]+' '+money(t[1])).join(' · ')}</p>`:''}
-  <p class="note">Grosses: ${f.su?`<a href="${esc(f.su)}" target="_blank" rel="noopener">${esc(srcName)}</a>`:esc(srcName)}.</p>
+  ${f.bn?`<p class="note"><b>Budget:</b> ${esc(f.bn)}.</p>`:''}
+  ${f.tr.length>1?`<p class="note"><b>Earned by year:</b> ${f.tr.map(t=>t[0]+' '+money(t[1])).join(' · ')}. ${f.trm?`US and Canada from The Numbers’ daily and weekly figures${f.trm===2?' and reported re-release totals':''}; the international part is estimated.`:'Estimated.'}</p>`:''}
+  <p class="note">${f.wn?esc(f.wn)+'. ':''}Grosses: ${f.su?`<a href="${esc(f.su)}" target="_blank" rel="noopener">${esc(srcName)}</a>`:esc(srcName)}.</p>
   <div class="scores">${sc(f.rt,'Rotten Tomatoes critics',true)}${sc(f.mc,'Metacritic',false)}${sc(f.ir!=null?f.ir.toFixed(1):null,'IMDb users'+(f.iv?', '+(f.iv/1e3).toFixed(0)+'K votes':''),false,10)}</div>
   <div class="links">${L.map((l,i)=>`<a ${i>1?'class="alt"':''} href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('')}</div>
   <div class="acts"><button class="btn ${inC?'':'pri'}" data-act="cmp">${inC?'Remove from comparison':'Add to comparison'}</button>${f.imdb?'<button class="btn" data-act="share">Share this film</button>':''}<button class="btn" data-act="hl">${S.sel===f.i?'Stop highlighting':'Highlight on every chart'}</button>${f.cs.map(c=>`<button class="btn" data-act="country" data-c="${c}">${S.country===c?'Show all countries':'Only films from '+esc(CN[c]||c)}</button>`).join('')}</div>`;

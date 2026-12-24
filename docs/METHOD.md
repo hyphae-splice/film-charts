@@ -6,12 +6,16 @@ All figures are worldwide gross in US dollars unless noted. Adjusted figures are
 
 Many classics earned their money across several releases. *Gone with the Wind* (1939) was re-released nine times, *Snow White* (1937) eight times, and *Star Wars* (1977) four times before its 1997 Special Edition.
 
-Each film stores its gross as a list of **tranches**: `[year, amount]`. A film with no known re-release has one tranche (its release year). For 20 films the pipeline splits the total into estimated tranches (see `TR` in `pipeline/build2.py`):
+Each film stores its gross as a list of **tranches**: `[year, amount]`. A film that earned everything in one year has one tranche.
+
+**Year by year.** For 96 films, mostly October to December releases and films with recent reissues, US and Canada takings are added up by calendar year from The Numbers' daily and weekly figures (`pipeline/data2/earned.csv`). *Avatar* opened on 18 December 2009 and took $284M of its first-run $750M in the US that year, so the rest is priced at 2010 tickets. No public source gives international takings by year, so they follow the US split of the original run. That is an estimate: a film that reached big markets late earned more of its overseas money in the second year than this assumes.
+
+**Re-releases.** For 31 films the pipeline also uses worldwide re-release totals (see `TR` in `pipeline/build2.py`):
 
 - **Known reissue grosses** (for example *Titanic* 3D in 2012, *The Lion King* 3D in 2011, *Jurassic Park* 3D in 2013): those figures are taken as given and the original run is the remainder.
 - **Classics without reliable splits** (*Snow White*, *Gone with the Wind*, *Cinderella*, *101 Dalmatians*): the original run is fixed at a historical estimate and the reissues are scaled to fill the rest in proportion to rough weights.
 
-These splits are **estimates**. They matter most for the pre-1980 films, and they are marked as estimated on each film's card.
+The re-release splits are **estimates**. They matter most for the pre-1980 films, and they are marked as estimated on each film's card.
 
 ## The measures
 
@@ -21,7 +25,7 @@ The site keeps three measures. Reported gross is the raw baseline; ticket-price 
 |---|---|---|
 | Ticket-price adjusted (`tix`, default) | a × Ticket₂₀₂₆ / Ticket_y | Average US ticket price (NATO / The Numbers; 2026 uses the 2025 value of $11.31). Gaps are interpolated linearly. |
 | Reported gross (`nom`) | a | As reported, nominal. |
-| Tickets sold (`adm`) | domestic share of a / Ticket_y | US and Canada admissions only. Worldwide admissions aren't estimated, because ticket prices vary too much by market. Reported admissions for France, Germany and South Korea are shown separately in the Tickets section. |
+| Tickets sold (`adm`) | US and Canada part of a / Ticket_y | US and Canada admissions only. Worldwide admissions aren't estimated, because ticket prices vary too much by market. Reported admissions for France, Germany and South Korea are shown separately in the Tickets section. |
 
 A measure's total is the sum over the tranches. The year slider in Rankings counts only tranches earned up to the chosen year. That's why *Gone with the Wind* climbs through the 1960s and 1970s as its reissues come in.
 
@@ -36,8 +40,15 @@ Earlier builds also had CPI by year earned, CPI by release year only, and a loca
 ## Budget measures
 
 - `b26`: production budget in 2026 dollars, scaled by release-year ticket prices so it is on the same footing as the default gross.
-- **Budget cross-checks:** when Wikidata's or TMDB's budget is more than 20% away from the one used, the film card says so.
+- **Disputed budgets:** `pipeline/data2/budgets.csv` holds every budget where sources disagreed, with the figure used, the range and the reason. The rule: the net cost from the studio's filed accounts where it has been reported; otherwise The Numbers, unless the other sources agree against it. Filed accounts only exist for films shot in countries that publish them (mainly the UK), so those films can look dearer than others whose true cost was never published. Local-currency budgets use the World Bank's average exchange rate for the year or Wikipedia's conversion.
+- **Budget cross-checks:** for films not in that file, when Wikidata's or TMDB's budget is more than 20% away from the one used, the film card says so.
 - **Budget multiple** (ROI matrix): worldwide gross ÷ budget. Studios get roughly half of the gross as rentals, and marketing often equals the production budget, so about **2.5×** is a common rule of thumb for break-even. The profiles' **hit rate** uses that 2.5× threshold.
+
+## Grosses outside The Numbers' chart
+
+`pipeline/data2/grosses.csv` lists the 84 films that aren't in the chart blocks of `films.txt`. The Numbers' own film page is used when it has a worldwide total within 5% of another source (Wikipedia, Wikidata or TMDB). Otherwise the figure the other sources support is used. When credible totals are more than 5% apart, `low` and `high` hold the range and the film is marked approximate. Totals that only count the US and Canada, or one release, are left out of the range. These sources often copy one another, so agreement is reassuring but not proof.
+
+*The Ten Commandments* is worked out: $122.7M is the first run alone, and US reissues (from $31.3M to $43M in studio rentals) add about $19M.
 
 ## Biggest flops
 
@@ -63,7 +74,7 @@ US unit sales and revenue for 20 titles from Wikipedia's list of best-selling fi
 
 ## Known limitations
 
-- Re-release splits are estimates (see above).
+- Re-release splits and the timing of international takings are estimates (see above).
 - Average ticket prices are US figures. Applying them to international takings assumes overseas prices moved in step, which is only roughly true.
 - Older grosses (before about 1980) are reconstructions from rentals and trade press, and sources disagree.
 - Chinese grosses include online ticketing fees in some sources and not in others. The Numbers' figures are used throughout.

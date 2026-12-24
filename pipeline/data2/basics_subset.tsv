@@ -1,326 +1,326 @@
-tconst	runtime	genres
-tt0029583	83	Adventure,Animation,Family
-tt0031381	238	Drama,Romance,War
-tt0034492	69	Adventure,Animation,Drama
-tt0042332	74	Animation,Family,Fantasy
-tt0046183	77	Adventure,Animation,Family
-tt0048280	76	Adventure,Animation,Comedy
-tt0049833	220	Adventure,Drama,Family
-tt0052618	212	Adventure,Drama
-tt0055254	79	Adventure,Animation,Comedy
-tt0058150	110	Action,Adventure,Thriller
-tt0059742	174	Biography,Drama,Family
-tt0061852	78	Adventure,Animation,Comedy
-tt0068646	175	Crime,Drama
-tt0070047	122	Horror
-tt0073195	124	Adventure,Drama,Horror
-tt0075148	120	Drama,Sport
-tt0076759	121	Action,Adventure,Fantasy
-tt0077631	110	Comedy,Musical,Romance
-tt0080684	124	Adventure,Fantasy,Sci-Fi
-tt0082971	115	Adventure
-tt0083866	115	Adventure,Family,Sci-Fi
-tt0084522	94	Comedy
-tt0086190	131	Action,Adventure,Fantasy
-tt0087332	105	Action,Comedy,Fantasy
-tt0088763	116	Adventure,Comedy,Sci-Fi
-tt0090555	97	Adventure,Comedy
-tt0092099	109	Action,Drama
-tt0097757	83	Adventure,Animation,Family
-tt0099653	126	Drama,Fantasy,Romance
-tt0099785	103	Comedy,Family
-tt0101414	84	Animation,Family,Fantasy
-tt0103064	137	Action,Adventure,Sci-Fi
-tt0103639	90	Adventure,Animation,Comedy
-tt0107290	127	Adventure,Sci-Fi
-tt0109830	141	Drama,Romance
-tt0110357	88	Adventure,Animation,Drama
-tt0114709	81	Adventure,Animation,Comedy
-tt0116629	145	Action,Adventure,Sci-Fi
-tt0118799	116	Comedy,Drama,Romance
-tt0119116	126	Action,Adventure,Sci-Fi
-tt0119567	129	Action,Adventure,Sci-Fi
-tt0119654	98	Action,Adventure,Comedy
-tt0120338	194	Drama,Romance
-tt0120591	151	Action,Adventure,Sci-Fi
-tt0120737	178	Adventure,Drama,Fantasy
-tt0120755	123	Action,Adventure,Thriller
-tt0120915	136	Action,Adventure,Fantasy
-tt0121765	142	Action,Adventure,Fantasy
-tt0121766	140	Action,Adventure,Fantasy
-tt0126029	90	Adventure,Animation,Comedy
-tt0145487	121	Action,Adventure,Sci-Fi
-tt0167260	201	Adventure,Drama,Fantasy
-tt0167261	179	Adventure,Drama,Fantasy
-tt0167404	107	Drama,Mystery,Thriller
-tt0170016	105	Comedy,Family,Fantasy
-tt0185937	81	Horror,Mystery
-tt0198781	92	Adventure,Animation,Comedy
-tt0211915	122	Comedy,Romance
-tt0234215	138	Action,Sci-Fi
-tt0241527	152	Adventure,Family,Fantasy
-tt0245429	124	Adventure,Animation,Family
-tt0259446	95	Comedy,Drama,Romance
-tt0266543	100	Adventure,Animation,Comedy
-tt0295297	161	Adventure,Family,Fantasy
-tt0298148	93	Adventure,Animation,Comedy
-tt0304141	142	Adventure,Family,Fantasy
-tt0316654	128	Action,Adventure,Sci-Fi
-tt0317219	116	Adventure,Animation,Comedy
-tt0317705	115	Action,Adventure,Animation
-tt0319262	124	Action,Adventure,Sci-Fi
-tt0325980	143	Action,Adventure,Fantasy
-tt0330373	157	Adventure,Family,Fantasy
-tt0335345	127	Drama
-tt0351283	86	Adventure,Animation,Comedy
-tt0360717	187	Action,Adventure,Romance
-tt0363163	156	Biography,Drama,History
-tt0363771	143	Adventure,Family,Fantasy
-tt0367882	122	Action,Adventure
-tt0369610	124	Action,Adventure,Sci-Fi
-tt0371746	125	Action,Adventure,Sci-Fi
-tt0373889	138	Adventure,Family,Fantasy
-tt0381061	144	Action,Adventure,Thriller
-tt0382625	149	Mystery,Thriller
-tt0382932	111	Adventure,Animation,Comedy
-tt0383574	151	Action,Adventure,Fantasy
-tt0398286	100	Adventure,Animation,Comedy
-tt0401729	132	Action,Adventure,Sci-Fi
-tt0407304	117	Action,Adventure,Sci-Fi
-tt0413267	93	Adventure,Animation,Comedy
-tt0413300	139	Action,Adventure,Sci-Fi
-tt0417741	153	Adventure,Family,Fantasy
-tt0418279	144	Action,Adventure,Sci-Fi
-tt0435761	103	Adventure,Animation,Comedy
-tt0438097	91	Adventure,Animation,Comedy
-tt0441773	92	Action,Adventure,Animation
-tt0448157	92	Action,Comedy,Drama
-tt0448694	90	Action,Adventure,Animation
-tt0449088	169	Action,Adventure,Fantasy
-tt0451279	141	Action,Adventure,Fantasy
-tt0454876	127	Adventure,Drama,Family
-tt0462538	87	Adventure,Animation,Comedy
-tt0468569	152	Action,Crime,Drama
-tt0472181	103	Adventure,Animation,Comedy
-tt0477347	108	Adventure,Comedy,Family
-tt0478970	117	Action,Comedy,Sci-Fi
-tt0479952	89	Adventure,Animation,Comedy
-tt0480249	101	Drama,Horror,Sci-Fi
-tt0481499	98	Adventure,Animation,Comedy
-tt0499549	162	Action,Adventure,Fantasy
-tt0770828	143	Action,Adventure,Sci-Fi
-tt0795421	108	Comedy,Musical,Romance
-tt0816692	169	Adventure,Sci-Fi
-tt0816711	116	Action,Adventure,Horror
-tt0830515	106	Action,Adventure,Mystery
-tt0831387	123	Action,Adventure,Sci-Fi
-tt0848228	143	Action,Sci-Fi
-tt0892791	93	Adventure,Animation,Comedy
-tt0903624	169	Adventure,Fantasy
-tt0910970	98	Adventure,Animation,Family
-tt0926084	146	Adventure,Family,Fantasy
-tt0948470	136	Action,Sci-Fi
-tt0974015	120	Action,Sci-Fi
-tt1010048	120	Crime,Drama,Romance
-tt1014759	108	Adventure,Family,Fantasy
-tt10370822	136	Action,Adventure,Comedy
-tt10431500	132	Drama,Romance
-tt1049413	96	Adventure,Animation,Comedy
-tt10627720	110	Action,Adventure,Animation
-tt10648342	118	Action,Adventure,Comedy
-tt1064932	106	Comedy,Romance
-tt10676048	105	Action,Adventure,Sci-Fi
-tt10676052	115	Action,Adventure,Sci-Fi
-tt1074638	143	Action,Adventure,Thriller
-tt1080016	94	Adventure,Animation,Comedy
-tt10872600	148	Action,Adventure,Fantasy
-tt11032374	117	Action,Adventure,Animation
-tt1109624	95	Adventure,Comedy,Family
-tt1132620	152	Crime,Drama,Mystery
-tt1136608	112	Action,Sci-Fi,Thriller
-tt11378946	127	Biography,Drama,History
-tt11655566	108	Action,Adventure,Comedy
-tt1170358	161	Adventure,Fantasy
-tt1179904	86	Horror,Mystery
-tt1190080	158	Action,Adventure,Sci-Fi
-tt1201607	130	Adventure,Family,Fantasy
-tt1211837	115	Action,Adventure,Fantasy
-tt1216475	106	Adventure,Animation,Comedy
-tt1217209	93	Action,Adventure,Animation
-tt1228705	124	Action,Sci-Fi
-tt1229238	132	Action,Adventure,Thriller
-tt1259571	130	Adventure,Drama,Fantasy
-tt1262426	160	Fantasy,Musical,Romance
-tt1277953	93	Adventure,Animation,Comedy
-tt1298650	136	Action,Adventure,Fantasy
-tt1300854	130	Action,Adventure
-tt1302011	90	Action,Adventure,Animation
-tt1305806	129	Drama,Mystery,Romance
-tt13186482	118	Adventure,Animation,Drama
-tt1323594	95	Adventure,Animation,Comedy
-tt1324999	117	Adventure,Drama,Fantasy
-tt1325004	124	Action,Adventure,Drama
-tt13364790	128	Comedy,Drama,Fantasy
-tt1345836	164	Action,Crime,Drama
-tt13462900	176	Action,Drama,History
-tt13539646	173	Action,Adventure,Drama
-tt13622970	100	Adventure,Animation,Comedy
-tt1386697	123	Action,Adventure,Fantasy
-tt1392170	142	Action,Adventure,Sci-Fi
-tt1392190	120	Action,Adventure,Sci-Fi
-tt1396484	135	Horror
-tt1397280	92	Action,Crime,Thriller
-tt1399103	154	Action,Adventure,Comedy
-tt1409024	106	Action,Adventure,Comedy
-tt1411697	102	Comedy
-tt1431045	108	Action,Comedy,Sci-Fi
-tt1453405	104	Adventure,Animation,Comedy
-tt14539740	115	Action,Adventure,Fantasy
-tt1454468	91	Drama,Sci-Fi,Thriller
-tt1477834	143	Action,Adventure,Fantasy
-tt1504320	119	Biography,Drama,History
-tt1515091	129	Action,Adventure,Mystery
-tt1517268	114	Adventure,Comedy,Fantasy
-tt15239678	166	Action,Adventure,Drama
-tt15398776	180	Biography,Drama,History
-tt1555149	115	Crime,Drama,Thriller
-tt1587310	97	Adventure,Drama,Family
-tt1596343	130	Action,Crime,Thriller
-tt1630029	192	Action,Adventure,Fantasy
-tt16311594	155	Drama,Sport
-tt1637725	106	Comedy
-tt1646971	102	Action,Adventure,Animation
-tt1649419	114	Drama,History,Thriller
-tt16539454	201	Action,Crime,Drama
-tt1661199	105	Adventure,Drama,Family
-tt1663202	156	Action,Drama,Western
-tt1667889	88	Adventure,Animation,Comedy
-tt1675434	112	Comedy,Drama
-tt1677720	140	Action,Adventure,Sci-Fi
-tt1690953	98	Adventure,Animation,Comedy
-tt1727824	134	Biography,Drama,Music
-tt1745960	130	Action,Drama
-tt1757678	197	Action,Adventure,Drama
-tt1790809	129	Action,Adventure,Fantasy
-tt1825683	134	Action,Adventure,Sci-Fi
-tt1832382	123	Drama
-tt1843866	136	Action,Adventure,Sci-Fi
-tt1872181	142	Action,Adventure,Sci-Fi
-tt1877830	176	Action,Crime,Mystery
-tt1877832	132	Action,Adventure,Sci-Fi
-tt1905041	130	Action,Thriller
-tt1951264	146	Action,Adventure,Romance
-tt1951265	123	Action,Adventure,Sci-Fi
-tt1951266	137	Action,Adventure,Sci-Fi
-tt1966566	131	Action,Drama,War
-tt1979376	100	Adventure,Animation,Comedy
-tt1981115	112	Action,Adventure,Fantasy
-tt2015381	121	Action,Adventure,Comedy
-tt2096673	95	Adventure,Animation,Comedy
-tt2103281	130	Action,Adventure,Drama
-tt2109248	165	Action,Adventure,Comedy
-tt21148018	159	Comedy,Drama,History
-tt21357150	150	Action,Adventure,Sci-Fi
-tt21692408	94	Action,Adventure,Animation
-tt2179136	133	Action,Biography,Drama
-tt22022452	96	Adventure,Animation,Comedy
-tt22084616	145	Action,Adventure,Fantasy
-tt2245084	102	Action,Adventure,Animation
-tt2250912	133	Action,Adventure,Sci-Fi
-tt2267968	95	Action,Adventure,Animation
-tt2277860	97	Adventure,Animation,Comedy
-tt2283362	119	Action,Adventure,Comedy
-tt2293640	91	Adventure,Animation,Comedy
-tt2294629	102	Adventure,Animation,Comedy
-tt2310332	144	Adventure,Fantasy
-tt2322441	125	Drama,Romance,Thriller
-tt2378281	122	Comedy,Drama
-tt2379713	148	Action,Adventure,Thriller
-tt2380307	105	Adventure,Animation,Drama
-tt2381249	131	Action,Adventure,Thriller
-tt2382320	163	Action,Adventure,Thriller
-tt2386490	104	Action,Adventure,Animation
-tt2395427	141	Action,Adventure,Sci-Fi
-tt2488496	138	Action,Adventure,Sci-Fi
-tt2527336	152	Action,Adventure,Fantasy
-tt2527338	141	Action,Adventure,Fantasy
-tt26427249	102	Comedy,Drama
-tt26443597	108	Adventure,Animation,Comedy
-tt26743210	125	Action,Adventure,Comedy
-tt2709768	86	Adventure,Animation,Comedy
-tt2771200	129	Adventure,Family,Fantasy
-tt2820852	137	Action,Adventure,Thriller
-tt28650488	98	Adventure,Animation,Comedy
-tt2872732	89	Action,Sci-Fi,Thriller
-tt29355505	102	Adventure,Animation,Comedy
-tt2948356	108	Action,Adventure,Animation
-tt2975590	151	Action,Sci-Fi
-tt3040964	106	Action,Adventure,Animation
-tt31036941	133	Action,Adventure,Sci-Fi
-tt31392609	125	Comedy,Drama,Family
-tt3183660	132	Adventure,Family,Fantasy
-tt32820897	155	Action,Adventure,Animation
-tt3315342	137	Action,Drama,Sci-Fi
-tt3371366	154	Action,Adventure,Comedy
-tt3385516	144	Action,Adventure,Sci-Fi
-tt3469046	90	Adventure,Animation,Comedy
-tt3470600	108	Animation,Comedy,Family
-tt34956443	144	Action,Adventure,Animation
-tt3498820	147	Action,Sci-Fi
-tt3521164	107	Adventure,Animation,Comedy
-tt3541262	128	Action,Drama,History
-tt3566834	101	Action,Adventure,Comedy
-tt3606756	118	Action,Adventure,Animation
-tt3659388	144	Adventure,Drama,Sci-Fi
-tt3731562	118	Action,Adventure,Fantasy
-tt3748528	133	Action,Adventure,Sci-Fi
-tt3781476	117	Action,Adventure,Comedy
-tt3874544	97	Adventure,Animation,Comedy
-tt3896198	136	Action,Adventure,Comedy
-tt4123430	134	Adventure,Family,Fantasy
-tt4154664	123	Action,Adventure,Sci-Fi
-tt4154756	149	Action,Adventure,Sci-Fi
-tt4154796	186	Action,Adventure,Sci-Fi
-tt41605854	86	Action,Adventure,Drama
-tt4520988	103	Adventure,Animation,Comedy
-tt4630562	136	Action,Crime,Thriller
-tt4701660	94	Comedy,Drama,Fantasy
-tt4779682	113	Action,Adventure,Horror
-tt4849438	167	Action,Drama
-tt4881806	128	Action,Adventure,Sci-Fi
-tt4912910	147	Action,Adventure,Thriller
-tt5013056	106	Action,Drama,History
-tt5074352	161	Action,Biography,Drama
-tt5095030	118	Action,Adventure,Comedy
-tt5113044	87	Adventure,Animation,Comedy
-tt5220122	97	Adventure,Animation,Comedy
-tt5311514	106	Animation,Drama,Fantasy
-tt5433138	143	Action,Crime,Thriller
-tt5433140	141	Action,Adventure,Crime
-tt5463162	119	Action,Adventure,Comedy
-tt5700672	118	Action,Horror,Thriller
-tt5848272	112	Adventure,Animation,Comedy
-tt5950044	129	Action,Adventure,Sci-Fi
-tt5971474	135	Adventure,Family,Fantasy
-tt6105098	118	Adventure,Animation,Drama
-tt6139732	128	Adventure,Comedy,Family
-tt6166392	116	Adventure,Comedy,Drama
-tt6263850	128	Action,Adventure,Comedy
-tt6320628	129	Action,Adventure,Comedy
-tt6718170	92	Adventure,Animation,Comedy
-tt6751668	132	Drama,Thriller
-tt6806448	137	Action,Adventure,Comedy
-tt6878882	138	Action,Drama,Thriller
-tt7131870	123	Action,Adventure,Drama
-tt7286456	122	Drama,Thriller
-tt7510222	94	Adventure,Animation,Comedy
-tt7605074	125	Action,Adventure,Sci-Fi
-tt7752454	121	Action,Comedy,Crime
-tt7975244	123	Action,Adventure,Comedy
-tt8041270	147	Action,Adventure,Sci-Fi
-tt8178634	187	Action,Adventure,Drama
-tt9114286	161	Action,Adventure,Drama
-tt9362722	140	Action,Adventure,Animation
-tt9419884	126	Action,Adventure,Fantasy
-tt9603208	169	Action,Adventure,Thriller
-tt9603212	163	Action,Adventure,Thriller
+tconst	runtime	genres	type	title	original	year
+tt0029583	83	Adventure,Animation,Family	movie	Snow White and the Seven Dwarfs	Snow White and the Seven Dwarfs	1937
+tt0031381	238	Drama,Romance,War	movie	Gone with the Wind	Gone with the Wind	1939
+tt0034492	69	Adventure,Animation,Drama	movie	Bambi	Bambi	1942
+tt0042332	74	Animation,Family,Fantasy	movie	Cinderella	Cinderella	1950
+tt0046183	77	Adventure,Animation,Family	movie	Peter Pan	Peter Pan	1953
+tt0048280	76	Adventure,Animation,Comedy	movie	Lady and the Tramp	Lady and the Tramp	1955
+tt0049833	220	Adventure,Drama,Family	movie	The Ten Commandments	The Ten Commandments	1956
+tt0052618	212	Adventure,Drama	movie	Ben-Hur	Ben-Hur	1959
+tt0055254	79	Adventure,Animation,Comedy	movie	One Hundred and One Dalmatians	One Hundred and One Dalmatians	1961
+tt0058150	110	Action,Adventure,Thriller	movie	Goldfinger	Goldfinger	1964
+tt0059742	174	Biography,Drama,Family	movie	The Sound of Music	The Sound of Music	1965
+tt0061852	78	Adventure,Animation,Comedy	movie	The Jungle Book	The Jungle Book	1967
+tt0068646	175	Crime,Drama	movie	The Godfather	The Godfather	1972
+tt0070047	122	Horror	movie	The Exorcist	The Exorcist	1973
+tt0073195	124	Adventure,Drama,Horror	movie	Jaws	Jaws	1975
+tt0075148	120	Drama,Sport	movie	Rocky	Rocky	1976
+tt0076759	121	Action,Adventure,Fantasy	movie	Star Wars: Episode IV - A New Hope	Star Wars	1977
+tt0077631	110	Comedy,Musical,Romance	movie	Grease	Grease	1978
+tt0080684	124	Adventure,Fantasy,Sci-Fi	movie	Star Wars: Episode V - The Empire Strikes Back	Star Wars: Episode V - The Empire Strikes Back	1980
+tt0082971	115	Adventure	movie	Raiders of the Lost Ark	Raiders of the Lost Ark	1981
+tt0083866	115	Adventure,Family,Sci-Fi	movie	E.T. the Extra-Terrestrial	E.T. the Extra-Terrestrial	1982
+tt0084522	94	Comedy	movie	Porky's	Porky's	1981
+tt0086190	131	Action,Adventure,Fantasy	movie	Star Wars: Episode VI - Return of the Jedi	Star Wars: Episode VI - Return of the Jedi	1983
+tt0087332	105	Action,Comedy,Fantasy	movie	Ghostbusters	Ghostbusters	1984
+tt0088763	116	Adventure,Comedy,Sci-Fi	movie	Back to the Future	Back to the Future	1985
+tt0090555	97	Adventure,Comedy	movie	Crocodile Dundee	Crocodile Dundee	1986
+tt0092099	109	Action,Drama	movie	Top Gun	Top Gun	1986
+tt0097757	83	Adventure,Animation,Family	movie	The Little Mermaid	The Little Mermaid	1989
+tt0099653	126	Drama,Fantasy,Romance	movie	Ghost	Ghost	1990
+tt0099785	103	Comedy,Family	movie	Home Alone	Home Alone	1990
+tt0101414	84	Animation,Family,Fantasy	movie	Beauty and the Beast	Beauty and the Beast	1991
+tt0103064	137	Action,Adventure,Sci-Fi	movie	Terminator 2: Judgment Day	Terminator 2: Judgment Day	1991
+tt0103639	90	Adventure,Animation,Comedy	movie	Aladdin	Aladdin	1992
+tt0107290	127	Adventure,Sci-Fi	movie	Jurassic Park	Jurassic Park	1993
+tt0109830	141	Drama,Romance	movie	Forrest Gump	Forrest Gump	1994
+tt0110357	88	Adventure,Animation,Drama	movie	The Lion King	The Lion King	1994
+tt0114709	81	Adventure,Animation,Comedy	movie	Toy Story	Toy Story	1995
+tt0116629	145	Action,Adventure,Sci-Fi	movie	Independence Day	Independence Day	1996
+tt0118799	116	Comedy,Drama,Romance	movie	Life Is Beautiful	La vita è bella	1997
+tt0119116	126	Action,Adventure,Sci-Fi	movie	The Fifth Element	Le cinquième élément	1997
+tt0119567	129	Action,Adventure,Sci-Fi	movie	The Lost World: Jurassic Park	The Lost World: Jurassic Park	1997
+tt0119654	98	Action,Adventure,Comedy	movie	Men in Black	Men in Black	1997
+tt0120338	194	Drama,Romance	movie	Titanic	Titanic	1997
+tt0120591	151	Action,Adventure,Sci-Fi	movie	Armageddon	Armageddon	1998
+tt0120737	178	Adventure,Drama,Fantasy	movie	The Lord of the Rings: The Fellowship of the Ring	The Lord of the Rings: The Fellowship of the Ring	2001
+tt0120755	123	Action,Adventure,Thriller	movie	Mission: Impossible II	Mission: Impossible II	2000
+tt0120915	136	Action,Adventure,Fantasy	movie	Star Wars: Episode I - The Phantom Menace	Star Wars: Episode I - The Phantom Menace	1999
+tt0121765	142	Action,Adventure,Fantasy	movie	Star Wars: Episode II - Attack of the Clones	Star Wars: Episode II - Attack of the Clones	2002
+tt0121766	140	Action,Adventure,Fantasy	movie	Star Wars: Episode III - Revenge of the Sith	Star Wars: Episode III - Revenge of the Sith	2005
+tt0126029	90	Adventure,Animation,Comedy	movie	Shrek	Shrek	2001
+tt0145487	121	Action,Adventure,Sci-Fi	movie	Spider-Man	Spider-Man	2002
+tt0167260	201	Adventure,Drama,Fantasy	movie	The Lord of the Rings: The Return of the King	The Lord of the Rings: The Return of the King	2003
+tt0167261	179	Adventure,Drama,Fantasy	movie	The Lord of the Rings: The Two Towers	The Lord of the Rings: The Two Towers	2002
+tt0167404	107	Drama,Mystery,Thriller	movie	The Sixth Sense	The Sixth Sense	1999
+tt0170016	105	Comedy,Family,Fantasy	movie	How the Grinch Stole Christmas	How the Grinch Stole Christmas	2000
+tt0185937	81	Horror,Mystery	movie	The Blair Witch Project	The Blair Witch Project	1999
+tt0198781	92	Adventure,Animation,Comedy	movie	Monsters, Inc.	Monsters, Inc.	2001
+tt0211915	122	Comedy,Romance	movie	Amélie	Le fabuleux destin d'Amélie Poulain	2001
+tt0234215	138	Action,Sci-Fi	movie	The Matrix Reloaded	The Matrix Reloaded	2003
+tt0241527	152	Adventure,Family,Fantasy	movie	Harry Potter and the Sorcerer's Stone	Harry Potter and the Sorcerer's Stone	2001
+tt0245429	124	Adventure,Animation,Family	movie	Spirited Away	Sen to Chihiro no kamikakushi	2001
+tt0259446	95	Comedy,Drama,Romance	movie	My Big Fat Greek Wedding	My Big Fat Greek Wedding	2002
+tt0266543	100	Adventure,Animation,Comedy	movie	Finding Nemo	Finding Nemo	2003
+tt0295297	161	Adventure,Family,Fantasy	movie	Harry Potter and the Chamber of Secrets	Harry Potter and the Chamber of Secrets	2002
+tt0298148	93	Adventure,Animation,Comedy	movie	Shrek 2	Shrek 2	2004
+tt0304141	142	Adventure,Family,Fantasy	movie	Harry Potter and the Prisoner of Azkaban	Harry Potter and the Prisoner of Azkaban	2004
+tt0316654	128	Action,Adventure,Sci-Fi	movie	Spider-Man 2	Spider-Man 2	2004
+tt0317219	116	Adventure,Animation,Comedy	movie	Cars	Cars	2006
+tt0317705	115	Action,Adventure,Animation	movie	The Incredibles	The Incredibles	2004
+tt0319262	124	Action,Adventure,Sci-Fi	movie	The Day After Tomorrow	The Day After Tomorrow	2004
+tt0325980	143	Action,Adventure,Fantasy	movie	Pirates of the Caribbean: The Curse of the Black Pearl	Pirates of the Caribbean: The Curse of the Black Pearl	2003
+tt0330373	157	Adventure,Family,Fantasy	movie	Harry Potter and the Goblet of Fire	Harry Potter and the Goblet of Fire	2005
+tt0335345	127	Drama	movie	The Passion of the Christ	The Passion of the Christ	2004
+tt0351283	86	Adventure,Animation,Comedy	movie	Madagascar	Madagascar	2005
+tt0360717	187	Action,Adventure,Romance	movie	King Kong	King Kong	2005
+tt0363163	156	Biography,Drama,History	movie	Downfall	Der Untergang	2004
+tt0363771	143	Adventure,Family,Fantasy	movie	The Chronicles of Narnia: The Lion, the Witch and the Wardrobe	The Chronicles of Narnia: The Lion, the Witch and the Wardrobe	2005
+tt0367882	122	Action,Adventure	movie	Indiana Jones and the Kingdom of the Crystal Skull	Indiana Jones and the Kingdom of the Crystal Skull	2008
+tt0369610	124	Action,Adventure,Sci-Fi	movie	Jurassic World	Jurassic World	2015
+tt0371746	125	Action,Adventure,Sci-Fi	movie	Iron Man	Iron Man	2008
+tt0373889	138	Adventure,Family,Fantasy	movie	Harry Potter and the Order of the Phoenix	Harry Potter and the Order of the Phoenix	2007
+tt0381061	144	Action,Adventure,Thriller	movie	Casino Royale	Casino Royale	2006
+tt0382625	149	Mystery,Thriller	movie	The Da Vinci Code	The Da Vinci Code	2006
+tt0382932	111	Adventure,Animation,Comedy	movie	Ratatouille	Ratatouille	2007
+tt0383574	151	Action,Adventure,Fantasy	movie	Pirates of the Caribbean: Dead Man's Chest	Pirates of the Caribbean: Dead Man's Chest	2006
+tt0398286	100	Adventure,Animation,Comedy	movie	Tangled	Tangled	2010
+tt0401729	132	Action,Adventure,Sci-Fi	movie	John Carter	John Carter	2012
+tt0407304	117	Action,Adventure,Sci-Fi	movie	War of the Worlds	War of the Worlds	2005
+tt0413267	93	Adventure,Animation,Comedy	movie	Shrek the Third	Shrek the Third	2007
+tt0413300	139	Action,Adventure,Sci-Fi	movie	Spider-Man 3	Spider-Man 3	2007
+tt0417741	153	Adventure,Family,Fantasy	movie	Harry Potter and the Half-Blood Prince	Harry Potter and the Half-Blood Prince	2009
+tt0418279	144	Action,Adventure,Sci-Fi	movie	Transformers	Transformers	2007
+tt0435761	103	Adventure,Animation,Comedy	movie	Toy Story 3	Toy Story 3	2010
+tt0438097	91	Adventure,Animation,Comedy	movie	Ice Age: The Meltdown	Ice Age: The Meltdown	2006
+tt0441773	92	Action,Adventure,Animation	movie	Kung Fu Panda	Kung Fu Panda	2008
+tt0448157	92	Action,Comedy,Drama	movie	Hancock	Hancock	2008
+tt0448694	90	Action,Adventure,Animation	movie	Puss in Boots	Puss in Boots	2011
+tt0449088	169	Action,Adventure,Fantasy	movie	Pirates of the Caribbean: At World's End	Pirates of the Caribbean: At World's End	2007
+tt0451279	141	Action,Adventure,Fantasy	movie	Wonder Woman	Wonder Woman	2017
+tt0454876	127	Adventure,Drama,Family	movie	Life of Pi	Life of Pi	2012
+tt0462538	87	Adventure,Animation,Comedy	movie	The Simpsons Movie	The Simpsons Movie	2007
+tt0468569	152	Action,Crime,Drama	movie	The Dark Knight	The Dark Knight	2008
+tt0472181	103	Adventure,Animation,Comedy	movie	The Smurfs	The Smurfs	2011
+tt0477347	108	Adventure,Comedy,Family	movie	Night at the Museum	Night at the Museum	2006
+tt0478970	117	Action,Comedy,Sci-Fi	movie	Ant-Man	Ant-Man	2015
+tt0479952	89	Adventure,Animation,Comedy	movie	Madagascar: Escape 2 Africa	Madagascar: Escape 2 Africa	2008
+tt0480249	101	Drama,Horror,Sci-Fi	movie	I Am Legend	I Am Legend	2007
+tt0481499	98	Adventure,Animation,Comedy	movie	The Croods	The Croods	2013
+tt0499549	162	Action,Adventure,Fantasy	movie	Avatar	Avatar	2009
+tt0770828	143	Action,Adventure,Sci-Fi	movie	Man of Steel	Man of Steel	2013
+tt0795421	108	Comedy,Musical,Romance	movie	Mamma Mia!	Mamma Mia!	2008
+tt0816692	169	Adventure,Sci-Fi	movie	Interstellar	Interstellar	2014
+tt0816711	116	Action,Adventure,Horror	movie	World War Z	World War Z	2013
+tt0830515	106	Action,Adventure,Mystery	movie	Quantum of Solace	Quantum of Solace	2008
+tt0831387	123	Action,Adventure,Sci-Fi	movie	Godzilla	Godzilla	2014
+tt0848228	143	Action,Sci-Fi	movie	The Avengers	The Avengers	2012
+tt0892791	93	Adventure,Animation,Comedy	movie	Shrek Forever After	Shrek Forever After	2010
+tt0903624	169	Adventure,Fantasy	movie	The Hobbit: An Unexpected Journey	The Hobbit: An Unexpected Journey	2012
+tt0910970	98	Adventure,Animation,Family	movie	WALL·E	WALL·E	2008
+tt0926084	146	Adventure,Family,Fantasy	movie	Harry Potter and the Deathly Hallows: Part 1	Harry Potter and the Deathly Hallows: Part 1	2010
+tt0948470	136	Action,Sci-Fi	movie	The Amazing Spider-Man	The Amazing Spider-Man	2012
+tt0974015	120	Action,Sci-Fi	movie	Justice League	Justice League	2017
+tt1010048	120	Crime,Drama,Romance	movie	Slumdog Millionaire	Slumdog Millionaire	2008
+tt1014759	108	Adventure,Family,Fantasy	movie	Alice in Wonderland	Alice in Wonderland	2010
+tt10370822	136	Action,Adventure,Comedy	movie	Detective Chinatown 3	Tang ren jie tan an 3	2021
+tt10431500	132	Drama,Romance	movie	Miracle in Cell No. 7	Yedinci Kogustaki Mucize	2019
+tt1049413	96	Adventure,Animation,Comedy	movie	Up	Up	2009
+tt10627720	110	Action,Adventure,Animation	movie	Ne Zha	Nezha: Mo tong jiang shi	2019
+tt10648342	118	Action,Adventure,Comedy	movie	Thor: Love and Thunder	Thor: Love and Thunder	2022
+tt1064932	106	Comedy,Romance	movie	Welcome to the Sticks	Bienvenue chez les Ch'tis	2008
+tt10676048	105	Action,Adventure,Sci-Fi	movie	The Marvels	The Marvels	2023
+tt10676052	115	Action,Adventure,Sci-Fi	movie	The Fantastic Four: First Steps	The Fantastic Four: First Steps	2025
+tt1074638	143	Action,Adventure,Thriller	movie	Skyfall	Skyfall	2012
+tt1080016	94	Adventure,Animation,Comedy	movie	Ice Age: Dawn of the Dinosaurs	Ice Age: Dawn of the Dinosaurs	2009
+tt10872600	148	Action,Adventure,Fantasy	movie	Spider-Man: No Way Home	Spider-Man: No Way Home	2021
+tt11032374	117	Action,Adventure,Animation	movie	Demon Slayer: Kimetsu no Yaiba - The Movie: Mugen Train	Gekijô-ban Kimetsu no Yaiba Mugen Ressha-hen	2020
+tt1109624	95	Adventure,Comedy,Family	movie	Paddington	Paddington	2014
+tt1132620	152	Crime,Drama,Mystery	movie	The Girl with the Dragon Tattoo	Män som hatar kvinnor	2009
+tt1136608	112	Action,Sci-Fi,Thriller	movie	District 9	District 9	2009
+tt11378946	127	Biography,Drama,History	movie	Michael	Michael	2026
+tt11655566	108	Action,Adventure,Comedy	movie	Lilo & Stitch	Lilo & Stitch	2025
+tt1170358	161	Adventure,Fantasy	movie	The Hobbit: The Desolation of Smaug	The Hobbit: The Desolation of Smaug	2013
+tt1179904	86	Horror,Mystery	movie	Paranormal Activity	Paranormal Activity	2007
+tt1190080	158	Action,Adventure,Sci-Fi	movie	2012	2012	2009
+tt1201607	130	Adventure,Family,Fantasy	movie	Harry Potter and the Deathly Hallows: Part 2	Harry Potter and the Deathly Hallows: Part 2	2011
+tt1211837	115	Action,Adventure,Fantasy	movie	Doctor Strange	Doctor Strange	2016
+tt1216475	106	Adventure,Animation,Comedy	movie	Cars 2	Cars 2	2011
+tt1217209	93	Action,Adventure,Animation	movie	Brave	Brave	2012
+tt1228705	124	Action,Sci-Fi	movie	Iron Man 2	Iron Man 2	2010
+tt1229238	132	Action,Adventure,Thriller	movie	Mission: Impossible - Ghost Protocol	Mission: Impossible - Ghost Protocol	2011
+tt1259571	130	Adventure,Drama,Fantasy	movie	The Twilight Saga: New Moon	The Twilight Saga: New Moon	2009
+tt1262426	160	Fantasy,Musical,Romance	movie	Wicked	Wicked	2024
+tt1277953	93	Adventure,Animation,Comedy	movie	Madagascar 3: Europe's Most Wanted	Madagascar 3: Europe's Most Wanted	2012
+tt1298650	136	Action,Adventure,Fantasy	movie	Pirates of the Caribbean: On Stranger Tides	Pirates of the Caribbean: On Stranger Tides	2011
+tt1300854	130	Action,Adventure	movie	Iron Man 3	Iron Man Three	2013
+tt1302011	90	Action,Adventure,Animation	movie	Kung Fu Panda 2	Kung Fu Panda 2	2011
+tt1305806	129	Drama,Mystery,Romance	movie	The Secret in Their Eyes	El secreto de sus ojos	2009
+tt13186482	118	Adventure,Animation,Drama	movie	Mufasa: The Lion King	Mufasa: The Lion King	2024
+tt1323594	95	Adventure,Animation,Comedy	movie	Despicable Me	Despicable Me	2010
+tt1324999	117	Adventure,Drama,Fantasy	movie	The Twilight Saga: Breaking Dawn - Part 1	The Twilight Saga: Breaking Dawn - Part 1	2011
+tt1325004	124	Action,Adventure,Drama	movie	The Twilight Saga: Eclipse	The Twilight Saga: Eclipse	2010
+tt13364790	128	Comedy,Drama,Fantasy	movie	Hi, Mom	Ni hao, Li Huanying	2021
+tt1345836	164	Action,Crime,Drama	movie	The Dark Knight Rises	The Dark Knight Rises	2012
+tt13462900	176	Action,Drama,History	movie	The Battle at Lake Changjin	Changjin hu	2021
+tt13539646	173	Action,Adventure,Drama	movie	The Wandering Earth II	Liú Làng Dì Qiú 2	2023
+tt13622970	100	Adventure,Animation,Comedy	movie	Moana 2	Moana 2	2024
+tt1386697	123	Action,Adventure,Fantasy	movie	Suicide Squad	Suicide Squad	2016
+tt1392170	142	Action,Adventure,Sci-Fi	movie	The Hunger Games	The Hunger Games	2012
+tt1392190	120	Action,Adventure,Sci-Fi	movie	Mad Max: Fury Road	Mad Max: Fury Road	2015
+tt1396484	135	Horror	movie	It	It	2017
+tt1397280	92	Action,Crime,Thriller	movie	Taken 2	Taken 2	2012
+tt1399103	154	Action,Adventure,Comedy	movie	Transformers: Dark of the Moon	Transformers: Dark of the Moon	2011
+tt1409024	106	Action,Adventure,Comedy	movie	Men in Black 3	Men in Black³	2012
+tt1411697	102	Comedy	movie	The Hangover Part II	The Hangover Part II	2011
+tt1431045	108	Action,Comedy,Sci-Fi	movie	Deadpool	Deadpool	2016
+tt1453405	104	Adventure,Animation,Comedy	movie	Monsters University	Monsters University	2013
+tt14539740	115	Action,Adventure,Fantasy	movie	Godzilla X Kong: The New Empire	Godzilla x Kong: The New Empire	2024
+tt1454468	91	Drama,Sci-Fi,Thriller	movie	Gravity	Gravity	2013
+tt1477834	143	Action,Adventure,Fantasy	movie	Aquaman	Aquaman	2018
+tt1504320	119	Biography,Drama,History	movie	The King's Speech	The King's Speech	2010
+tt1515091	129	Action,Adventure,Mystery	movie	Sherlock Holmes: A Game of Shadows	Sherlock Holmes: A Game of Shadows	2011
+tt1517268	114	Adventure,Comedy,Fantasy	movie	Barbie	Barbie	2023
+tt15239678	166	Action,Adventure,Drama	movie	Dune: Part Two	Dune: Part Two	2024
+tt15398776	180	Biography,Drama,History	movie	Oppenheimer	Oppenheimer	2023
+tt1555149	115	Crime,Drama,Thriller	movie	Elite Squad 2: The Enemy Within	Tropa de Elite 2: O Inimigo Agora é Outro	2010
+tt1587310	97	Adventure,Drama,Family	movie	Maleficent	Maleficent	2014
+tt1596343	130	Action,Crime,Thriller	movie	Fast Five	Fast Five	2011
+tt1630029	192	Action,Adventure,Fantasy	movie	Avatar: The Way of Water	Avatar: The Way of Water	2022
+tt16311594	155	Drama,Sport	movie	F1: The Movie	F1	2025
+tt1637725	106	Comedy	movie	Ted	Ted	2012
+tt1646971	102	Action,Adventure,Animation	movie	How to Train Your Dragon 2	How to Train Your Dragon 2	2014
+tt1649419	114	Drama,History,Thriller	movie	The Impossible	Lo imposible	2012
+tt16539454	201	Action,Crime,Drama	movie	Pushpa: The Rule - Part 2	Pushpa: The Rule - Part 2	2024
+tt1661199	105	Adventure,Drama,Family	movie	Cinderella	Cinderella	2015
+tt1663202	156	Action,Drama,Western	movie	The Revenant	The Revenant	2015
+tt1667889	88	Adventure,Animation,Comedy	movie	Ice Age: Continental Drift	Ice Age: Continental Drift	2012
+tt1675434	112	Comedy,Drama	movie	The Intouchables	Intouchables	2011
+tt1677720	140	Action,Adventure,Sci-Fi	movie	Ready Player One	Ready Player One	2018
+tt1690953	98	Adventure,Animation,Comedy	movie	Despicable Me 2	Despicable Me 2	2013
+tt1727824	134	Biography,Drama,Music	movie	Bohemian Rhapsody	Bohemian Rhapsody	2018
+tt1745960	130	Action,Drama	movie	Top Gun: Maverick	Top Gun: Maverick	2022
+tt1757678	197	Action,Adventure,Drama	movie	Avatar: Fire and Ash	Avatar: Fire and Ash	2025
+tt1790809	129	Action,Adventure,Fantasy	movie	Pirates of the Caribbean: Dead Men Tell No Tales	Pirates of the Caribbean: Dead Men Tell No Tales	2017
+tt1825683	134	Action,Adventure,Sci-Fi	movie	Black Panther	Black Panther	2018
+tt1832382	123	Drama	movie	A Separation	Jodaeiye Nader az Simin	2011
+tt1843866	136	Action,Adventure,Sci-Fi	movie	Captain America: The Winter Soldier	Captain America: The Winter Soldier	2014
+tt1872181	142	Action,Adventure,Sci-Fi	movie	The Amazing Spider-Man 2	The Amazing Spider-Man 2	2014
+tt1877830	176	Action,Crime,Mystery	movie	The Batman	The Batman	2022
+tt1877832	132	Action,Adventure,Sci-Fi	movie	X-Men: Days of Future Past	X-Men: Days of Future Past	2014
+tt1905041	130	Action,Thriller	movie	Fast & Furious 6	Furious 6	2013
+tt1951264	146	Action,Adventure,Romance	movie	The Hunger Games: Catching Fire	The Hunger Games: Catching Fire	2013
+tt1951265	123	Action,Adventure,Sci-Fi	movie	The Hunger Games: Mockingjay - Part 1	The Hunger Games: Mockingjay - Part 1	2014
+tt1951266	137	Action,Adventure,Sci-Fi	movie	The Hunger Games: Mockingjay - Part 2	The Hunger Games: Mockingjay - Part 2	2015
+tt1966566	131	Action,Drama,War	movie	Stalingrad	Stalingrad	2013
+tt1979376	100	Adventure,Animation,Comedy	movie	Toy Story 4	Toy Story 4	2019
+tt1981115	112	Action,Adventure,Fantasy	movie	Thor: The Dark World	Thor: The Dark World	2013
+tt2015381	121	Action,Adventure,Comedy	movie	Guardians of the Galaxy	Guardians of the Galaxy	2014
+tt2096673	95	Adventure,Animation,Comedy	movie	Inside Out	Inside Out	2015
+tt2103281	130	Action,Adventure,Drama	movie	Dawn of the Planet of the Apes	Dawn of the Planet of the Apes	2014
+tt2109248	165	Action,Adventure,Comedy	movie	Transformers: Age of Extinction	Transformers: Age of Extinction	2014
+tt21148018	159	Comedy,Drama,History	movie	Full River Red	Manjianghong	2023
+tt21357150	150	Action,Adventure,Sci-Fi	movie	Avengers: Doomsday	Avengers: Doomsday	2026
+tt21692408	94	Action,Adventure,Animation	movie	Kung Fu Panda 4	Kung Fu Panda 4	2024
+tt2179136	133	Action,Biography,Drama	movie	American Sniper	American Sniper	2014
+tt22022452	96	Adventure,Animation,Comedy	movie	Inside Out 2	Inside Out 2	2024
+tt22084616	145	Action,Adventure,Fantasy	movie	Spider-Man: Brand New Day	Spider-Man: Brand New Day	2026
+tt2245084	102	Action,Adventure,Animation	movie	Big Hero 6	Big Hero 6	2014
+tt2250912	133	Action,Adventure,Sci-Fi	movie	Spider-Man: Homecoming	Spider-Man: Homecoming	2017
+tt2267968	95	Action,Adventure,Animation	movie	Kung Fu Panda 3	Kung Fu Panda 3	2016
+tt2277860	97	Adventure,Animation,Comedy	movie	Finding Dory	Finding Dory	2016
+tt2283362	119	Action,Adventure,Comedy	movie	Jumanji: Welcome to the Jungle	Jumanji: Welcome to the Jungle	2017
+tt2293640	91	Adventure,Animation,Comedy	movie	Minions	Minions	2015
+tt2294629	102	Adventure,Animation,Comedy	movie	Frozen	Frozen	2013
+tt2310332	144	Adventure,Fantasy	movie	The Hobbit: The Battle of the Five Armies	The Hobbit: The Battle of the Five Armies	2014
+tt2322441	125	Drama,Romance,Thriller	movie	Fifty Shades of Grey	Fifty Shades of Grey	2015
+tt2378281	122	Comedy,Drama	movie	Instructions Not Included	No se aceptan devoluciones	2013
+tt2379713	148	Action,Adventure,Thriller	movie	Spectre	Spectre	2015
+tt2380307	105	Adventure,Animation,Drama	movie	Coco	Coco	2017
+tt2381249	131	Action,Adventure,Thriller	movie	Mission: Impossible - Rogue Nation	Mission: Impossible - Rogue Nation	2015
+tt2382320	163	Action,Adventure,Thriller	movie	No Time to Die	No Time to Die	2021
+tt2386490	104	Action,Adventure,Animation	movie	How to Train Your Dragon: The Hidden World	How to Train Your Dragon: The Hidden World	2019
+tt2395427	141	Action,Adventure,Sci-Fi	movie	Avengers: Age of Ultron	Avengers: Age of Ultron	2015
+tt2488496	138	Action,Adventure,Sci-Fi	movie	Star Wars: Episode VII - The Force Awakens	Star Wars: Episode VII - The Force Awakens	2015
+tt2527336	152	Action,Adventure,Fantasy	movie	Star Wars: Episode VIII - The Last Jedi	Star Wars: Episode VIII - The Last Jedi	2017
+tt2527338	141	Action,Adventure,Fantasy	movie	Star Wars: Episode IX - The Rise of Skywalker	Star Wars: Episode IX - The Rise of Skywalker	2019
+tt26427249	102	Comedy,Drama	movie	The House of No Man	Nha Ba Nu	2023
+tt26443597	108	Adventure,Animation,Comedy	movie	Zootopia 2	Zootopia 2	2025
+tt26743210	125	Action,Adventure,Comedy	movie	How to Train Your Dragon	How to Train Your Dragon	2025
+tt2709768	86	Adventure,Animation,Comedy	movie	The Secret Life of Pets	The Secret Life of Pets	2016
+tt2771200	129	Adventure,Family,Fantasy	movie	Beauty and the Beast	Beauty and the Beast	2017
+tt2820852	137	Action,Adventure,Thriller	movie	Furious 7	Fast & Furious 7	2015
+tt28650488	98	Adventure,Animation,Comedy	movie	The Super Mario Galaxy Movie	The Super Mario Galaxy Movie	2026
+tt2872732	89	Action,Sci-Fi,Thriller	movie	Lucy	Lucy	2014
+tt29355505	102	Adventure,Animation,Comedy	movie	Toy Story 5	Toy Story 5	2026
+tt2948356	108	Action,Adventure,Animation	movie	Zootopia	Zootopia	2016
+tt2975590	151	Action,Sci-Fi	movie	Batman v Superman: Dawn of Justice	Batman v Superman: Dawn of Justice	2016
+tt3040964	106	Action,Adventure,Animation	movie	The Jungle Book	The Jungle Book	2016
+tt31036941	133	Action,Adventure,Sci-Fi	movie	Jurassic World: Rebirth	Jurassic World: Rebirth	2025
+tt31392609	125	Comedy,Drama,Family	movie	How to Make Millions Before Grandma Dies	Lahn Mah	2024
+tt3183660	132	Adventure,Family,Fantasy	movie	Fantastic Beasts and Where to Find Them	Fantastic Beasts and Where to Find Them	2016
+tt32820897	155	Action,Adventure,Animation	movie	Demon Slayer: Kimetsu No Yaiba Infinity Castle	Gekijô-ban Kimetsu no Yaiba Mugen Jô-hen	2025
+tt3315342	137	Action,Drama,Sci-Fi	movie	Logan	Logan	2017
+tt3371366	154	Action,Adventure,Comedy	movie	Transformers: The Last Knight	Transformers: The Last Knight	2017
+tt33764258	173	Action,Adventure,Drama	movie	The Odyssey	The Odyssey	2026
+tt3385516	144	Action,Adventure,Sci-Fi	movie	X-Men: Apocalypse	X-Men: Apocalypse	2016
+tt3469046	90	Adventure,Animation,Comedy	movie	Despicable Me 3	Despicable Me 3	2017
+tt3470600	108	Animation,Comedy,Family	movie	Sing	Sing	2016
+tt34956443	144	Action,Adventure,Animation	movie	Ne Zha 2	Nezha: Mo tong nao hai	2025
+tt3498820	147	Action,Sci-Fi	movie	Captain America: Civil War	Captain America: Civil War	2016
+tt3521164	107	Adventure,Animation,Comedy	movie	Moana	Moana	2016
+tt3541262	128	Action,Drama,History	movie	The Admiral: Roaring Currents	Myeong-ryang	2014
+tt3566834	101	Action,Adventure,Comedy	movie	A Minecraft Movie	A Minecraft Movie	2025
+tt3606756	118	Action,Adventure,Animation	movie	Incredibles 2	Incredibles 2	2018
+tt3659388	144	Adventure,Drama,Sci-Fi	movie	The Martian	The Martian	2015
+tt3731562	118	Action,Adventure,Fantasy	movie	Kong: Skull Island	Kong: Skull Island	2017
+tt3748528	133	Action,Adventure,Sci-Fi	movie	Rogue One: A Star Wars Story	Rogue One	2016
+tt3781476	117	Action,Adventure,Comedy	movie	Monster Hunt	Zhuo yao ji	2015
+tt3874544	97	Adventure,Animation,Comedy	movie	The Boss Baby	The Boss Baby	2017
+tt3896198	136	Action,Adventure,Comedy	movie	Guardians of the Galaxy: Vol. 2	Guardians of the Galaxy Vol.2	2017
+tt4123430	134	Adventure,Family,Fantasy	movie	Fantastic Beasts: The Crimes of Grindelwald	Fantastic Beasts: The Crimes of Grindelwald	2018
+tt4154664	123	Action,Adventure,Sci-Fi	movie	Captain Marvel	Captain Marvel	2019
+tt4154756	149	Action,Adventure,Sci-Fi	movie	Avengers: Infinity War	Avengers: Infinity War	2018
+tt4154796	186	Action,Adventure,Sci-Fi	movie	Avengers: Endgame	Avengers: Endgame	2019
+tt4520988	103	Adventure,Animation,Comedy	movie	Frozen II	Frozen II	2019
+tt4630562	136	Action,Crime,Thriller	movie	The Fate of the Furious	The Fate of the Furious	2017
+tt4701660	94	Comedy,Drama,Fantasy	movie	The Mermaid	Mei ren yu	2016
+tt4779682	113	Action,Adventure,Horror	movie	The Meg	The Meg	2018
+tt4849438	167	Action,Drama	movie	Baahubali 2: The Conclusion	Bãhubali 2: The Conclusion	2017
+tt4881806	128	Action,Adventure,Sci-Fi	movie	Jurassic World: Fallen Kingdom	Jurassic World: Fallen Kingdom	2018
+tt4912910	147	Action,Adventure,Thriller	movie	Mission: Impossible - Fallout	Mission: Impossible - Fallout	2018
+tt5013056	106	Action,Drama,History	movie	Dunkirk	Dunkirk	2017
+tt5074352	161	Action,Biography,Drama	movie	Dangal	Dangal	2016
+tt5095030	118	Action,Adventure,Comedy	movie	Ant-Man and the Wasp	Ant-Man and the Wasp	2018
+tt5113044	87	Adventure,Animation,Comedy	movie	Minions: The Rise of Gru	Minions: The Rise of Gru	2022
+tt5220122	97	Adventure,Animation,Comedy	movie	Hotel Transylvania 3: Summer Vacation	Hotel Transylvania 3: Summer Vacation	2018
+tt5311514	106	Animation,Drama,Fantasy	movie	Your Name.	Kimi no na wa.	2016
+tt5433138	143	Action,Crime,Thriller	movie	F9: The Fast Saga	F9	2021
+tt5433140	141	Action,Adventure,Crime	movie	Fast X	Fast X	2023
+tt5463162	119	Action,Adventure,Comedy	movie	Deadpool 2	Deadpool 2	2018
+tt5700672	118	Action,Horror,Thriller	movie	Train to Busan	Busanhaeng	2016
+tt5848272	112	Adventure,Animation,Comedy	movie	Ralph Breaks the Internet	Ralph Breaks the Internet	2018
+tt5950044	129	Action,Adventure,Sci-Fi	movie	Superman	Superman	2025
+tt5971474	135	Adventure,Family,Fantasy	movie	The Little Mermaid	The Little Mermaid	2023
+tt6105098	118	Adventure,Animation,Drama	movie	The Lion King	The Lion King	2019
+tt6139732	128	Adventure,Comedy,Family	movie	Aladdin	Aladdin	2019
+tt6166392	116	Adventure,Comedy,Drama	movie	Wonka	Wonka	2023
+tt6263850	128	Action,Adventure,Comedy	movie	Deadpool & Wolverine	Deadpool & Wolverine	2024
+tt6320628	129	Action,Adventure,Comedy	movie	Spider-Man: Far from Home	Spider-Man: Far from Home	2019
+tt6718170	92	Adventure,Animation,Comedy	movie	The Super Mario Bros. Movie	The Super Mario Bros. Movie	2023
+tt6751668	132	Drama,Thriller	movie	Parasite	Gisaengchung	2019
+tt6806448	137	Action,Adventure,Comedy	movie	Fast & Furious Presents: Hobbs & Shaw	Fast & Furious Presents: Hobbs & Shaw	2019
+tt6878882	138	Action,Drama,Thriller	movie	Operation Red Sea	Hong hai xing dong	2018
+tt7131870	123	Action,Adventure,Drama	movie	Wolf Warrior 2	Zhan lang II	2017
+tt7286456	122	Drama,Thriller	movie	Joker	Joker	2019
+tt7510222	94	Adventure,Animation,Comedy	movie	Despicable Me 4	Despicable Me 4	2024
+tt7605074	125	Action,Adventure,Sci-Fi	movie	The Wandering Earth	Liú Làng Dì Qiú	2019
+tt7752454	121	Action,Comedy,Crime	movie	Detective Chinatown 2	Tang ren jie tan an 2	2018
+tt7975244	123	Action,Adventure,Comedy	movie	Jumanji: The Next Level	Jumanji: The Next Level	2019
+tt8041270	147	Action,Adventure,Sci-Fi	movie	Jurassic World: Dominion	Jurassic World: Dominion	2022
+tt8178634	187	Action,Adventure,Drama	movie	RRR	RRR (Rise Roar Revolt)	2022
+tt9114286	161	Action,Adventure,Drama	movie	Black Panther: Wakanda Forever	Black Panther: Wakanda Forever	2022
+tt9362722	140	Action,Adventure,Animation	movie	Spider-Man: Across the Spider-Verse	Spider-Man: Across the Spider-Verse	2023
+tt9419884	126	Action,Adventure,Fantasy	movie	Doctor Strange in the Multiverse of Madness	Doctor Strange in the Multiverse of Madness	2022
+tt9603208	169	Action,Adventure,Thriller	movie	Mission: Impossible - The Final Reckoning	Mission: Impossible - The Final Reckoning	2025
+tt9603212	163	Action,Adventure,Thriller	movie	Mission: Impossible - Dead Reckoning Part One	Mission: Impossible - Dead Reckoning Part One	2023

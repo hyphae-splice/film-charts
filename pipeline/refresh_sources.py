@@ -6,11 +6,17 @@ Needs network access to query.wikidata.org and datasets.imdbws.com. Optional ste
 - TMDB (posters, genres, budgets): set TMDB_READ_TOKEN (the API read access token) in the environment.
   Needs api.themoviedb.org. Never commit the token; in GitHub it lives in an Actions secret.
 Each optional step is skipped, keeping the last saved file, if it can't run.
+Two things guard against a film being tied to the wrong record: when Wikidata has several items
+under one IMDb id, the one whose title and year fit films.txt is used, and any film that shares
+its title and year with a more-voted IMDb entry is listed in data2/match_warnings.json, which
+check.py treats as an error.
 Pass step names to run only some steps, e.g.  python3 -I refresh_sources.py tmdb
 """
 import json, csv, io, os, sys, gzip, time, urllib.request, urllib.parse, urllib.error, datetime
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.getcwd())  # python3 -I leaves the script's folder off the path
+from matching import norm, year_ok
 UA = {'User-Agent': 'FilmCharts/1.0 (https://github.com/hyphae-splice/film-charts)'}
 STEPS = set(sys.argv[1:]) or {'wikidata', 'imdb', 'tmdb'}
 
@@ -27,21 +33,32 @@ imdbs = sorted({v['imdb'] for v in ids.values() if v.get('imdb')})
 def wikidata():
 
     # 1. Wikidata: ids, links, critic scores and reported cost (budget, USD only)
-    q = '''SELECT ?imdb ?tmdb ?rtid ?wiki ?rt ?mc ?cost WHERE { VALUES ?imdb { %s } ?film wdt:P345 ?imdb.
+    q = '''SELECT ?imdb ?film ?label (YEAR(?date) AS ?year) ?tmdb ?rtid ?wiki ?rt ?mc ?cost WHERE { VALUES ?imdb { %s } ?film wdt:P345 ?imdb.
+     OPTIONAL{?film rdfs:label ?label. FILTER(LANG(?label)="en")} OPTIONAL{?film wdt:P577 ?date}
      OPTIONAL{?film wdt:P4947 ?tmdb} OPTIONAL{?film wdt:P1258 ?rtid}
      OPTIONAL{?wiki schema:about ?film; schema:isPartOf <https://en.wikipedia.org/>}
      OPTIONAL{?film p:P444 ?s1. ?s1 ps:P444 ?rt; pq:P447 wd:Q105584. FILTER(STRENDS(?rt,"%%"))}
      OPTIONAL{?film p:P444 ?s2. ?s2 ps:P444 ?mc; pq:P447 wd:Q150248.}
      OPTIONAL{?film p:P2130 ?c. ?c psv:P2130 [wikibase:quantityAmount ?cost; wikibase:quantityUnit wd:Q4917]} }''' % ' '.join('"%s"' % i for i in imdbs)
     rows = list(csv.DictReader(io.StringIO(get('https://query.wikidata.org/sparql', urllib.parse.urlencode({'query': q}).encode(), {'Accept': 'text/csv'}, 180).decode())))
-    by = {}
+    want = {v['imdb']: k.rsplit('|', 1) for k, v in ids.items() if v.get('imdb')}
+    items = {}
     for x in rows:
-        d = by.setdefault(x['imdb'], {})
-        for k in ('tmdb', 'rtid', 'wiki', 'rt', 'mc'):
-            if x[k] and not d.get(k):
-                d[k] = x[k]
-        if x['cost']:
-            d.setdefault('costs', set()).add(round(float(x['cost'])))
+        items.setdefault(x['imdb'], {}).setdefault(x['film'], []).append(x)
+    by = {}
+    for imdb_id, films in items.items():
+        title, year = want[imdb_id]
+
+        def fit(rs):  # a re-release or fan edit can carry the original's IMDb id
+            return (norm(rs[0]['label']) == norm(title), any(year_ok(x['year'], year) for x in rs), len(rs))
+        best = max(films.values(), key=fit)
+        d = by[imdb_id] = {}
+        for x in best:
+            for k in ('tmdb', 'rtid', 'wiki', 'rt', 'mc'):
+                if x[k] and not d.get(k):
+                    d[k] = x[k]
+            if x['cost']:
+                d.setdefault('costs', set()).add(round(float(x['cost'])))
     for k, v in ids.items():
         d = by.get(v.get('imdb'), {})
         for kk in ('tmdb', 'rtid', 'wiki', 'rt', 'mc'):
@@ -60,14 +77,32 @@ def imdb():
     # 2. IMDb ratings, and genres and runtimes from title.basics (only our films are kept)
     open('data2/ratings.tsv.gz', 'wb').write(get('https://datasets.imdbws.com/title.ratings.tsv.gz'))
     want = set(imdbs)
+    votes = {}
+    with gzip.open('data2/ratings.tsv.gz', 'rt') as g:
+        next(g)
+        for line in g:
+            a, _, c = line.rstrip('\n').split('\t')
+            votes[a] = int(c)
+    mine = {}
+    for k, v in ids.items():
+        mine.setdefault(norm(k.rsplit('|', 1)[0]), []).append((k, v.get('imdb')))
+    rivals = []
     resp = urllib.request.urlopen(urllib.request.Request('https://datasets.imdbws.com/title.basics.tsv.gz', headers=UA), timeout=600)
     with gzip.GzipFile(fileobj=resp) as g, open('data2/basics_subset.tsv', 'w') as out:
-        out.write('tconst\truntime\tgenres\n')
+        out.write('tconst\truntime\tgenres\ttype\ttitle\toriginal\tyear\n')
         next(g)
         for line in g:
             p = line.decode('utf-8').rstrip('\n').split('\t')
             if p[0] in want:
-                out.write(f'{p[0]}\t{p[7]}\t{p[8]}\n')
+                out.write(f'{p[0]}\t{p[7]}\t{p[8]}\t{p[1]}\t{p[2]}\t{p[3]}\t{p[5]}\n')
+            if p[1] == 'movie':
+                for name in {norm(p[2]), norm(p[3])}:
+                    for k, own in mine.get(name, []):
+                        if p[0] != own and year_ok(p[5], k.rsplit('|', 1)[1]) and votes.get(p[0], 0) > votes.get(own, 0):
+                            rivals.append({'film': k, 'imdb': own, 'votes': votes.get(own, 0), 'other': p[0], 'other_votes': votes[p[0]]})
+    json.dump(rivals, open('data2/match_warnings.json', 'w'), indent=1, ensure_ascii=False)
+    for x in rivals:
+        print(f"imdb: WARNING {x['film']} is matched to {x['imdb']} but {x['other']} has the same title and more votes")
     print('imdb: ratings and basics updated')
 
 

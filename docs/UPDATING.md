@@ -26,6 +26,9 @@ It needs access to `query.wikidata.org`, `datasets.imdbws.com` and `api.themovie
 4. If the new film belongs to a franchise, check the `FR` list in `build2.py`.
 5. Opening weekends, admissions abroad and streaming minutes are small hand-kept CSVs in `pipeline/data2/`. Add a row when a new film enters those lists; each row keeps its source.
 
+6. If a film opened late in the year, add its US and Canada takings by calendar year to `pipeline/data2/earned.csv` (the running total on 31 December, from its page on The Numbers). Once a film has rows there, any later takings are added to the last year of its original run.
+7. If a film is in `grosses.csv` or `budgets.csv`, change it there: those files override `films.txt`.
+
 ## 3. Yearly constants
 
 Once a year, update the hard-coded values in `pipeline/build2.py`:
@@ -40,6 +43,10 @@ python3 pipeline/previews.py    # writes f/<imdb>.html and f/img/<imdb>.png (nee
 ```
 
 Then set `ASOF` at the top of `app.js` to the date the grosses were read, check the site locally, and commit. GitHub Pages redeploys on every push to `main`.
+
+## Checks
+
+`build2.py` runs `pipeline/check.py` before writing anything. It stops the build, and so the weekly refresh, if a film's IMDb title, year or type doesn't fit, if a more popular film shares its title and year, if a big Hollywood film has very few votes, if a Wikipedia link points to another page, or if the money doesn't add up. A correct film with an unusual title can be added to the lists at the top of `check.py`. `python3 pipeline/test_check.py` shows that the checks catch these mistakes.
 
 ## Sanity checks after a build
 

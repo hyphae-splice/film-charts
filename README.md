@@ -57,7 +57,7 @@ The film card's **Share this film** button copies a link like `https://hyphae-sp
 
 ### Approximate grosses
 
-Films from The Numbers' all-time chart use its figures. Classics and some international films aren't on that chart, so their grosses come from Wikipedia and trade reports. They're marked **≈** in the table, in chart tooltips and on preview cards.
+Films from The Numbers' all-time chart use its figures. The other 84 (classics and some international films) were checked against The Numbers' film pages, Wikipedia, Wikidata and TMDB. Where those are more than 5% apart, or only one figure exists, the film is marked **≈** in the table and chart tooltips, and its card shows the range.
 
 ### Speed and accessibility
 

@@ -26,7 +26,11 @@ Money is in US dollars. `country` is an ISO-3 code for the main producing countr
 - `pipeline/ids_full.json`: keyed by `title|year` (new films: IMDb ids matched from IMDb's `title.basics` dump by title and year, then checked against Wikidata), holds the IMDb, TMDB and Rotten Tomatoes ids, the English Wikipedia URL, and the RT and Metacritic scores from Wikidata. Some matches were corrected by hand (see the git history).
 - `pipeline/t3.csv`: Wikidata results for the 2025–26 films added after the first build.
 - `ids_full.json` also holds `wdcost`, the Wikidata budget (P2130, USD only), used for the budget cross-check.
-- `pipeline/data2/basics_subset.tsv`: runtime and genres for the films' IMDb ids, cut from IMDb's `title.basics` dump.
+- `pipeline/data2/grosses.csv`: for the 84 films outside The Numbers' chart, the gross used, the low and high of the credible figures, the source and a note. It overrides `films.txt`.
+- `pipeline/data2/budgets.csv`: reviewed budgets, with the range and the reason. It overrides `films.txt`.
+- `pipeline/data2/earned.csv`: US and Canada takings by calendar year.
+- `pipeline/data2/match_warnings.json`: films whose title and year also fit a more popular IMDb entry (empty when all is well).
+- `pipeline/data2/basics_subset.tsv`: runtime, genres, type, title and year for the films' IMDb ids, cut from IMDb's `title.basics` dump.
 - `pipeline/data2/tmdb.json`: per IMDb id, TMDB's poster path, budget, revenue, runtime, genres and release date.
 - `pipeline/data2/openings.csv`: the 100 biggest US & Canada opening weekends (The Numbers), with titles matched to `films.txt`.
 - `pipeline/data2/admissions.csv`: reported admissions in South Korea, France and Germany, each row with its source URL.
@@ -59,14 +63,17 @@ An array of film objects. Fields that would be null are left out.
 | `cs` | string[] | Co-producing countries, used by the map filter |
 | `fr` | string | Franchise, or `Standalone` |
 | `tr` | array | Tranches: `[year, nominal, ticket-price adjusted, US tickets]` (see METHOD.md) |
-| `trk` | 1 | Present when tranches are an estimated re-release split |
+| `trk` | 1 | Present when tranches include an estimated re-release split |
+| `trm` | 1 or 2 | The US and Canada part comes from The Numbers' figures by year (2: with gaps filled from reported re-release totals) |
+| `wr`, `wn` | array, string | Range `[low, high]` of published worldwide grosses, and a note on it |
+| `br`, `bn` | array, string | Range `[low, high]` of published budgets, and why this one is used |
 | `imdb`, `tmdb`, `rtid` | string | External ids |
 | `wiki` | string | English Wikipedia URL |
 | `rt` | int | Rotten Tomatoes Tomatometer (%) |
 | `mc` | int | Metacritic Metascore |
 | `ir`, `iv` | number, int | IMDb rating and vote count |
 | `hv`, `hvu` | int, number | US home video revenue (USD) and units (millions) |
-| `src`, `su` | string | Gross source when not The Numbers, and a URL for the gross source |
+| `src`, `su` | string | Gross source (`tn` The Numbers' chart, `tnf` its film page, `wp` Wikipedia backed by another database, `est` approximate), and a URL for it |
 | `rn` | int | Runtime, minutes (IMDb) |
 | `g`, `tg` | string[] | Genres from IMDb and from TMDB |
 | `po` | string | TMDB poster path (shown from `image.tmdb.org/t/p/w342`) |
