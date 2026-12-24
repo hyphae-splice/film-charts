@@ -116,6 +116,19 @@
 ],
 "release": "2021-12-15"
 },
+"tt33764258": {
+"tmdb": "1368337",
+"poster": "/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
+"budget": 250000000,
+"revenue": 1812328310,
+"runtime": 173,
+"genres": [
+"Adventure",
+"Action",
+"Fantasy"
+],
+"release": "2026-07-15"
+},
 "tt22022452": {
 "tmdb": "1022789",
 "poster": "/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg",
@@ -3641,7 +3654,7 @@
 "tmdb": "1003596",
 "poster": "/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
 "budget": 400000000,
-"revenue": 1100000000,
+"revenue": 1171440792,
 "runtime": 152,
 "genres": [
 "Science Fiction",
