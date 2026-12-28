@@ -29,7 +29,7 @@
 "tmdb": "969681",
 "poster": "/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
 "budget": 225000000,
-"revenue": 2533083000,
+"revenue": 2541099782,
 "runtime": 145,
 "genres": [
 "Science Fiction",
@@ -120,7 +120,7 @@
 "tmdb": "1368337",
 "poster": "/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
 "budget": 250000000,
-"revenue": 1812328310,
+"revenue": 1812772097,
 "runtime": 173,
 "genres": [
 "Adventure",
@@ -643,7 +643,7 @@
 "tmdb": "1226863",
 "poster": "/eJGWx219ZcEMVQJhAgMiqo8tYY.jpg",
 "budget": 110000000,
-"revenue": 1012203331,
+"revenue": 1012633975,
 "runtime": 98,
 "genres": [
 "Family",
@@ -1600,7 +1600,7 @@
 "tmdb": "1084244",
 "poster": "/sfQtVlIHljToOwYjhe21KPGzZWK.jpg",
 "budget": 250000000,
-"revenue": 1148032461,
+"revenue": 1149382073,
 "runtime": 102,
 "genres": [
 "Animation",
@@ -1689,7 +1689,8 @@
 "genres": [
 "Adventure",
 "Animation",
-"Family"
+"Family",
+"Comedy"
 ],
 "release": "2016-06-16"
 },
@@ -1846,7 +1847,7 @@
 },
 "tt0046183": {
 "tmdb": "10693",
-"poster": "/fJJOs1iyrhKfZceANxoPxPwNGF1.jpg",
+"poster": "/90Ftx4KFroB2ocqZ7B60twNiqzV.jpg",
 "budget": 4000000,
 "revenue": 87400000,
 "runtime": 77,
@@ -1860,7 +1861,7 @@
 },
 "tt0048280": {
 "tmdb": "10340",
-"poster": "/340NcWz9SQXWQyf4oicMxjbrLOb.jpg",
+"poster": "/9m7UTZuhcOLYvARMNJqa9YS6qCd.jpg",
 "budget": 4000000,
 "revenue": 36359037,
 "runtime": 76,
@@ -2710,7 +2711,7 @@
 "tmdb": "693134",
 "poster": "/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
 "budget": 190000000,
-"revenue": 714844358,
+"revenue": 731279622,
 "runtime": 167,
 "genres": [
 "Science Fiction",
@@ -3654,7 +3655,7 @@
 "tmdb": "1003596",
 "poster": "/3DSrNTHvf7Kiaz6yCqx1665pm9T.jpg",
 "budget": 400000000,
-"revenue": 1171440792,
+"revenue": 1545183377,
 "runtime": 152,
 "genres": [
 "Science Fiction",
@@ -3731,7 +3732,7 @@
 },
 "tt0795421": {
 "tmdb": "11631",
-"poster": "/xYLiCWmAMHJubx5jNZ7HuXKjAbV.jpg",
+"poster": "/k6sGwcBczczqijXY4yKrkLgkygI.jpg",
 "budget": 52000000,
 "revenue": 609841637,
 "runtime": 108,
