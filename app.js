@@ -1,6 +1,6 @@
 {
 'use strict';
-const ASOF='24 December 2026';
+const ASOF='28 December 2026';
 const SITE='https://hyphae-splice.github.io/film-charts/';
 // Studio colours, one step per mode. Both sets pass the palette validator's hard checks
 // (lightness band, chroma, normal-vision separation) on the light (#fffdf9) and dark (#22090d) cards;
